@@ -9,12 +9,12 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Priyanshu Patra | Data Science & ML Engineer",
-  description: "Portfolio of Priyanshu Patra — Data Science & Machine Learning Engineer. Explore projects in AI, NLP, and data analytics.",
+  description: "Portfolio of Priyanshu Patra - Data Science & Machine Learning Engineer. Explore projects in AI, NLP, and data analytics.",
   keywords: ["Priyanshu Patra", "Data Science", "Machine Learning", "AI Engineer", "Portfolio", "Python", "NLP"],
   authors: [{ name: "Priyanshu Patra" }],
   openGraph: {
     title: "Priyanshu Patra | Data Science & ML Engineer",
-    description: "Portfolio of Priyanshu Patra — Data Science & Machine Learning Engineer.",
+    description: "Portfolio of Priyanshu Patra - Data Science & Machine Learning Engineer.",
     url: "https://01priyanshu.github.io/Priyanshu-Patra",
     siteName: "Priyanshu Patra Portfolio",
     type: "website",
@@ -22,8 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Priyanshu Patra | Data Science & ML Engineer",
-    description: "Portfolio of Priyanshu Patra — Data Science & Machine Learning Engineer.",
-    creator: "@priyanshu_thone",
+    description: "Portfolio of Priyanshu Patra - Data Science & Machine Learning Engineer.",
   },
 }
 

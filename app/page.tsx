@@ -17,7 +17,6 @@ import {
   Terminal,
   Server,
   Monitor,
-  Instagram,
   ChevronRight,
   ChevronLeft,
   Download,
@@ -137,7 +136,7 @@ export default function Home() {
       demo: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
     },
     {
-      title: "Closing the Gap — Food Insecurity Dashboard",
+      title: "Closing the Gap - Food Insecurity Dashboard",
       description:
         "Excel dashboard analyzing food insecurity and food bank coverage gaps across DC, Maryland, and Virginia (2014–2015) using PivotTables and a filled map.",
       image: "/images/food-insecurity-dashboard.png",
@@ -147,7 +146,7 @@ export default function Home() {
       demo: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
     },
     {
-      title: "IndexMaxxer — PostgreSQL Workload & Index Advisor",
+      title: "IndexMaxxer - PostgreSQL Workload & Index Advisor",
       description:
         "PostgreSQL workload analysis and experimental index advisor built with FastAPI, React, and HypoPG. Contributed benchmark experiments, comparisons, and dashboard visuals; the leading composite index cut estimated cost by 63.7% and measured read time by 29.2%.",
       image: "/images/indexmaxxer.jpg",
@@ -167,7 +166,7 @@ export default function Home() {
       demo: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing",
     },
     {
-      title: "WeatherVibe — Live Weather Dashboard",
+      title: "WeatherVibe - Live Weather Dashboard",
       description:
         "Designed and deployed a real-time weather dashboard featuring city search, 7-day forecast, UV index tracking, and animated glassmorphism UI. Deployed on Google Cloud Run.",
       image: "/images/weathervibe.jpg",
@@ -218,7 +217,7 @@ export default function Home() {
       demo: "https://ma-rank.streamlit.app/",
     },
     {
-      title: "MM-RQR — Multimodal Reasoning-Intensive Retrieval",
+      title: "MM-RQR - Multimodal Reasoning-Intensive Retrieval",
       description:
         "Team research (CSE 576, ASU) on vision-language query rewriting with a fixed retriever on MRMR (nDCG@10). Implemented and evaluated an evidence-anchor guardrail for 3B and 7B rewriters with automated tests across 88 Design and 80 Traffic queries.",
       image: "/images/mmr-retrieval.jpg",
@@ -399,38 +398,6 @@ export default function Home() {
             >
               <Linkedin className="h-5 w-5 hover:text-primary transition-colors" />
               <span className="sr-only">LinkedIn</span>
-            </Link>
-            <Link
-              href="https://x.com/priyanshu_thone"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-transform hover:scale-125 magnetic-item cursor-hover"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-5 w-5 hover:text-primary transition-colors"
-              >
-                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
-                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
-              </svg>
-              <span className="sr-only">X (formerly Twitter)</span>
-            </Link>
-            <Link
-              href="https://www.instagram.com/the_priyanshu_patra/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-transform hover:scale-125 magnetic-item cursor-hover"
-            >
-              <Instagram className="h-5 w-5 hover:text-primary transition-colors" />
-              <span className="sr-only">Instagram</span>
             </Link>
             {/* Find the section with the Download CV button and replace it with this code: */}
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -1771,8 +1738,8 @@ portfolio()`}
                             whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
                           >
                             <Phone className="h-5 w-5 text-primary" />
-                            <a href="tel:+16232008862" className="hover:text-primary transition-colors code-font">
-                              +1(623)-200-8862
+                            <a href="tel:+14806621078" className="hover:text-primary transition-colors code-font">
+                              +1 4806621078
                             </a>
                           </motion.div>
                           <motion.div
@@ -1807,54 +1774,6 @@ portfolio()`}
                               rel="noopener noreferrer"
                             >
                               github.com/01Priyanshu
-                            </Link>
-                          </motion.div>
-                          <motion.div
-                            className="flex items-center gap-3 transition-all duration-300 hover:translate-x-2 p-2 rounded-lg bg-primary/5 hover-light cursor-hover"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.4, delay: 0.6 }}
-                            whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="20"
-                              height="20"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="h-5 w-5 text-primary"
-                            >
-                              <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
-                              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
-                            </svg>
-                            <Link
-                              href="https://x.com/priyanshu_thone"
-                              className="hover:text-primary transition-colors code-font"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              x.com/priyanshu_thone
-                            </Link>
-                          </motion.div>
-                          <motion.div
-                            className="flex items-center gap-3 transition-all duration-300 hover:translate-x-2 p-2 rounded-lg bg-primary/5 hover-light cursor-hover"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.4, delay: 0.7 }}
-                            whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
-                          >
-                            <Instagram className="h-5 w-5 text-primary" />
-                            <Link
-                              href="https://www.instagram.com/the_priyanshu_patra/"
-                              className="hover:text-primary transition-colors code-font"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              instagram.com/the_priyanshu_patra
                             </Link>
                           </motion.div>
                         </CardContent>
@@ -1898,42 +1817,6 @@ portfolio()`}
                           >
                             <Linkedin className="h-5 w-5 hover:text-primary transition-colors" />
                             <span className="sr-only">LinkedIn</span>
-                          </Link>
-                        </motion.div>
-                        <motion.div whileHover={{ scale: 1.2, rotate: 5 }} whileTap={{ scale: 0.9 }}>
-                          <Link
-                            href="https://x.com/priyanshu_thone"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="transition-transform hover:scale-125 cursor-hover"
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="20"
-                              height="20"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="h-5 w-5 hover:text-primary transition-colors"
-                            >
-                              <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
-                              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
-                            </svg>
-                            <span className="sr-only">X (formerly Twitter)</span>
-                          </Link>
-                        </motion.div>
-                        <motion.div whileHover={{ scale: 1.2, rotate: 5 }} whileTap={{ scale: 0.9 }}>
-                          <Link
-                            href="https://www.instagram.com/the_priyanshu_patra/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="transition-transform hover:scale-125 cursor-hover"
-                          >
-                            <Instagram className="h-5 w-5 hover:text-primary transition-colors" />
-                            <span className="sr-only">Instagram</span>
                           </Link>
                         </motion.div>
                         <motion.div whileHover={{ scale: 1.2, rotate: 5 }} whileTap={{ scale: 0.9 }}>

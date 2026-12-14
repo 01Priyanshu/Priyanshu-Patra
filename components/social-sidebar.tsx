@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import Link from "next/link"
-import { Github, Linkedin, Instagram } from "lucide-react"
+import { Github, Linkedin } from "lucide-react"
 
 interface SocialLink {
   icon: React.ReactNode
@@ -31,36 +31,6 @@ export default function SocialSidebar() {
       action: "Connect",
       href: "https://www.linkedin.com/in/priyanshu-patra-01gg",
       color: "bg-blue-700 hover:bg-blue-600",
-    },
-    {
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-white"
-        >
-          <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
-          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
-        </svg>
-      ),
-      label: "FOLLOW",
-      action: "Follow",
-      href: "https://x.com/priyanshu_thone",
-      color: "bg-black hover:bg-gray-800",
-    },
-    {
-      icon: <Instagram size={24} className="text-white" />,
-      label: "MESSAGE",
-      action: "Message",
-      href: "https://www.instagram.com/the_priyanshu_patra/",
-      color: "bg-pink-700 hover:bg-pink-600",
     },
   ]
 
