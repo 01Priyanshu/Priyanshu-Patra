@@ -594,11 +594,19 @@ export default function Home() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8 }}
                     >
-                      <div className="space-y-2 text-center">
+                      <div className="space-y-4 text-center">
                         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-gradient">About Me</h2>
-                        <p className="text-muted-foreground md:text-lg">
-                          I'm pursuing my M.S. in Data Science, Analytics & Engineering at Arizona State University (Computing & Decision Analytics concentration, 4.0 GPA). I work across data analysis, statistical modeling, applied machine learning, database performance, and information retrieval — asking useful questions, building real systems, and measuring what works.
-                        </p>
+                        <div className="space-y-4 text-muted-foreground md:text-lg leading-relaxed">
+                          <p>
+                            Hi, I&apos;m Priyanshu Patra! I&apos;m currently pursuing my Master&apos;s in Data Science, Analytics and Engineering at Arizona State University, specializing in Computing and Decision Analytics, with a 4.0 GPA.
+                          </p>
+                          <p>
+                            I&apos;m passionate about Data Science, Machine Learning, Artificial Intelligence, and Business Analytics. I enjoy transforming complex data into meaningful insights, building intelligent systems, and solving real-world problems. My projects span multi-agent AI systems, multimodal retrieval, database optimization, statistical analysis, and interactive dashboards.
+                          </p>
+                          <p>
+                            My experience as an Instructional Assistant and Grader at ASU has strengthened my technical, analytical, and communication skills. I&apos;m a curious learner who enjoys exploring emerging technologies, taking on new challenges, and building solutions that make a meaningful impact. Beyond technology, I enjoy playing badminton.
+                          </p>
+                        </div>
                       </div>
 
                       {/* Remove the "My Journey" section */}
