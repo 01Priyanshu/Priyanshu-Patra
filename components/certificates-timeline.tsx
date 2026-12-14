@@ -7,6 +7,36 @@ import CertificatePreview from "./certificate-preview"
 export default function CertificatesTimeline() {
   const certificates = [
     {
+      id: 16,
+      title: "Power BI for Data Analysts by Microsoft Press",
+      issuer: "LinkedIn Learning",
+      date: "Jul 2026",
+      icon: <Award className="h-5 w-5 text-primary" />,
+      imagePath: "/images/powerbi-data-analysts.png",
+      description:
+        "Completed the 8-hour Complete Guide to Power BI for Data Analysts by Microsoft Press on LinkedIn Learning, covering Data Analysis and Microsoft Power BI.",
+    },
+    {
+      id: 17,
+      title: "Salesforce Essential Training",
+      issuer: "LinkedIn Learning",
+      date: "Jul 2026",
+      icon: <Award className="h-5 w-5 text-primary" />,
+      imagePath: "/images/salesforce-essential-training.png",
+      description:
+        "Completed LinkedIn Learning training covering Salesforce.com and Customer Relationship Management (CRM) workflows.",
+    },
+    {
+      id: 18,
+      title: "CRM Basics: Unlock Business Growth through Relationships",
+      issuer: "LinkedIn Learning",
+      date: "Jul 2026",
+      icon: <Award className="h-5 w-5 text-primary" />,
+      imagePath: "/images/crm-basics-linkedin.jpg",
+      description:
+        "Completed PMI Authorized Training Partner course on LinkedIn Learning covering Customer Relationship Management (CRM) fundamentals.",
+    },
+    {
       id: 1,
       title: "AWS Educate Introduction to Generative AI",
       issuer: "AWS",
