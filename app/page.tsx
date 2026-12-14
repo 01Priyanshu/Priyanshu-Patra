@@ -147,14 +147,14 @@ export default function Home() {
       demo: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
     },
     {
-      title: "WeatherVibe — Live Weather Dashboard",
+      title: "IndexMaxxer — PostgreSQL Workload & Index Advisor",
       description:
-        "Designed and deployed a real-time weather dashboard featuring city search, 7-day forecast, UV index tracking, and animated glassmorphism UI. Deployed on Google Cloud Run.",
-      image: "/images/weathervibe.jpg",
-      tags: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
+        "PostgreSQL workload analysis and experimental index advisor built with FastAPI, React, and HypoPG. Contributed benchmark experiments, comparisons, and dashboard visuals; the leading composite index cut estimated cost by 63.7% and measured read time by 29.2%.",
+      image: "/images/indexmaxxer.jpg",
+      tags: ["Python", "PostgreSQL", "HypoPG", "FastAPI", "React"],
       category: "data",
-      github: "https://github.com/01Priyanshu",
-      demo: "https://github.com/01Priyanshu",
+      github: "https://github.com/01Priyanshu/indexmaxxer",
+      demo: "https://github.com/01Priyanshu/indexmaxxer",
     },
     {
       title: "Urban vs Rural Energy Intensity Analysis",
@@ -167,36 +167,66 @@ export default function Home() {
       demo: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing",
     },
     {
+      title: "WeatherVibe — Live Weather Dashboard",
+      description:
+        "Designed and deployed a real-time weather dashboard featuring city search, 7-day forecast, UV index tracking, and animated glassmorphism UI. Deployed on Google Cloud Run.",
+      image: "/images/weathervibe.jpg",
+      tags: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
+      category: "data",
+      github: "https://github.com/01Priyanshu",
+      demo: "https://github.com/01Priyanshu",
+    },
+    {
       title: "Finance Tracker",
       description:
-        "Developed a full-stack web application to track and analyze personal finances using Python, MySQL, and JavaScript.",
+        "Developed a full-stack web application to track and analyze personal finances using the MERN stack, Recharts visualizations, and JWT authentication.",
       image: "/images/finance-tracker.png",
-      tags: ["MERN Stack", "Web Development", "Financial Data"],
+      tags: ["MERN Stack", "React", "MongoDB", "Recharts"],
       category: "data",
       github: "https://github.com/01Priyanshu/Finance-Tracker-A-Smart-Personal-Finance-Management-System",
       demo: "https://finance-tracker-dev.vercel.app/",
     },
     {
+      title: "E-Commerce Intelligence & Recommendation Platform",
+      description:
+        "Built an end-to-end ML-powered e-commerce analytics and recommendation system with 5 production models, automated ETL pipelines, Streamlit dashboards, and FastAPI prediction endpoints.",
+      image: "/images/ecommerce-recommendation.jpg",
+      tags: ["Python", "FastAPI", "Streamlit", "MLflow", "PostgreSQL"],
+      category: "data",
+      github: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
+      demo: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
+    },
+    {
       title: "Wine Quality Analysis",
       description:
-        "Performed exploratory data analysis to identify key factors affecting wine quality from chemical properties.",
+        "Performed exploratory data analysis and predictive modeling to identify key chemical properties driving wine quality.",
       image: "/images/wine-quality.png",
       tags: ["Data Analysis", "Machine Learning", "Python", "EDA"],
       category: "data",
-      github: "https://github.com",
-      demo: "https://example.com",
-    },
-    {
-      title: "E-Commerce Intelligence & Recommendation Platform",
-      description:
-        "Built an end-to-end ML-powered e-commerce analytics and recommendation system, including automated ETL pipelines, customer insights, and real-time prediction APIs.",
-      image: "/images/ecommerce-recommendation.jpg",
-      tags: ["Machine Learning", "ETL", "Python", "Recommendation Systems"],
-      category: "data",
-      github: "https://github.com",
-      demo: "https://example.com",
+      github: "https://github.com/01Priyanshu/AI-Mini-Project",
+      demo: "https://github.com/01Priyanshu/AI-Mini-Project",
     },
     // ===== AI & AGENTIC SYSTEMS PROJECTS =====
+    {
+      title: "MA Rank - Multi Agent Resume Screening System",
+      description:
+        "Built a five-agent LLM pipeline (parsing, normalization, graph writing, ranking, consensus) using LangGraph and Neo4j. Achieved Precision@10 of 0.80 vs. 0.50 for BM25 (nDCG@10: 0.9743) across 500 resumes and 1,534 job postings.",
+      image: "/images/ma-rank.png",
+      tags: ["Python", "LangGraph", "Neo4j", "NLP", "Streamlit"],
+      category: "ai",
+      github: "https://github.com/01Priyanshu/MA-Rank-Multi-Agent-Resume-Screening-and-Skill-Mining-System",
+      demo: "https://ma-rank.streamlit.app/",
+    },
+    {
+      title: "MM-RQR — Multimodal Reasoning-Intensive Retrieval",
+      description:
+        "Team research (CSE 576, ASU) on vision-language query rewriting with a fixed retriever on MRMR (nDCG@10). Implemented and evaluated an evidence-anchor guardrail for 3B and 7B rewriters with automated tests across 88 Design and 80 Traffic queries.",
+      image: "/images/mmr-retrieval.jpg",
+      tags: ["Python", "Vision-Language", "Info Retrieval", "GRPO"],
+      category: "ai",
+      github: "https://github.com/HectorHernandez1/CSE576-project",
+      demo: "https://github.com/HectorHernandez1/CSE576-project",
+    },
     {
       title: "AI Data Analyst Agent",
       description:
@@ -206,16 +236,6 @@ export default function Home() {
       category: "ai",
       github: "https://github.com/01Priyanshu/ai-data-analyst-agent",
       demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
-    },
-    {
-      title: "MA Rank - Multi Agent Resume Screening System",
-      description:
-        "Built a multi-agent LLM pipeline using LangGraph with 5 specialized agents stored in a Neo4j knowledge graph. Developed a composite scoring algorithm (Precision@10: 0.80) and deployed a recruiter-facing Streamlit dashboard for real-time candidate ranking.",
-      image: "/images/ma-rank.png",
-      tags: ["Python", "LangGraph", "Neo4j", "NLP", "Streamlit"],
-      category: "ai",
-      github: "https://github.com/01Priyanshu/MA-Rank-Multi-Agent-Resume-Screening-and-Skill-Mining-System",
-      demo: "https://ma-rank.streamlit.app/",
     },
     {
       title: "AI-Powered Resume Screening System",
@@ -240,22 +260,22 @@ export default function Home() {
     {
       title: "Diet Recommendation System",
       description:
-        "Developed a personalized diet recommendation system using machine learning algorithms to analyze user health profiles and dietary preferences.",
+        "Developed a personalized diet recommendation system using Nearest Neighbors cosine similarity, FastAPI, and Streamlit on 500K+ recipes.",
       image: "/images/diet-recommendation.png",
-      tags: ["Machine Learning", "Python", "Data Analysis"],
+      tags: ["Machine Learning", "FastAPI", "Streamlit", "Python"],
       category: "ai",
-      github: "https://github.com",
-      demo: "https://example.com",
+      github: "https://github.com/01Priyanshu/Diet-Recommendation-System",
+      demo: "https://diet-recommendation-system.streamlit.app/",
     },
     {
       title: "OCR Based Food Allergen Detection and Recommendation System",
       description:
         "Designed a system to detect allergens from food labels using OCR and provide safe alternative recommendations.",
       image: "/images/food-allergen.png",
-      tags: ["OCR", "Python", "Image Processing", "AI"],
+      tags: ["OCR", "Python", "Flask", "AI"],
       category: "ai",
-      github: "https://github.com",
-      demo: "https://example.com",
+      github: "https://github.com/01Priyanshu/OCR-Based-Food-Allergen-Detection-and-Recommendation-System",
+      demo: "https://github.com/01Priyanshu/OCR-Based-Food-Allergen-Detection-and-Recommendation-System",
     },
   ]
 
@@ -510,7 +530,7 @@ export default function Home() {
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.8, delay: 0.6 }}
                       >
-                        <TypingAnimation text="Data Analyst & Data Science Engineer with hands-on experience in data analytics and AI-powered solutions. Proficient in Python, SQL, TensorFlow, and machine learning frameworks." />
+                        <TypingAnimation text="Data Analyst & Data Science Engineer (M.S. at ASU, 4.0 GPA) working across statistical modeling, applied ML, database performance, and information retrieval." />
 
                         <div className="flex flex-col sm:flex-row gap-4 mt-6">
                           <Button
@@ -577,9 +597,7 @@ export default function Home() {
                       <div className="space-y-2 text-center">
                         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-gradient">About Me</h2>
                         <p className="text-muted-foreground md:text-lg">
-                          I'm a Data Analyst & Data Science Engineer passionate about extracting meaningful insights from
-                          complex datasets. With a strong foundation in statistics, programming, and machine learning, I
-                          aim to solve real-world problems through data-driven approaches.
+                          I'm pursuing my M.S. in Data Science, Analytics & Engineering at Arizona State University (Computing & Decision Analytics concentration, 4.0 GPA). I work across data analysis, statistical modeling, applied machine learning, database performance, and information retrieval — asking useful questions, building real systems, and measuring what works.
                         </p>
                       </div>
 
@@ -620,19 +638,19 @@ def portfolio():
       <p>I am a results-driven Computer Science Engineer specializing in Data Science, Artificial Intelligence, and Full-Stack Development. My work reflects a blend of analytical thinking, problem-solving, and creativity, ensuring impactful outcomes across every project.</p>
 
       <h2>Professional Background</h2>
-      <p>Currently pursuing a Master of Science in Data Science, Analytics and Engineering (DSAE) at Arizona State University (GPA: 4.0/4.0), I serve as an Instructional Assistant for CSE 205 and Grader for CSE 511. I bring a strong analytical foundation developed through academic leadership and industry internships.</p>
+      <p>Currently pursuing a Master of Science in Data Science, Analytics and Engineering (Computing & Decision Analytics) at Arizona State University (GPA: 4.0/4.0), I serve as an Instructional Assistant for CSE 205 and Grader for CSE 511. My work spans multi-agent ranking (MA-Rank), PostgreSQL indexing experiments (IndexMaxxer), and multimodal retrieval (MM-RQR).</p>
 
       <h2>Technical Expertise</h2>
       <ul>
-          <li>Machine Learning & Artificial Intelligence</li>
-          <li>Data Science & Analytics</li>
-          <li>Full-Stack Web Development</li>
-          <li>Cloud Computing & Dockerization</li>
-          <li>Algorithm Design & Optimization</li>
+          <li>Machine Learning, NLP & Information Retrieval</li>
+          <li>Data Science, Analytics & BI Dashboards</li>
+          <li>PostgreSQL, Neo4j & Database Performance</li>
+          <li>FastAPI, Flask, Streamlit & Full-Stack Dev</li>
+          <li>Cloud Computing, Docker & Model Evaluation</li>
       </ul>
 
       <h2>Achievements & Certifications</h2>
-      <p>I hold certifications including AWS Educate Introduction to Generative AI, Microsoft AI & ML Engineering, and SQL (Advanced) by HackerRank. My achievements include building cutting-edge data systems and serving as an Instructional Assistant and Grader at Arizona State University.</p>
+      <p>I hold certifications including AWS Educate Introduction to Generative AI, Microsoft AI & ML Engineering, and SQL (Advanced) by HackerRank. My achievements include building data and retrieval systems and serving as an Instructional Assistant and Grader at Arizona State University.</p>
 
       <a href="#projects" class="btn btn-primary">View My Work</a>
       <a href="#contact" class="btn btn-secondary">Contact Me</a>
@@ -692,6 +710,9 @@ portfolio()`}
                               <div>
                                 <div className="font-semibold">
                                   Master of Science in Data Science, Analytics and Engineering (DSAE)
+                                </div>
+                                <div className="text-xs text-muted-foreground">
+                                  Concentration: Computing & Decision Analytics
                                 </div>
                                 <div className="text-sm text-muted-foreground">
                                   Arizona State University, Tempe, AZ, USA • Aug 2025 – Expected May 2027
@@ -784,6 +805,26 @@ portfolio()`}
                           >
                             <Code className="h-4 w-4 text-primary" />
                             <span className="text-sm">NLP</span>
+                          </motion.li>
+                          <motion.li
+                            className="flex items-center gap-2 p-2 rounded-lg bg-primary/5 hover-light transition-all duration-300 hover:translate-x-1 neon-glow cursor-hover"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.9 }}
+                            whileHover={{ scale: 1.05 }}
+                          >
+                            <BookOpen className="h-4 w-4 text-primary" />
+                            <span className="text-sm">Information Retrieval</span>
+                          </motion.li>
+                          <motion.li
+                            className="flex items-center gap-2 p-2 rounded-lg bg-primary/5 hover-light transition-all duration-300 hover:translate-x-1 neon-glow cursor-hover"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 1.0 }}
+                            whileHover={{ scale: 1.05 }}
+                          >
+                            <Server className="h-4 w-4 text-primary" />
+                            <span className="text-sm">Database Systems</span>
                           </motion.li>
                         </ul>
                       </div>
@@ -1343,7 +1384,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Regression", "Hypothesis Testing", "A/B Testing", "Time Series", "Optimization"].map((tag) => (
+                            {["Regression", "Hypothesis Testing", "A/B Testing", "Time Series", "Statsmodels", "Optimization"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1406,7 +1447,7 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> Recommendation Systems
+                                  <span className="text-primary mr-1.5">&gt;</span> Information Retrieval & Ranking
                                 </span>
                                 <span className="text-muted-foreground">88%</span>
                               </div>
@@ -1416,7 +1457,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Scikit-learn", "Random Forest", "GBDT", "PyTorch", "TensorFlow", "NLP", "LLMs"].map((tag) => (
+                            {["Scikit-learn", "PyTorch", "TensorFlow", "NLP", "Info Retrieval", "LangGraph", "Evaluation"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1446,7 +1487,7 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> MySQL & Relational DBs
+                                  <span className="text-primary mr-1.5">&gt;</span> PostgreSQL & MySQL
                                 </span>
                                 <span className="text-muted-foreground">92%</span>
                               </div>
@@ -1479,7 +1520,7 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> Stored Procedures & Tuning
+                                  <span className="text-primary mr-1.5">&gt;</span> Indexing & Query Tuning
                                 </span>
                                 <span className="text-muted-foreground">88%</span>
                               </div>
@@ -1489,7 +1530,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["MySQL", "MongoDB", "Neo4j", "Stored Procedures", "ETL", "Schema Design"].map((tag) => (
+                            {["PostgreSQL", "MySQL", "MongoDB", "Neo4j", "HypoPG", "Stored Procedures", "ETL"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1552,7 +1593,7 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> Flask & Streamlit
+                                  <span className="text-primary mr-1.5">&gt;</span> FastAPI, Flask & Streamlit
                                 </span>
                                 <span className="text-muted-foreground">90%</span>
                               </div>
@@ -1562,7 +1603,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["AWS", "Azure", "GCP", "Docker", "Git", "Flask", "Streamlit"].map((tag) => (
+                            {["AWS", "Azure", "GCP", "Docker", "Git", "FastAPI", "Flask", "Streamlit"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
