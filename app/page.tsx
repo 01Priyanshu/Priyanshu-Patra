@@ -17,8 +17,9 @@ import {
   Terminal,
   Server,
   Monitor,
-  ChevronRight,
-  ChevronLeft,
+  ChevronUp,
+  ChevronDown,
+  ArrowUp,
   Download,
   Phone,
   MapPin,
@@ -38,7 +39,6 @@ import CertificatesTimeline from "@/components/certificates-timeline"
 import CertificatePreview from "@/components/certificate-preview"
 import CodeEditor from "@/components/code-editor"
 
-import SectionTransition from "@/components/section-transition"
 import ColorTransition from "@/components/color-transition"
 import ParticlesBackground from "@/components/particles-background"
 // Update the import section to include the ResumePreview component
@@ -47,59 +47,67 @@ import { getImagePath } from "@/lib/utils"
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("about")
-  const [direction, setDirection] = useState(0)
   const [showScrollToTop, setShowScrollToTop] = useState(false)
 
   // Define the order of sections for navigation
   const sectionOrder = ["about", "education", "experience", "skills", "projects", "contact"]
 
-  // Function to navigate to the next or previous section
-  const navigateSection = (dir: "next" | "prev") => {
-    const currentIndex = sectionOrder.indexOf(activeSection)
-    let newIndex
-
-    if (dir === "next") {
-      newIndex = (currentIndex + 1) % sectionOrder.length
-      setDirection(1)
-    } else {
-      newIndex = currentIndex === 0 ? sectionOrder.length - 1 : currentIndex - 1
-      setDirection(-1)
+  // Function to scroll to a specific section
+  const scrollToSection = (section: string) => {
+    setActiveSection(section)
+    const element = document.getElementById(section)
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" })
     }
-
-    setActiveSection(sectionOrder[newIndex])
   }
 
-  // Handle keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") {
-        navigateSection("next")
-      } else if (e.key === "ArrowLeft") {
-        navigateSection("prev")
+  // Function to navigate up or down between sections
+  const navigateSection = (dir: "next" | "prev") => {
+    const currentIndex = sectionOrder.indexOf(activeSection)
+
+    if (dir === "next") {
+      if (currentIndex < sectionOrder.length - 1) {
+        scrollToSection(sectionOrder[currentIndex + 1])
+      } else {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" })
+      }
+    } else {
+      if (currentIndex > 0) {
+        scrollToSection(sectionOrder[currentIndex - 1])
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" })
       }
     }
+  }
 
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [activeSection])
-
-  // Show scroll to top button after scrolling down
+  // Track active section and scroll-to-top visibility on vertical scroll
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollToTop(window.scrollY > 300)
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection(sectionOrder[sectionOrder.length - 1])
+        return
+      }
+
+      const scrollPosition = window.scrollY + window.innerHeight * 0.35
+      for (let i = sectionOrder.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionOrder[i])
+        if (el && el.offsetTop <= scrollPosition) {
+          setActiveSection(sectionOrder[i])
+          break
+        }
+      }
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    handleScroll()
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   // Function to handle section change
-  const handleSectionChange = (section) => {
-    const currentIndex = sectionOrder.indexOf(activeSection)
-    const newIndex = sectionOrder.indexOf(section)
-
-    setDirection(newIndex > currentIndex ? 1 : -1)
-    setActiveSection(section)
+  const handleSectionChange = (section: string) => {
+    scrollToSection(section)
   }
 
   // Sample project data
@@ -288,7 +296,7 @@ export default function Home() {
   ]
 
   return (
-    <div className="flex min-h-screen flex-col bg-background overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-background overflow-x-clip">
 
       {/* Color Transition Background */}
       <ColorTransition colors={backgroundColors} duration={20} />
@@ -417,52 +425,72 @@ export default function Home() {
         {/* Social Sidebar */}
         <SocialSidebar />
 
-        {/* Section Navigation Buttons */}
-        <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-40 flex flex-col gap-4">
+        {/* Up/Down Vertical Section Navigation Buttons & Indicators */}
+        <div className="fixed left-3 md:left-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-2 rounded-full bg-background/70 backdrop-blur-md border border-primary/20 p-1.5 shadow-lg">
           <motion.button
             onClick={() => navigateSection("prev")}
+            aria-label="Scroll to previous section"
+            title="Previous section"
             className="p-2 rounded-full bg-primary/20 hover:bg-primary/40 transition-colors cursor-hover"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
           >
-            <ChevronLeft className="h-6 w-6 text-primary" />
+            <ChevronUp className="h-5 w-5 text-primary" />
           </motion.button>
-        </div>
 
-        <div className="fixed right-4 top-1/2 transform -translate-y-1/2 z-40 flex flex-col gap-4">
+          <div className="flex flex-col items-center gap-2 py-1">
+            {sectionOrder.map((section) => (
+              <motion.button
+                key={section}
+                onClick={() => handleSectionChange(section)}
+                aria-label={`Jump to ${section} section`}
+                title={section.charAt(0).toUpperCase() + section.slice(1)}
+                className={`w-2.5 h-2.5 rounded-full cursor-hover ${
+                  activeSection === section ? "bg-primary" : "bg-primary/30 hover:bg-primary/60"
+                }`}
+                whileHover={{ scale: 1.25 }}
+                whileTap={{ scale: 0.9 }}
+                animate={activeSection === section ? { scale: [1, 1.25, 1] } : {}}
+                transition={{ duration: 0.4 }}
+              />
+            ))}
+          </div>
+
           <motion.button
             onClick={() => navigateSection("next")}
+            aria-label="Scroll to next section"
+            title="Next section"
             className="p-2 rounded-full bg-primary/20 hover:bg-primary/40 transition-colors cursor-hover"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
           >
-            <ChevronRight className="h-6 w-6 text-primary" />
+            <ChevronDown className="h-5 w-5 text-primary" />
           </motion.button>
         </div>
 
-        {/* Section Indicators */}
-        <div className="fixed left-1/2 bottom-8 transform -translate-x-1/2 z-40 flex gap-2">
-          {sectionOrder.map((section) => (
-            <motion.button
-              key={section}
-              onClick={() => handleSectionChange(section)}
-              className={`w-3 h-3 rounded-full cursor-hover ${
-                activeSection === section ? "bg-primary" : "bg-primary/30"
-              }`}
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.9 }}
-              animate={activeSection === section ? { scale: [1, 1.2, 1] } : {}}
-              transition={{ duration: 0.5 }}
-            />
-          ))}
-        </div>
+        {/* Back to Top Button */}
+        {showScrollToTop && (
+          <motion.button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Scroll to top"
+            title="Back to top"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            className="fixed bottom-6 right-4 z-40 p-3 rounded-full bg-background/80 backdrop-blur-md border border-primary/30 hover:bg-primary/20 shadow-lg shadow-primary/10 transition-colors cursor-hover"
+          >
+            <ArrowUp className="h-5 w-5 text-primary" />
+          </motion.button>
+        )}
 
-        {/* Section Content */}
-        <div className="relative w-full h-[calc(100vh-4rem)] overflow-hidden">
+        {/* Section Content - Vertical Scrolling */}
+        <div className="relative w-full">
           {/* About/Hero Section */}
-          <SectionTransition isActive={activeSection === "about"} direction={direction}>
-            <div className="h-full overflow-y-auto overflow-x-hidden custom-scrollbar">
-              <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-gradient-to-r from-primary/10 via-background to-secondary/10 animate-gradient relative overflow-hidden">
+          <div id="about" className="scroll-mt-16">
+            <div>
+              <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-r from-primary/10 via-background to-secondary/10 animate-gradient relative overflow-hidden">
                 <div className="absolute inset-0 bg-grid"></div>
                 <div className="absolute inset-0 bg-code opacity-30"></div>
                 <div className="container px-4 md:px-6 relative z-10">
@@ -645,11 +673,11 @@ portfolio()`}
                 </div>
               </section>
             </div>
-          </SectionTransition>
+          </div>
 
           {/* Education Section */}
-          <SectionTransition isActive={activeSection === "education"} direction={direction}>
-            <div className="h-full overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div id="education" className="scroll-mt-16">
+            <div>
               <section className="w-full py-12 md:py-24 lg:py-32 bg-background relative">
                 <div className="absolute inset-0 bg-circuit opacity-30"></div>
                 <div className="container px-4 md:px-6 relative z-10">
@@ -818,11 +846,11 @@ portfolio()`}
                 </div>
               </section>
             </div>
-          </SectionTransition>
+          </div>
 
           {/* Experience Section */}
-          <SectionTransition isActive={activeSection === "experience"} direction={direction}>
-            <div className="h-full overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div id="experience" className="scroll-mt-16">
+            <div>
               <section className="w-full py-12 md:py-24 lg:py-32 bg-background relative">
                 <div className="absolute inset-0 bg-circuit opacity-30"></div>
                 <div className="container px-4 md:px-6 relative z-10">
@@ -1120,11 +1148,11 @@ portfolio()`}
                 </div>
               </section>
             </div>
-          </SectionTransition>
+          </div>
 
           {/* Skills Section */}
-          <SectionTransition isActive={activeSection === "skills"} direction={direction}>
-            <div className="h-full overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div id="skills" className="scroll-mt-16">
+            <div>
               <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-primary/5 to-secondary/5 relative code-bg">
                 <div className="absolute inset-0 bg-dots"></div>
                 <div className="container px-4 md:px-6 relative z-10">
@@ -1591,11 +1619,11 @@ portfolio()`}
                 </div>
               </section>
             </div>
-          </SectionTransition>
+          </div>
 
           {/* Projects Section */}
-          <SectionTransition isActive={activeSection === "projects"} direction={direction}>
-            <div className="h-full overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div id="projects" className="scroll-mt-16">
+            <div>
               <section className="w-full py-12 md:py-24 lg:py-32 bg-background relative">
                 <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-secondary/5 to-transparent"></div>
                 <div className="absolute inset-0 bg-code opacity-20"></div>
@@ -1661,11 +1689,11 @@ portfolio()`}
                 </div>
               </section>
             </div>
-          </SectionTransition>
+          </div>
 
           {/* Contact Section */}
-          <SectionTransition isActive={activeSection === "contact"} direction={direction}>
-            <div className="h-full overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div id="contact" className="scroll-mt-16">
+            <div>
               <section className="w-full py-12 md:py-24 lg:py-32 bg-background relative">
                 <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-secondary/5 to-transparent"></div>
                 <div className="absolute inset-0 bg-code opacity-20"></div>
@@ -1834,7 +1862,7 @@ portfolio()`}
                 </div>
               </section>
             </div>
-          </SectionTransition>
+          </div>
         </div>
       </main>
     </div>
