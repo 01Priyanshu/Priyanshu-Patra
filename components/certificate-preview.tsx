@@ -61,7 +61,7 @@ export default function CertificatePreview({ title, imagePath, issuer, date, des
               )}
             </div>
           )}
-          <div className="relative w-full h-[500px] border border-primary/10 rounded-lg overflow-hidden bg-white">
+          <div className="relative w-full h-[260px] sm:h-[400px] md:h-[500px] border border-primary/10 rounded-lg overflow-hidden bg-white">
             <Image src={getImagePath(imagePath || "/placeholder.svg")} alt={title} fill className="object-contain" priority />
           </div>
         </div>

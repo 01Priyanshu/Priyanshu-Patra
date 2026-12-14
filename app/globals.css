@@ -454,6 +454,14 @@ html {
   animation: typing 3.5s steps(40, end), blink .75s step-end infinite;
 }
 
+@media (max-width: 767px) {
+  .typing-effect {
+    white-space: normal;
+    border-right: none;
+    animation: none;
+  }
+}
+
 /* ═══════════════════════════════════════
    SKILL CARD
 ═══════════════════════════════════════ */

@@ -25,6 +25,8 @@ import {
   MapPin,
   GraduationCap,
   BookOpen,
+  Menu,
+  X,
 } from "lucide-react"
 import { motion } from "framer-motion"
 
@@ -49,6 +51,7 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("about")
   const [showScrollToTop, setShowScrollToTop] = useState(false)
   const [activeProjectField, setActiveProjectField] = useState("all")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   // Define the order of sections for navigation
   const sectionOrder = ["about", "education", "experience", "skills", "projects", "contact"]
@@ -64,6 +67,7 @@ export default function Home() {
   // Function to scroll to a specific section
   const scrollToSection = (section: string) => {
     setActiveSection(section)
+    setMobileMenuOpen(false)
     const element = document.getElementById(section)
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -358,11 +362,11 @@ export default function Home() {
       </div>
 
       <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-lg shadow-black/20">
-        <div className="container flex h-16 items-center justify-between">
+        <div className="container px-4 md:px-6 flex h-16 items-center justify-between">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-            <Link href="/" className="flex items-center gap-2 font-bold text-xl group cursor-hover">
-              <Terminal className="h-5 w-5 text-primary group-hover:animate-bounce-slow transition-colors" />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary animate-gradient bg-size-200">
+            <Link href="/" className="flex items-center gap-2 font-bold text-lg sm:text-xl group cursor-hover">
+              <Terminal className="h-5 w-5 text-primary group-hover:animate-bounce-slow transition-colors shrink-0" />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary animate-gradient bg-size-200 whitespace-nowrap">
                 Priyanshu Patra
               </span>
             </Link>
@@ -399,7 +403,7 @@ export default function Home() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-4"
+            className="flex items-center gap-3 sm:gap-4"
           >
             <Link
               href="https://github.com/01Priyanshu"
@@ -419,7 +423,6 @@ export default function Home() {
               <Linkedin className="h-5 w-5 hover:text-primary transition-colors" />
               <span className="sr-only">LinkedIn</span>
             </Link>
-            {/* Find the section with the Download CV button and replace it with this code: */}
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
                 className="hidden md:flex bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 neon-glow cursor-hover"
@@ -429,16 +432,45 @@ export default function Home() {
                 Contact Me
               </Button>
             </motion.div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="md:hidden p-2 rounded-lg border border-primary/20 bg-primary/10 text-foreground hover:bg-primary/20 transition-colors"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </motion.div>
         </div>
+
+        {/* Mobile / Tablet Dropdown Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-white/10 bg-background/95 backdrop-blur-xl px-4 py-4 space-y-2">
+            <div className="grid grid-cols-2 gap-2">
+              {sectionOrder.map((section) => (
+                <button
+                  key={section}
+                  onClick={() => handleSectionChange(section)}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium text-left transition-colors ${
+                    activeSection === section
+                      ? "bg-primary/20 text-primary border border-primary/30"
+                      : "bg-primary/5 text-foreground hover:bg-primary/10"
+                  }`}
+                >
+                  {section.charAt(0).toUpperCase() + section.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       <main className="flex-1 relative">
         {/* Social Sidebar */}
         <SocialSidebar />
 
-        {/* Up/Down Vertical Section Navigation Buttons & Indicators */}
-        <div className="fixed left-3 md:left-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-2 rounded-full bg-background/70 backdrop-blur-md border border-primary/20 p-1.5 shadow-lg">
+        {/* Up/Down Vertical Section Navigation Buttons & Indicators (Desktop & Tablet) */}
+        <div className="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 rounded-full bg-background/70 backdrop-blur-md border border-primary/20 p-1.5 shadow-lg">
           <motion.button
             onClick={() => navigateSection("prev")}
             aria-label="Scroll to previous section"
@@ -480,6 +512,26 @@ export default function Home() {
           </motion.button>
         </div>
 
+        {/* Compact Up/Down Navigation Pill (Mobile) */}
+        <div className="flex md:hidden fixed bottom-4 left-4 z-40 flex-col items-center gap-1.5 rounded-full bg-background/85 backdrop-blur-md border border-primary/25 p-1 shadow-lg">
+          <button
+            type="button"
+            onClick={() => navigateSection("prev")}
+            aria-label="Scroll to previous section"
+            className="p-2 rounded-full bg-primary/20 active:bg-primary/40 transition-colors"
+          >
+            <ChevronUp className="h-4 w-4 text-primary" />
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateSection("next")}
+            aria-label="Scroll to next section"
+            className="p-2 rounded-full bg-primary/20 active:bg-primary/40 transition-colors"
+          >
+            <ChevronDown className="h-4 w-4 text-primary" />
+          </button>
+        </div>
+
         {/* Back to Top Button */}
         {showScrollToTop && (
           <motion.button
@@ -491,7 +543,7 @@ export default function Home() {
             exit={{ opacity: 0, scale: 0.8 }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            className="fixed bottom-6 right-4 z-40 p-3 rounded-full bg-background/80 backdrop-blur-md border border-primary/30 hover:bg-primary/20 shadow-lg shadow-primary/10 transition-colors cursor-hover"
+            className="fixed bottom-4 right-4 md:bottom-6 md:right-4 z-40 p-3 rounded-full bg-background/85 backdrop-blur-md border border-primary/30 hover:bg-primary/20 shadow-lg shadow-primary/10 transition-colors cursor-hover"
           >
             <ArrowUp className="h-5 w-5 text-primary" />
           </motion.button>
@@ -611,7 +663,7 @@ export default function Home() {
                             I&apos;m passionate about Data Science, Machine Learning, Artificial Intelligence, and Business Analytics. I enjoy transforming complex data into meaningful insights, building intelligent systems, and solving real-world problems. My projects span multi-agent AI systems, multimodal retrieval, database optimization, statistical analysis, and interactive dashboards.
                           </p>
                           <p>
-                            My experience as an Instructional Assistant and Grader at ASU has strengthened my technical, analytical, and communication skills. I&apos;m a curious learner who enjoys exploring emerging technologies, taking on new challenges, and building solutions that make a meaningful impact. Beyond technology, I enjoy playing badminton.
+                            My experience as an Instructional Assistant and Grader at ASU has strengthened my technical, analytical, and communication skills. I&apos;m a curious learner who enjoys exploring emerging technologies, taking on new challenges, and building solutions that make a meaningful impact.
                           </p>
                         </div>
                       </div>
@@ -621,7 +673,7 @@ export default function Home() {
 
                     {/* Code Editor Column */}
                     <motion.div
-                      className="flex flex-col space-y-4"
+                      className="flex flex-col space-y-4 min-w-0"
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8, delay: 0.2 }}
@@ -780,7 +832,7 @@ portfolio()`}
                           <Zap className="h-6 w-6 text-accent" />
                           <span>Research Interests</span>
                         </motion.h3>
-                        <ul className="grid grid-cols-2 gap-2">
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <motion.li
                             className="flex items-center gap-2 p-2 rounded-lg bg-primary/5 hover-light transition-all duration-300 hover:translate-x-1 neon-glow cursor-hover"
                             initial={{ opacity: 0, y: 20 }}
@@ -874,7 +926,7 @@ portfolio()`}
                   <div className="mx-auto max-w-5xl space-y-8">
                     {/* Experience 1: ASU IA */}
                     <motion.div
-                      className="relative pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
+                      className="relative pl-6 sm:pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: 0.05 }}
@@ -886,23 +938,29 @@ portfolio()`}
                       <div className="space-y-2 transition-all duration-300 hover:translate-x-2 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover-light animated-border cursor-hover">
                         <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                              <Star className="h-5 w-5 text-accent" />
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                              <Star className="h-5 w-5 text-accent shrink-0" />
                               Arizona State University
                             </h3>
                             <p className="text-sm font-medium text-primary">Instructional Assistant, CSE 205: Object Oriented Programming & Data Structures</p>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ, USA</Badge>
                           </div>
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Guided students in debugging Java programs, diagnosing logic errors, and applying object-oriented programming and data structures concepts to resolve implementation challenges.
+                            Guided undergraduate students through Java, object-oriented programming principles, and core data structures during weekly office hours and course discussions.
                           </li>
                           <li>
-                            Analyzed programming assignments and communicated technical solutions through structured guidance, helping students troubleshoot code and strengthen problem-solving skills.
+                            Helped students debug Java programs, trace logic errors, and work through implementation roadblocks on coding assignments.
+                          </li>
+                          <li>
+                            Reviewed assignment specs one-on-one and walked through clear problem-solving strategies to help students build independent debugging habits.
+                          </li>
+                          <li>
+                            Supported day-to-day instructional operations, including Honorlock exam reviews and coordinating grading and course logistics with the teaching team.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
@@ -927,7 +985,7 @@ portfolio()`}
 
                     {/* Experience 2: ASU Grader */}
                     <motion.div
-                      className="relative pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
+                      className="relative pl-6 sm:pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: 0.1 }}
@@ -939,23 +997,29 @@ portfolio()`}
                       <div className="space-y-2 transition-all duration-300 hover:translate-x-2 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover-light animated-border cursor-hover">
                         <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                              <Star className="h-5 w-5 text-accent" />
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                              <Star className="h-5 w-5 text-accent shrink-0" />
                               Arizona State University
                             </h3>
                             <p className="text-sm font-medium text-primary">Grader, CSE 511: Data Processing at Scale</p>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ, USA</Badge>
                           </div>
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Validated database programming submissions using automated test suites, investigated unexpected outputs, and documented discrepancies against established evaluation criteria.
+                            Evaluated graduate-level database and distributed data processing assignments using course rubrics to deliver consistent, constructive feedback.
                           </li>
                           <li>
-                            Reconciled attendance and assessment records, investigated inconsistencies, and coordinated corrections with instructional staff to maintain accurate records.
+                            Validated database programming submissions against automated test suites, investigated unexpected outputs, and documented discrepancies against grading criteria.
+                          </li>
+                          <li>
+                            Reconciled attendance and assessment records across the course roster, tracking down inconsistencies and coordinating corrections with instructional staff.
+                          </li>
+                          <li>
+                            Collaborated closely with the instructor and teaching team to resolve grading questions and complete evaluations on schedule.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
@@ -977,7 +1041,7 @@ portfolio()`}
 
                     {/* Experience 3: Microsoft & SAP */}
                     <motion.div
-                      className="relative pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
+                      className="relative pl-6 sm:pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: 0.15 }}
@@ -987,15 +1051,15 @@ portfolio()`}
                         <span className="text-xs font-bold">3</span>
                       </div>
                       <div className="space-y-2 transition-all duration-300 hover:translate-x-2 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover-light animated-border cursor-hover">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                              <Star className="h-5 w-5 text-accent" />
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                              <Star className="h-5 w-5 text-accent shrink-0" />
                               Edunet Foundation, Microsoft & SAP Initiative
                             </h3>
                             <p className="text-sm font-medium text-primary">AICTE Virtual Intern</p>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Feb 2025 – Mar 2025</Badge>
                             <CertificatePreview
                               title="Microsoft & SAP Internship Certificate"
@@ -1003,9 +1067,20 @@ portfolio()`}
                             />
                           </div>
                         </div>
-                        <p className="text-muted-foreground">
-                          Developed an NLP-based resume screening pipeline using Python and spaCy for candidate scoring and ranking during a mentor-guided virtual internship. Built a Flask REST API to serve the screening model and return resume scores.
-                        </p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
+                          <li>
+                            Developed an NLP-based resume screening and candidate ranking pipeline using Python and spaCy to score applicants against role requirements.
+                          </li>
+                          <li>
+                            Built a Flask REST API to serve the screening model and return structured match scores for uploaded resumes.
+                          </li>
+                          <li>
+                            Standardized text extraction and preprocessing for incoming resume files, helping reduce manual screening time by ~20% in project testing.
+                          </li>
+                          <li>
+                            Joined technical workshops and mentor reviews with Microsoft and SAP engineers, refining the ranking logic and presenting the final workflow.
+                          </li>
+                        </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Python
@@ -1025,7 +1100,7 @@ portfolio()`}
 
                     {/* Experience 4: Shell */}
                     <motion.div
-                      className="relative pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
+                      className="relative pl-6 sm:pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: 0.2 }}
@@ -1035,15 +1110,15 @@ portfolio()`}
                         <span className="text-xs font-bold">4</span>
                       </div>
                       <div className="space-y-2 transition-all duration-300 hover:translate-x-2 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover-light animated-border cursor-hover">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                              <Star className="h-5 w-5 text-accent" />
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                              <Star className="h-5 w-5 text-accent shrink-0" />
                               Edunet Foundation in collaboration with Shell
                             </h3>
                             <p className="text-sm font-medium text-primary">AI Intern</p>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Dec 2024 – Jan 2025</Badge>
                             <CertificatePreview
                               title="Shell Internship Certificate"
@@ -1051,9 +1126,17 @@ portfolio()`}
                             />
                           </div>
                         </div>
-                        <p className="text-muted-foreground">
-                          Developed Helpmate – an AI-driven Wellness Health Chatbot for health assistance and recommendations. Optimized chatbot responses using data modeling techniques for improved user interaction. Incorporated mentor feedback and presented the final project to industry experts.
-                        </p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
+                          <li>
+                            Built Helpmate, an NLP-driven wellness and health chatbot designed to answer user queries and provide personalized health guidance.
+                          </li>
+                          <li>
+                            Improved intent classification and response quality through iterative prompt/data modeling so conversations stayed relevant and natural.
+                          </li>
+                          <li>
+                            Worked through weekly mentor check-ins to address edge cases and UX flow, then presented the completed chatbot to Shell industry reviewers.
+                          </li>
+                        </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             AI
@@ -1073,7 +1156,7 @@ portfolio()`}
 
                     {/* Experience 5: EY GDS */}
                     <motion.div
-                      className="relative pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
+                      className="relative pl-6 sm:pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: 0.25 }}
@@ -1083,15 +1166,15 @@ portfolio()`}
                         <span className="text-xs font-bold">5</span>
                       </div>
                       <div className="space-y-2 transition-all duration-300 hover:translate-x-2 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover-light animated-border cursor-hover">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                              <Star className="h-5 w-5 text-accent" />
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                              <Star className="h-5 w-5 text-accent shrink-0" />
                               Edunet Foundation, EY-GDS Initiative
                             </h3>
                             <p className="text-sm font-medium text-primary">AICTE Virtual Intern</p>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Sep 2024 – Nov 2024</Badge>
                             <CertificatePreview
                               title="EY GDS Internship Certificate"
@@ -1099,9 +1182,20 @@ portfolio()`}
                             />
                           </div>
                         </div>
-                        <p className="text-muted-foreground">
-                          Built an expense tracking application using the MERN stack and Recharts, providing visual summaries of recorded expenses during a mentor-guided virtual internship. Implemented JWT authentication and role-based access control to separate user data in an AWS-hosted application.
-                        </p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
+                          <li>
+                            Built a full-stack personal expense tracking web app using the MERN stack (MongoDB, Express, React, Node.js) with interactive Recharts visualizations for spending summaries.
+                          </li>
+                          <li>
+                            Implemented JWT authentication and role-based access control (RBAC) to isolate user data securely across an AWS-hosted deployment.
+                          </li>
+                          <li>
+                            Designed RESTful backend endpoints and Redux state management so users could log transactions, categorize expenses, and monitor monthly budgets smoothly.
+                          </li>
+                          <li>
+                            Delivered weekly sprint milestones and demoed UI/UX enhancements to EY industry mentors.
+                          </li>
+                        </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             MERN Stack
@@ -1121,7 +1215,7 @@ portfolio()`}
 
                     {/* Experience 6: IBM */}
                     <motion.div
-                      className="relative pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
+                      className="relative pl-6 sm:pl-8 pb-8 border-l-2 border-primary/50 transition-all duration-300 hover:border-l-primary"
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: 0.3 }}
@@ -1131,15 +1225,15 @@ portfolio()`}
                         <span className="text-xs font-bold">6</span>
                       </div>
                       <div className="space-y-2 transition-all duration-300 hover:translate-x-2 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover-light animated-border cursor-hover">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                              <Star className="h-5 w-5 text-accent" />
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                              <Star className="h-5 w-5 text-accent shrink-0" />
                               Edunet Foundation in collaboration with IBM
                             </h3>
                             <p className="text-sm font-medium text-primary">AI Intern</p>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Aug 2023 – Oct 2023</Badge>
                             <CertificatePreview
                               title="IBM Internship Certificate"
@@ -1147,9 +1241,17 @@ portfolio()`}
                             />
                           </div>
                         </div>
-                        <p className="text-muted-foreground">
-                          Developed a Keylogger to securely monitor and record keystrokes using AI-driven solutions. Researched keylogging techniques, enhancing knowledge of AI applications in data security. Completed milestones ahead of schedule and delivered a final presentation showcasing system capabilities.
-                        </p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
+                          <li>
+                            Built a Python-based keystroke monitoring prototype to study how input logging operates and explore AI-assisted anomaly detection for endpoint security.
+                          </li>
+                          <li>
+                            Researched keylogging mechanics, data capture workflows, and defensive security safeguards to better understand common threat vectors.
+                          </li>
+                          <li>
+                            Completed all internship milestones ahead of schedule and presented the system architecture and findings in the final IBM SkillsBuild evaluation.
+                          </li>
+                        </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             AI
@@ -1712,7 +1814,7 @@ portfolio()`}
                         const fieldProjects = projects.filter((p) => p.category === field.id)
                         return (
                           <div key={field.id} className="space-y-6">
-                            <div className="flex items-center justify-between border-b border-primary/20 pb-2">
+                            <div className="flex items-center justify-between flex-wrap gap-2 border-b border-primary/20 pb-2">
                               <h3 className="text-2xl font-bold text-primary">{field.label}</h3>
                               <span className="text-xs font-medium text-muted-foreground code-font">
                                 {fieldProjects.length} {fieldProjects.length === 1 ? "project" : "projects"}
@@ -1791,8 +1893,8 @@ portfolio()`}
                             transition={{ duration: 0.4, delay: 0.25 }}
                             whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
                           >
-                            <MapPin className="h-5 w-5 text-primary" />
-                            <span className="code-font">Tempe, AZ, USA</span>
+                            <MapPin className="h-5 w-5 text-primary shrink-0" />
+                            <span className="code-font text-sm sm:text-base">Tempe, AZ, USA</span>
                           </motion.div>
                           <motion.div
                             className="flex items-center gap-3 transition-all duration-300 hover:translate-x-2 p-2 rounded-lg bg-primary/5 hover-light cursor-hover"
@@ -1801,8 +1903,8 @@ portfolio()`}
                             transition={{ duration: 0.4, delay: 0.3 }}
                             whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
                           >
-                            <Mail className="h-5 w-5 text-primary" />
-                            <a href="mailto:patrapriyanshu22@gmail.com" className="hover:text-primary transition-colors code-font">
+                            <Mail className="h-5 w-5 text-primary shrink-0" />
+                            <a href="mailto:patrapriyanshu22@gmail.com" className="hover:text-primary transition-colors code-font text-sm sm:text-base break-all sm:break-normal">
                               patrapriyanshu22@gmail.com
                             </a>
                           </motion.div>
@@ -1813,8 +1915,8 @@ portfolio()`}
                             transition={{ duration: 0.4, delay: 0.35 }}
                             whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
                           >
-                            <Phone className="h-5 w-5 text-primary" />
-                            <a href="tel:+14806621078" className="hover:text-primary transition-colors code-font">
+                            <Phone className="h-5 w-5 text-primary shrink-0" />
+                            <a href="tel:+14806621078" className="hover:text-primary transition-colors code-font text-sm sm:text-base">
                               +1 4806621078
                             </a>
                           </motion.div>
@@ -1825,10 +1927,10 @@ portfolio()`}
                             transition={{ duration: 0.4, delay: 0.4 }}
                             whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
                           >
-                            <Linkedin className="h-5 w-5 text-primary" />
+                            <Linkedin className="h-5 w-5 text-primary shrink-0" />
                             <Link
                               href="https://www.linkedin.com/in/priyanshu-patra-01gg"
-                              className="hover:text-primary transition-colors code-font"
+                              className="hover:text-primary transition-colors code-font text-sm sm:text-base break-all sm:break-normal"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -1842,10 +1944,10 @@ portfolio()`}
                             transition={{ duration: 0.4, delay: 0.5 }}
                             whileHover={{ x: 10, backgroundColor: "rgba(255, 59, 48, 0.15)" }}
                           >
-                            <Github className="h-5 w-5 text-primary" />
+                            <Github className="h-5 w-5 text-primary shrink-0" />
                             <Link
                               href="https://github.com/01Priyanshu"
-                              className="hover:text-primary transition-colors code-font"
+                              className="hover:text-primary transition-colors code-font text-sm sm:text-base break-all sm:break-normal"
                               target="_blank"
                               rel="noopener noreferrer"
                             >

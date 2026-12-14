@@ -181,26 +181,26 @@ export default function CertificatesTimeline() {
 
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-accent to-secondary h-full ml-6"></div>
+          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-accent to-secondary h-full ml-4 sm:ml-6"></div>
 
           {/* Timeline items */}
-          <div className="space-y-8 relative z-10 ml-14 max-h-[600px] overflow-y-auto pr-4">
+          <div className="space-y-6 sm:space-y-8 relative z-10 ml-11 sm:ml-14 max-h-[500px] sm:max-h-[600px] overflow-y-auto pr-2 sm:pr-4">
             {certificates.map((cert) => (
               <div key={cert.id} className="relative">
                 {/* Timeline dot */}
-                <div className="absolute -left-14 top-0 flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground">
+                <div className="absolute -left-11 sm:-left-14 top-0 flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground">
                   {cert.icon}
                 </div>
 
                 {/* Certificate card */}
                 <Card className="border-primary/10 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-1">
                   <CardContent className="p-4">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h4 className="font-bold">{cert.title}</h4>
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                      <div className="min-w-0">
+                        <h4 className="font-bold text-sm sm:text-base">{cert.title}</h4>
                         <p className="text-sm text-muted-foreground">{cert.issuer}</p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 shrink-0">
                         <Badge className="flex items-center gap-1 bg-primary/10 text-foreground">
                           <Calendar className="h-3 w-3" />
                           {cert.date}
