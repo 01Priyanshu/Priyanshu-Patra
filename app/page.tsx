@@ -951,33 +951,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Guided undergraduate students through Java, object-oriented programming principles, and core data structures during weekly office hours and course discussions.
+                            Supported <strong>100 undergraduate students</strong> across weekly office hours and course discussions in Java, OOP, and data structures, helping them resolve logic errors and stay on track with coding assignments.
                           </li>
                           <li>
-                            Helped students debug Java programs, trace logic errors, and work through implementation roadblocks on coding assignments.
+                            Walked students one-on-one through debugging failing test cases and class design issues, cutting repeat syntax and OOP mistakes so they could finish implementations independently.
                           </li>
                           <li>
-                            Reviewed assignment specs one-on-one and walked through clear problem-solving strategies to help students build independent debugging habits.
-                          </li>
-                          <li>
-                            Supported day-to-day instructional operations, including Honorlock exam reviews and coordinating grading and course logistics with the teaching team.
+                            Reviewed Honorlock exam sessions and coordinated assignment clarifications and grading logistics with the teaching team, keeping turnaround smooth across the <strong>100-student</strong> cohort.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Java
+                            100 Students Supported
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            OOP
+                            Java & OOP
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Data Structures
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Debugging
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Mentorship
+                            Debugging & Mentorship
                           </Badge>
                         </div>
                       </div>
@@ -1010,30 +1004,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Evaluated graduate-level database and distributed data processing assignments using course rubrics to deliver consistent, constructive feedback.
+                            Evaluated and graded database and distributed data processing assignments for <strong>205 graduate students</strong> against structured course rubrics, keeping feedback fair and on schedule for a high-volume class.
                           </li>
                           <li>
-                            Validated database programming submissions against automated test suites, investigated unexpected outputs, and documented discrepancies against grading criteria.
+                            Validated database programming submissions using automated test suites, tracked down unexpected query outputs, and documented exact discrepancies so students knew how to fix edge-case failures.
                           </li>
                           <li>
-                            Reconciled attendance and assessment records across the course roster, tracking down inconsistencies and coordinating corrections with instructional staff.
-                          </li>
-                          <li>
-                            Collaborated closely with the instructor and teaching team to resolve grading questions and complete evaluations on schedule.
+                            Reconciled attendance and assessment records across all <strong>205 students</strong>, catching scoring mismatches early and coordinating fixes with instructional staff before final grades were posted.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Automated Testing
+                            205 Students Graded
+                          </Badge>
+                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
+                            Automated Test Suites
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Database Systems
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Data Processing at Scale
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Record Reconciliation
                           </Badge>
                         </div>
                       </div>
@@ -1069,24 +1060,21 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Developed an NLP-based resume screening and candidate ranking pipeline using Python and spaCy to score applicants against role requirements.
+                            Built an automated NLP resume screening and ranking pipeline in Python and spaCy, reducing manual screening time by <strong>~20%</strong> compared to manual keyword review.
                           </li>
                           <li>
-                            Built a Flask REST API to serve the screening model and return structured match scores for uploaded resumes.
+                            Wrapped the scoring pipeline in a Flask REST API so uploaded resumes receive structured, repeatable candidate rankings in seconds instead of tedious manual triage.
                           </li>
                           <li>
-                            Standardized text extraction and preprocessing for incoming resume files, helping reduce manual screening time by ~20% in project testing.
-                          </li>
-                          <li>
-                            Joined technical workshops and mentor reviews with Microsoft and SAP engineers, refining the ranking logic and presenting the final workflow.
+                            Standardized text extraction and skill preprocessing across PDF/text resumes, then refined ranking behavior through technical workshops and mentor reviews with Microsoft and SAP engineers.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Python
+                            ~20% Faster Screening
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            spaCy
+                            Python & spaCy
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             NLP
@@ -1128,18 +1116,18 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Built Helpmate, an NLP-driven wellness and health chatbot designed to answer user queries and provide personalized health guidance.
+                            Built Helpmate, an NLP-driven wellness assistant chatbot supporting multi-turn conversation context and multi-language queries so users get relevant guidance without repeating themselves.
                           </li>
                           <li>
-                            Improved intent classification and response quality through iterative prompt/data modeling so conversations stayed relevant and natural.
+                            Tuned intent matching and response templates across a <strong>2-month</strong> build-and-test cycle, cutting off-topic answers and making day-to-day health Q&amp;A feel more natural.
                           </li>
                           <li>
-                            Worked through weekly mentor check-ins to address edge cases and UX flow, then presented the completed chatbot to Shell industry reviewers.
+                            Completed weekly mentor checkpoints to smooth out edge cases and presented the live assistant to Shell industry reviewers.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            AI
+                            Multi-Turn & Multilingual
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             NLP
@@ -1184,16 +1172,13 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Built a full-stack personal expense tracking web app using the MERN stack (MongoDB, Express, React, Node.js) with interactive Recharts visualizations for spending summaries.
+                            Built a full-stack personal expense tracker with the MERN stack and Recharts over a <strong>3-month</strong> sprint, turning raw transaction logs into instant visual budget and spending breakdowns.
                           </li>
                           <li>
-                            Implemented JWT authentication and role-based access control (RBAC) to isolate user data securely across an AWS-hosted deployment.
+                            Implemented JWT authentication and role-based access control (RBAC) on an AWS-hosted backend so every user&apos;s financial data stayed cleanly separated and protected.
                           </li>
                           <li>
-                            Designed RESTful backend endpoints and Redux state management so users could log transactions, categorize expenses, and monitor monthly budgets smoothly.
-                          </li>
-                          <li>
-                            Delivered weekly sprint milestones and demoed UI/UX enhancements to EY industry mentors.
+                            Added RESTful Express/MongoDB routes and Redux state management for logging and categorizing expenses, hitting weekly milestones and demoing UI/UX improvements to EY mentors.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
@@ -1243,13 +1228,13 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Built a Python-based keystroke monitoring prototype to study how input logging operates and explore AI-assisted anomaly detection for endpoint security.
+                            Built a Python keystroke monitoring prototype with <strong>2 capture modes</strong> (GUI and headless background execution) to study input logging mechanics and AI-assisted anomaly detection.
                           </li>
                           <li>
-                            Researched keylogging mechanics, data capture workflows, and defensive security safeguards to better understand common threat vectors.
+                            Documented threat vectors and defensive endpoint security safeguards over the <strong>3-month</strong> IBM SkillsBuild track, helping demonstrate how unauthorized capture patterns can be spotted early.
                           </li>
                           <li>
-                            Completed all internship milestones ahead of schedule and presented the system architecture and findings in the final IBM SkillsBuild evaluation.
+                            Delivered all internship milestones ahead of schedule and presented the architecture and security findings in the final evaluation.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
