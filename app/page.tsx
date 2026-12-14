@@ -48,9 +48,18 @@ import { getImagePath } from "@/lib/utils"
 export default function Home() {
   const [activeSection, setActiveSection] = useState("about")
   const [showScrollToTop, setShowScrollToTop] = useState(false)
+  const [activeProjectField, setActiveProjectField] = useState("all")
 
   // Define the order of sections for navigation
   const sectionOrder = ["about", "education", "experience", "skills", "projects", "contact"]
+
+  const projectFields = [
+    { id: "bi", label: "Business Intelligence & Dashboards" },
+    { id: "data-science", label: "Data Science & Database Systems" },
+    { id: "ai-ir", label: "Agentic AI, NLP & Retrieval" },
+    { id: "ml-cv", label: "Applied ML & Computer Vision" },
+    { id: "web-cloud", label: "Full-Stack & Cloud Applications" },
+  ]
 
   // Function to scroll to a specific section
   const scrollToSection = (section: string) => {
@@ -112,14 +121,14 @@ export default function Home() {
 
   // Sample project data
   const projects = [
-    // ===== DATA ANALYST / DATA SCIENCE PROJECTS =====
+    // ===== BUSINESS INTELLIGENCE & DASHBOARDS =====
     {
       title: "E-Commerce Sales Dashboard",
       description:
         "Power BI dashboard analyzing e-commerce sales performance by state, category, payment mode, and monthly profit trends. Built with DAX measures and interactive slicers.",
       image: "/images/ecommerce-sales-dashboard.png",
       tags: ["Power BI", "DAX"],
-      category: "data",
+      category: "bi",
       github: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
       demo: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
     },
@@ -129,7 +138,7 @@ export default function Home() {
         "Excel dashboard tracking call centre KPIs (call volume, avg handle time, customer satisfaction, agent performance) using a Power Pivot data model and DAX measures across 4 sheets.",
       image: "/images/call-centre-dashboard.png",
       tags: ["Excel", "Power Pivot", "DAX"],
-      category: "data",
+      category: "bi",
       github: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
       demo: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
     },
@@ -139,7 +148,7 @@ export default function Home() {
         "Tableau dashboard analyzing 1,300+ customer reviews, covering ratings, aircraft type, country, and monthly trends, with interactive filters.",
       image: "/images/british-airways-dashboard.png",
       tags: ["Tableau"],
-      category: "data",
+      category: "bi",
       github: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
       demo: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
     },
@@ -149,17 +158,18 @@ export default function Home() {
         "Excel dashboard analyzing food insecurity and food bank coverage gaps across DC, Maryland, and Virginia (2014–2015) using PivotTables and a filled map.",
       image: "/images/food-insecurity-dashboard.png",
       tags: ["Excel", "Pivot Tables"],
-      category: "data",
+      category: "bi",
       github: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
       demo: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
     },
+    // ===== DATA SCIENCE & DATABASE SYSTEMS =====
     {
       title: "IndexMaxxer - PostgreSQL Workload & Index Advisor",
       description:
         "PostgreSQL workload analysis and experimental index advisor built with FastAPI, React, and HypoPG. Contributed benchmark experiments, comparisons, and dashboard visuals; the leading composite index cut estimated cost by 63.7% and measured read time by 29.2%.",
       image: "/images/indexmaxxer.jpg",
       tags: ["Python", "PostgreSQL", "HypoPG", "FastAPI", "React"],
-      category: "data",
+      category: "data-science",
       github: "https://github.com/01Priyanshu/indexmaxxer",
       demo: "https://github.com/01Priyanshu/indexmaxxer",
     },
@@ -169,29 +179,9 @@ export default function Home() {
         "Merged NREL and USDA datasets to engineer an Energy Intensity Index across Arizona. Built OLS regression models identifying transportation fuel as the dominant driver and generated choropleth maps for actionable EV policy recommendations.",
       image: "/images/energy-intensity.png",
       tags: ["Python", "Pandas", "GeoPandas", "Matplotlib"],
-      category: "data",
+      category: "data-science",
       github: "https://github.com/01Priyanshu/Urban-vs.-Rural-Energy-Intensity-and-Efficiency",
       demo: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing",
-    },
-    {
-      title: "WeatherVibe - Live Weather Dashboard",
-      description:
-        "Designed and deployed a real-time weather dashboard featuring city search, 7-day forecast, UV index tracking, and animated glassmorphism UI. Deployed on Google Cloud Run.",
-      image: "/images/weathervibe.jpg",
-      tags: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
-      category: "data",
-      github: "https://github.com/01Priyanshu",
-      demo: "https://github.com/01Priyanshu",
-    },
-    {
-      title: "Finance Tracker",
-      description:
-        "Developed a full-stack web application to track and analyze personal finances using the MERN stack, Recharts visualizations, and JWT authentication.",
-      image: "/images/finance-tracker.png",
-      tags: ["MERN Stack", "React", "MongoDB", "Recharts"],
-      category: "data",
-      github: "https://github.com/01Priyanshu/Finance-Tracker-A-Smart-Personal-Finance-Management-System",
-      demo: "https://finance-tracker-dev.vercel.app/",
     },
     {
       title: "E-Commerce Intelligence & Recommendation Platform",
@@ -199,7 +189,7 @@ export default function Home() {
         "Built an end-to-end ML-powered e-commerce analytics and recommendation system with 5 production models, automated ETL pipelines, Streamlit dashboards, and FastAPI prediction endpoints.",
       image: "/images/ecommerce-recommendation.jpg",
       tags: ["Python", "FastAPI", "Streamlit", "MLflow", "PostgreSQL"],
-      category: "data",
+      category: "data-science",
       github: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
       demo: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
     },
@@ -209,18 +199,18 @@ export default function Home() {
         "Performed exploratory data analysis and predictive modeling to identify key chemical properties driving wine quality.",
       image: "/images/wine-quality.png",
       tags: ["Data Analysis", "Machine Learning", "Python", "EDA"],
-      category: "data",
+      category: "data-science",
       github: "https://github.com/01Priyanshu/AI-Mini-Project",
       demo: "https://github.com/01Priyanshu/AI-Mini-Project",
     },
-    // ===== AI & AGENTIC SYSTEMS PROJECTS =====
+    // ===== AGENTIC AI, NLP & RETRIEVAL =====
     {
       title: "MA Rank - Multi Agent Resume Screening System",
       description:
         "Built a five-agent LLM pipeline (parsing, normalization, graph writing, ranking, consensus) using LangGraph and Neo4j. Achieved Precision@10 of 0.80 vs. 0.50 for BM25 (nDCG@10: 0.9743) across 500 resumes and 1,534 job postings.",
       image: "/images/ma-rank.png",
       tags: ["Python", "LangGraph", "Neo4j", "NLP", "Streamlit"],
-      category: "ai",
+      category: "ai-ir",
       github: "https://github.com/01Priyanshu/MA-Rank-Multi-Agent-Resume-Screening-and-Skill-Mining-System",
       demo: "https://ma-rank.streamlit.app/",
     },
@@ -230,7 +220,7 @@ export default function Home() {
         "Team research (CSE 576, ASU) on vision-language query rewriting with a fixed retriever on MRMR (nDCG@10). Implemented and evaluated an evidence-anchor guardrail for 3B and 7B rewriters with automated tests across 88 Design and 80 Traffic queries.",
       image: "/images/mmr-retrieval.jpg",
       tags: ["Python", "Vision-Language", "Info Retrieval", "GRPO"],
-      category: "ai",
+      category: "ai-ir",
       github: "https://github.com/HectorHernandez1/CSE576-project",
       demo: "https://github.com/HectorHernandez1/CSE576-project",
     },
@@ -240,19 +230,9 @@ export default function Home() {
         "Built and deployed an AI-powered data analysis agent that converts natural language questions into SQL queries, auto-generates visualizations, and delivers actionable business insights from any CSV dataset. Deployed on Google Cloud Run.",
       image: "/images/ai-data-analyst-agent.jpg",
       tags: ["Python", "Google Gemini API", "Flask", "Pandas", "SQLite", "Matplotlib"],
-      category: "ai",
+      category: "ai-ir",
       github: "https://github.com/01Priyanshu/ai-data-analyst-agent",
       demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
-    },
-    {
-      title: "AI-Powered Resume Screening System",
-      description:
-        "Built an AI-powered resume screening system to automate and rank job applicants based on predefined criteria, improving processing efficiency by 20%.",
-      image: "/images/resume-screening.png",
-      tags: ["Machine Learning", "Python", "NLP", "AI"],
-      category: "ai",
-      github: "https://github.com/01Priyanshu/AI-Resume-Screening-and-Ranking-System",
-      demo: "https://ai-resume-screening-omega.vercel.app/",
     },
     {
       title: "Helpmate - Wellness Health Chatbot",
@@ -260,9 +240,20 @@ export default function Home() {
         "Developed an AI-driven chatbot providing health assistance and personalized wellness recommendations using NLP techniques.",
       image: "/images/helpmate-chatbot.png",
       tags: ["NLP", "AI", "Python", "Chatbot"],
-      category: "ai",
+      category: "ai-ir",
       github: "https://github.com/01Priyanshu/Helpmate-Chatbot",
       demo: "https://helpmate-chatbot.netlify.app/",
+    },
+    // ===== APPLIED ML & COMPUTER VISION =====
+    {
+      title: "AI-Powered Resume Screening System",
+      description:
+        "Built an AI-powered resume screening system to automate and rank job applicants based on predefined criteria, improving processing efficiency by 20%.",
+      image: "/images/resume-screening.png",
+      tags: ["Machine Learning", "Python", "NLP", "AI"],
+      category: "ml-cv",
+      github: "https://github.com/01Priyanshu/AI-Resume-Screening-and-Ranking-System",
+      demo: "https://ai-resume-screening-omega.vercel.app/",
     },
     {
       title: "Diet Recommendation System",
@@ -270,7 +261,7 @@ export default function Home() {
         "Developed a personalized diet recommendation system using Nearest Neighbors cosine similarity, FastAPI, and Streamlit on 500K+ recipes.",
       image: "/images/diet-recommendation.png",
       tags: ["Machine Learning", "FastAPI", "Streamlit", "Python"],
-      category: "ai",
+      category: "ml-cv",
       github: "https://github.com/01Priyanshu/Diet-Recommendation-System",
       demo: "https://diet-recommendation-system.streamlit.app/",
     },
@@ -280,9 +271,30 @@ export default function Home() {
         "Designed a system to detect allergens from food labels using OCR and provide safe alternative recommendations.",
       image: "/images/food-allergen.png",
       tags: ["OCR", "Python", "Flask", "AI"],
-      category: "ai",
+      category: "ml-cv",
       github: "https://github.com/01Priyanshu/OCR-Based-Food-Allergen-Detection-and-Recommendation-System",
       demo: "https://github.com/01Priyanshu/OCR-Based-Food-Allergen-Detection-and-Recommendation-System",
+    },
+    // ===== FULL-STACK & CLOUD APPLICATIONS =====
+    {
+      title: "WeatherVibe - Live Weather Dashboard",
+      description:
+        "Designed and deployed a real-time weather dashboard featuring city search, 7-day forecast, UV index tracking, and animated glassmorphism UI. Deployed on Google Cloud Run.",
+      image: "/images/weathervibe.jpg",
+      tags: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
+      category: "web-cloud",
+      github: "https://github.com/01Priyanshu",
+      demo: "https://github.com/01Priyanshu",
+    },
+    {
+      title: "Finance Tracker",
+      description:
+        "Developed a full-stack web application to track and analyze personal finances using the MERN stack, Recharts visualizations, and JWT authentication.",
+      image: "/images/finance-tracker.png",
+      tags: ["MERN Stack", "React", "MongoDB", "Recharts"],
+      category: "web-cloud",
+      github: "https://github.com/01Priyanshu/Finance-Tracker-A-Smart-Personal-Finance-Management-System",
+      demo: "https://finance-tracker-dev.vercel.app/",
     },
   ]
 
@@ -1658,43 +1670,69 @@ portfolio()`}
                       </motion.p>
                     </div>
                   </div>
-                  <div className="mt-12 space-y-16">
-                    {/* Data Analyst / Data Science Projects */}
-                    <div className="space-y-6">
-                      <h3 className="text-2xl font-bold border-b border-primary/20 pb-2 text-primary inline-block">Data Analyst / Data Science</h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-4">
-                        {projects
-                          .filter((p) => p.category === "data")
-                          .map((project, index) => (
-                            <motion.div
-                              key={index}
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.5, delay: index * 0.1 }}
-                            >
-                              <ProjectCard project={project} />
-                            </motion.div>
-                          ))}
-                      </div>
-                    </div>
-                    {/* AI / Agentic Projects */}
-                    <div className="space-y-6">
-                      <h3 className="text-2xl font-bold border-b border-primary/20 pb-2 text-primary inline-block">AI & Agentic Systems</h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-4">
-                        {projects
-                          .filter((p) => p.category === "ai")
-                          .map((project, index) => (
-                            <motion.div
-                              key={index}
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.5, delay: index * 0.1 }}
-                            >
-                              <ProjectCard project={project} />
-                            </motion.div>
-                          ))}
-                      </div>
-                    </div>
+                  {/* Field Filter Pills */}
+                  <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+                    <Button
+                      size="sm"
+                      variant={activeProjectField === "all" ? "default" : "outline"}
+                      onClick={() => setActiveProjectField("all")}
+                      className={`rounded-full text-xs transition-all ${
+                        activeProjectField === "all"
+                          ? "bg-gradient-to-r from-primary to-accent text-white border-none shadow-md shadow-primary/20"
+                          : "border-primary/20 hover:border-primary/50 hover:bg-primary/10"
+                      }`}
+                    >
+                      All Fields ({projects.length})
+                    </Button>
+                    {projectFields.map((field) => {
+                      const count = projects.filter((p) => p.category === field.id).length
+                      const isSelected = activeProjectField === field.id
+                      return (
+                        <Button
+                          key={field.id}
+                          size="sm"
+                          variant={isSelected ? "default" : "outline"}
+                          onClick={() => setActiveProjectField(field.id)}
+                          className={`rounded-full text-xs transition-all ${
+                            isSelected
+                              ? "bg-gradient-to-r from-primary to-accent text-white border-none shadow-md shadow-primary/20"
+                              : "border-primary/20 hover:border-primary/50 hover:bg-primary/10"
+                          }`}
+                        >
+                          {field.label} ({count})
+                        </Button>
+                      )
+                    })}
+                  </div>
+
+                  <div className="mt-10 space-y-14">
+                    {projectFields
+                      .filter((field) => activeProjectField === "all" || activeProjectField === field.id)
+                      .map((field) => {
+                        const fieldProjects = projects.filter((p) => p.category === field.id)
+                        return (
+                          <div key={field.id} className="space-y-6">
+                            <div className="flex items-center justify-between border-b border-primary/20 pb-2">
+                              <h3 className="text-2xl font-bold text-primary">{field.label}</h3>
+                              <span className="text-xs font-medium text-muted-foreground code-font">
+                                {fieldProjects.length} {fieldProjects.length === 1 ? "project" : "projects"}
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-2">
+                              {fieldProjects.map((project, index) => (
+                                <motion.div
+                                  key={project.title}
+                                  initial={{ opacity: 0, y: 20 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                                >
+                                  <ProjectCard project={project} />
+                                </motion.div>
+                              ))}
+                            </div>
+                          </div>
+                        )
+                      })}
                   </div>
                 </div>
               </section>

@@ -45,6 +45,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     mouseY.set(0)
   }
 
+  const categoryLabels: Record<string, string> = {
+    bi: "BI & Analytics",
+    "data-science": "Data & DB",
+    "ai-ir": "AI & IR",
+    "ml-cv": "ML & Vision",
+    "web-cloud": "Full-Stack",
+    data: "DATA",
+    ai: "AI",
+  }
+
   return (
     <motion.div
       ref={cardRef}
@@ -70,7 +80,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {/* Category indicator */}
           <div className="absolute top-3 left-3 z-20">
             <span className="px-2 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-black/60 backdrop-blur-sm text-primary border border-primary/30">
-              {project.category === "data" ? "DATA" : project.category === "ai" ? "AI" : project.category}
+              {categoryLabels[project.category] ?? project.category}
             </span>
           </div>
 
