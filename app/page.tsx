@@ -881,13 +881,18 @@ portfolio()`}
                             <p className="text-sm font-medium text-primary">Instructional Assistant, CSE 205: Object Oriented Programming & Data Structures</p>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Badge className="bg-primary/20 text-primary border border-primary/30">Sep 2026 – Present</Badge>
-                            <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ</Badge>
+                            <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
+                            <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ, USA</Badge>
                           </div>
                         </div>
-                        <p className="text-muted-foreground">
-                          Guide CSE 205 students through Java, object-oriented programming, data structures and debugging during office hours and course discussions. Clarify assignment requirements, support problem-solving, and assist with instructional activities, including Honorlock review.
-                        </p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
+                          <li>
+                            Guided students in debugging Java programs, diagnosing logic errors, and applying object-oriented programming and data structures concepts to resolve implementation challenges.
+                          </li>
+                          <li>
+                            Analyzed programming assignments and communicated technical solutions through structured guidance, helping students troubleshoot code and strengthen problem-solving skills.
+                          </li>
+                        </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Java
@@ -929,25 +934,30 @@ portfolio()`}
                             <p className="text-sm font-medium text-primary">Grader, CSE 511: Data Processing at Scale</p>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 – Present</Badge>
-                            <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ</Badge>
+                            <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
+                            <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ, USA</Badge>
                           </div>
                         </div>
-                        <p className="text-muted-foreground">
-                          Evaluate assignments and assessments for graduate-level CSE 511: Data Processing at Scale, applying course rubrics to provide consistent grading and constructive feedback. Collaborate with the instructor and teaching team to resolve grading questions and complete evaluations on schedule.
-                        </p>
+                        <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
+                          <li>
+                            Validated database programming submissions using automated test suites, investigated unexpected outputs, and documented discrepancies against established evaluation criteria.
+                          </li>
+                          <li>
+                            Reconciled attendance and assessment records, investigated inconsistencies, and coordinated corrections with instructional staff to maintain accurate records.
+                          </li>
+                        </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
+                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
+                            Automated Testing
+                          </Badge>
+                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
+                            Database Systems
+                          </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Data Processing at Scale
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Distributed Systems
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Big Data
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Course Assessment
+                            Record Reconciliation
                           </Badge>
                         </div>
                       </div>
@@ -1231,17 +1241,17 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> Data Cleaning & EDA
+                                  <span className="text-primary mr-1.5">&gt;</span> Cleaning, Validation &amp; EDA
                                 </span>
-                                <span className="text-muted-foreground">90%</span>
+                                <span className="text-muted-foreground">92%</span>
                               </div>
                               <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
-                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "90%" }} transition={{ duration: 1, delay: 0.5 }} />
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.5 }} />
                               </div>
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Python", "SQL", "Pandas", "NumPy", "Data Cleaning", "EDA"].map((tag) => (
+                            {["Python", "SQL", "Pandas", "NumPy", "Data Cleaning", "EDA", "Data Validation", "Data Transformation"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1314,7 +1324,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Power BI", "Tableau", "Excel", "Power Pivot", "DAX", "Data Modeling", "KPIs"].map((tag) => (
+                            {["Power BI", "Tableau", "Excel", "Power Pivot", "DAX", "Data Modeling", "KPI Reporting", "Matplotlib"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1387,7 +1397,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Regression", "Hypothesis Testing", "A/B Testing", "Time Series", "Statsmodels", "Optimization"].map((tag) => (
+                            {["Regression", "Hypothesis Testing", "A/B Testing", "Time Series Analysis", "Linear Algebra", "Calculus", "Optimization", "Statistical Analysis"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1460,7 +1470,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Scikit-learn", "PyTorch", "TensorFlow", "NLP", "Info Retrieval", "LangGraph", "Evaluation"].map((tag) => (
+                            {["Scikit-learn", "Random Forest", "Gradient Boosting", "Neural Networks", "NLP", "Recommendation Systems", "TensorFlow", "PyTorch", "Information Retrieval", "Model Evaluation", "LangGraph"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1470,7 +1480,7 @@ portfolio()`}
                       </Card>
                     </motion.div>
 
-                    {/* 5. Databases & Data Modeling */}
+                    {/* 5. Databases & Data Engineering */}
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -1482,7 +1492,7 @@ portfolio()`}
                         <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
                           <CardTitle className="flex items-center gap-2 text-lg">
                             <Database className="h-5 w-5 text-primary" />
-                            Databases & Architecture
+                            Databases & Data Engineering
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
@@ -1490,7 +1500,7 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> PostgreSQL & MySQL
+                                  <span className="text-primary mr-1.5">&gt;</span> PostgreSQL, MySQL & SQLite
                                 </span>
                                 <span className="text-muted-foreground">92%</span>
                               </div>
@@ -1501,7 +1511,7 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> MongoDB (NoSQL)
+                                  <span className="text-primary mr-1.5">&gt;</span> MongoDB & Neo4j
                                 </span>
                                 <span className="text-muted-foreground">88%</span>
                               </div>
@@ -1512,28 +1522,28 @@ portfolio()`}
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> Neo4j (Graph DB)
+                                  <span className="text-primary mr-1.5">&gt;</span> Query Optimization & HypoPG
                                 </span>
-                                <span className="text-muted-foreground">86%</span>
+                                <span className="text-muted-foreground">88%</span>
                               </div>
                               <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
-                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "86%" }} transition={{ duration: 1, delay: 0.4 }} />
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.4 }} />
                               </div>
                             </div>
                             <div className="space-y-1 progress-bar-animated">
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-medium code-font flex items-center">
-                                  <span className="text-primary mr-1.5">&gt;</span> Indexing & Query Tuning
+                                  <span className="text-primary mr-1.5">&gt;</span> ETL & Data Warehousing
                                 </span>
-                                <span className="text-muted-foreground">88%</span>
+                                <span className="text-muted-foreground">86%</span>
                               </div>
                               <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
-                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.5 }} />
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "86%" }} transition={{ duration: 1, delay: 0.5 }} />
                               </div>
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["PostgreSQL", "MySQL", "MongoDB", "Neo4j", "HypoPG", "Stored Procedures", "ETL"].map((tag) => (
+                            {["MySQL", "MongoDB", "Neo4j", "SQLite", "Stored Procedures", "PostgreSQL", "Query Optimization", "Performance Benchmarking", "HypoPG", "ETL Fundamentals", "Data Warehousing"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1606,7 +1616,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["AWS", "Azure", "GCP", "Docker", "Git", "FastAPI", "Flask", "Streamlit"].map((tag) => (
+                            {["AWS", "Microsoft Azure", "GCP", "Git", "GitHub", "Docker", "Flask", "Streamlit", "FastAPI", "Jupyter Notebook"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
