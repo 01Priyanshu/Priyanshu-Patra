@@ -25,6 +25,7 @@ import {
   MapPin,
   GraduationCap,
   BookOpen,
+  FolderCode,
   Menu,
   X,
 } from "lucide-react"
@@ -579,26 +580,36 @@ export default function Home() {
                           Priyanshu Patra
                         </motion.h1>
                         <motion.p
-                          className="text-xl text-muted-foreground code-font typing-effect"
+                          className="text-lg sm:text-xl text-foreground/90 font-medium"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.8, delay: 0.4 }}
                         >
-                          Data Analyst | Data Science & Machine Learning Engineer
+                          Data Science | Data Analytics | Machine Learning | Business Intelligence
                         </motion.p>
                       </div>
                       <motion.div
-                        className="max-w-[600px]"
+                        className="max-w-[650px]"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.8, delay: 0.6 }}
                       >
-                        <TypingAnimation text="Data Analyst & Data Science Engineer (M.S. at ASU, 3.63 GPA) working across statistical modeling, applied ML, database performance, and information retrieval." />
+                        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                          MS Data Science, Analytics &amp; Engineering candidate at Arizona State University, graduating in
+                          May 2027. Passionate about transforming complex data into actionable insights, building
+                          intelligent systems, and solving real-world problems through analytics, machine learning, and
+                          data engineering.
+                        </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4 mt-6">
+                        <div className="flex items-center gap-2.5 mt-4 text-sm font-medium text-emerald-400">
+                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
+                          <span>Open to Spring 2027 Internships &amp; Full-Time Opportunities from May 2027</span>
+                        </div>
+
+                        <div className="flex flex-wrap gap-3 mt-5">
                           <Button
                             asChild
-                            className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 glow-on-hover liquid-button"
+                            className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 glow-on-hover liquid-button font-semibold"
                           >
                             <a
                               href={getImagePath("/Priyanshu_Patra_Resume.pdf")}
@@ -606,17 +617,53 @@ export default function Home() {
                               rel="noopener noreferrer"
                             >
                               <Download className="mr-2 h-4 w-4" />
-                              Download CV
+                              Download Resume
                             </a>
+                          </Button>
+                          <Button
+                            onClick={() => handleSectionChange("projects")}
+                            variant="outline"
+                            className="border-primary/40 hover:border-primary hover:bg-primary/10 transition-all duration-300"
+                          >
+                            <FolderCode className="mr-2 h-4 w-4" />
+                            View Projects
                           </Button>
                           <Button
                             onClick={() => handleSectionChange("contact")}
                             variant="outline"
-                            className="border-primary hover:bg-primary/10 transition-all duration-300"
+                            className="border-primary/40 hover:border-primary hover:bg-primary/10 transition-all duration-300"
                           >
                             <Mail className="mr-2 h-4 w-4" />
                             Contact Me
                           </Button>
+                        </div>
+
+                        <div className="flex items-center gap-5 mt-5">
+                          <a
+                            href="https://github.com/01Priyanshu"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            <Github className="h-5 w-5" />
+                          </a>
+                          <a
+                            href="https://www.linkedin.com/in/priyanshu-patra-01gg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            <Linkedin className="h-5 w-5" />
+                          </a>
+                          <a
+                            href="mailto:patrapriyanshu22@gmail.com"
+                            aria-label="Email"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            <Mail className="h-5 w-5" />
+                          </a>
                         </div>
                       </motion.div>
                     </motion.div>
