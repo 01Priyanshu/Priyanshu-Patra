@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { RotateCcw, Send, X, Sparkles, ArrowUpRight } from "lucide-react"
+import { RotateCcw, Send, X, Sparkles, ArrowUpRight, Bot, ChevronDown, MessageSquare } from "lucide-react"
 import { getImagePath } from "@/lib/utils"
 
 interface PriyanshuBotProps {
@@ -265,24 +265,29 @@ function findBestAnswer(query: string): { text: string; action?: BotActionLink }
   }
 }
 
-function RobotAvatar({ size = 36 }: { size?: number }) {
+function BotEmblem({ size = 36 }: { size?: number }) {
   return (
     <div
       style={{ width: size, height: size }}
-      className="rounded-full bg-[#13212c] border border-cyan-400/40 flex items-center justify-center shrink-0 shadow-inner"
+      className="relative rounded-xl bg-gradient-to-br from-primary/25 via-background to-accent/25 border border-primary/40 flex items-center justify-center shrink-0 shadow-md shadow-primary/20"
     >
-      <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="20" y1="4" x2="20" y2="8" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="20" cy="3.5" r="2" fill="#38bdf8" />
-        <rect x="9" y="8" width="22" height="16" rx="5" fill="#e2e8f0" />
-        <rect x="12" y="11.5" width="16" height="9" rx="3" fill="#0f172a" />
-        <circle cx="16.5" cy="16" r="2" fill="#22d3ee" />
-        <circle cx="23.5" cy="16" r="2" fill="#22d3ee" />
-        <path d="M12 26 C12 24.5 13.2 24 20 24 C26.8 24 28 24.5 28 26 L29 33 C29 34.5 27.5 35 20 35 C12.5 35 11 34.5 11 33 Z" fill="#cbd5e1" />
-        <text x="20" y="31.5" textAnchor="middle" fill="#0f172a" fontSize="6.5" fontWeight="bold" fontFamily="monospace">
-          &lt;/&gt;
-        </text>
+      <svg viewBox="0 0 36 36" className="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ppBotGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FF3B30" />
+            <stop offset="100%" stopColor="#FF9500" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M18 3L30 10V26L18 33L6 26V10L18 3Z"
+          stroke="url(#ppBotGrad)"
+          strokeWidth="2.2"
+          fill="rgba(255,59,48,0.08)"
+        />
+        <circle cx="18" cy="18" r="4" fill="url(#ppBotGrad)" />
+        <path d="M18 7V12M18 24V29M9 13L13.5 15.5M22.5 20.5L27 23M27 13L22.5 15.5M13.5 20.5L9 23" stroke="url(#ppBotGrad)" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
+      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 border-2 border-background" />
     </div>
   )
 }
@@ -291,11 +296,12 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState("")
   const [showTopics, setShowTopics] = useState(true)
+  const [activeTab, setActiveTab] = useState<"overview" | "experience" | "projects">("overview")
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
       role: "bot",
-      text: "Hi! I can answer questions about Priyanshu's experience, projects, skills, education, and journey. Pick a question or type your own.",
+      text: "Hey! I'm Priyanshu's portfolio assistant. Explore quick prompts by category below or ask anything about his M.S. at ASU, roles, tech stack, or projects.",
     },
   ])
   const scrollEndRef = useRef<HTMLDivElement>(null)
@@ -333,16 +339,15 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
       {
         id: "welcome",
         role: "bot",
-        text: "Hi! I can answer questions about Priyanshu's experience, projects, skills, education, and journey. Pick a question or type your own.",
+        text: "Hey! I'm Priyanshu's portfolio assistant. Explore quick prompts by category below or ask anything about his M.S. at ASU, roles, tech stack, or projects.",
       },
     ])
+    setActiveTab("overview")
     setShowTopics(true)
     setInput("")
   }
 
-  const overviewItems = KNOWLEDGE_BASE.filter((k) => k.group === "overview")
-  const experienceItems = KNOWLEDGE_BASE.filter((k) => k.group === "experience")
-  const projectItems = KNOWLEDGE_BASE.filter((k) => k.group === "projects")
+  const tabItems = KNOWLEDGE_BASE.filter((k) => k.group === activeTab)
 
   return (
     <>
@@ -353,80 +358,98 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
           onClick={() => setIsOpen(true)}
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          aria-label="Open Priyanshu Bot"
-          className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex items-center gap-2.5 rounded-full bg-[#0d141c]/95 hover:bg-[#13202d] text-white border border-cyan-400/40 px-3.5 py-2.5 shadow-xl shadow-black/40 backdrop-blur-md transition-colors cursor-hover"
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          aria-label="Open Priyanshu AI Assistant"
+          className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 group flex items-center gap-3 rounded-2xl bg-background/95 hover:bg-background border border-primary/40 hover:border-primary px-3.5 py-2.5 shadow-xl shadow-primary/20 backdrop-blur-xl transition-all cursor-hover"
         >
-          <RobotAvatar size={30} />
+          <BotEmblem size={34} />
           <div className="hidden sm:flex flex-col items-start leading-tight pr-1">
-            <span className="text-xs font-semibold text-white flex items-center gap-1">
-              Priyanshu Bot <Sparkles className="h-3 w-3 text-cyan-400" />
+            <span className="text-xs font-bold tracking-tight text-gradient flex items-center gap-1.5">
+              Priyanshu AI <Sparkles className="h-3 w-3 text-accent" />
             </span>
-            <span className="text-[10px] text-white/65">Ask about my journey</span>
+            <span className="text-[10px] text-muted-foreground code-font">Ask about journey &amp; work</span>
           </div>
-          <span className="sm:hidden text-xs font-semibold pr-1">Ask Bot</span>
+          <span className="sm:hidden text-xs font-semibold text-foreground pr-0.5 flex items-center gap-1">
+            <MessageSquare className="h-3.5 w-3.5 text-primary" />
+            AI
+          </span>
         </motion.button>
       )}
 
-      {/* Chat Drawer */}
+      {/* Chat Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[82vh] flex flex-col rounded-2xl bg-[#0c0f14]/95 border border-white/15 shadow-2xl shadow-black/70 backdrop-blur-xl overflow-hidden"
+            exit={{ opacity: 0, y: 24, scale: 0.95 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[82vh] flex flex-col rounded-2xl bg-background/95 border border-primary/30 shadow-2xl shadow-primary/20 backdrop-blur-2xl overflow-hidden"
           >
+            {/* Top Accent Gradient Bar */}
+            <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary shrink-0" />
+
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#10161f]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-primary/15 bg-gradient-to-r from-primary/10 via-background to-accent/10">
               <div className="flex items-center gap-3 min-w-0">
-                <RobotAvatar size={38} />
+                <BotEmblem size={38} />
                 <div className="min-w-0">
-                  <h4 className="text-sm font-bold text-[#f3e8d2] truncate">Priyanshu Bot</h4>
-                  <p className="text-[11px] text-white/60 truncate">Answers from his résumé, projects &amp; story</p>
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-gradient truncate">Priyanshu AI</h4>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-primary/15 border border-primary/30 text-primary code-font">
+                      Guide
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground truncate">
+                    Résumé, ASU journey &amp; live project explorer
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   onClick={handleReset}
-                  title="Reset chat"
-                  aria-label="Reset chat"
-                  className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                  title="Reset conversation"
+                  aria-label="Reset conversation"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                 >
                   <RotateCcw className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  title="Close"
-                  aria-label="Close Priyanshu Bot"
-                  className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                  title="Minimize"
+                  aria-label="Minimize Priyanshu AI"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Body */}
-            <div className="flex-1 overflow-y-auto px-4 py-3.5 space-y-4 custom-scrollbar">
+            {/* Messages Stream */}
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5 custom-scrollbar bg-grid">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
                 >
+                  {msg.role === "bot" && (
+                    <span className="text-[10px] text-primary/80 code-font mb-1 ml-1 flex items-center gap-1">
+                      <Bot className="h-3 w-3" /> pp.assistant
+                    </span>
+                  )}
                   <div
-                    className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-line ${
+                    className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-line ${
                       msg.role === "user"
-                        ? "bg-teal-700/80 text-white rounded-br-sm"
-                        : "bg-[#151b24] text-white/90 border border-white/10 rounded-bl-sm"
+                        ? "bg-gradient-to-r from-primary to-accent text-white font-medium rounded-br-sm shadow-md shadow-primary/20"
+                        : "bg-card/90 text-foreground/95 border border-primary/20 rounded-tl-sm shadow-sm"
                     }`}
                   >
                     {msg.text}
                     {msg.action && (
-                      <div className="mt-2 pt-2 border-t border-white/10">
+                      <div className="mt-2.5 pt-2 border-t border-primary/15">
                         {msg.action.section && onNavigateSection ? (
                           <button
                             type="button"
@@ -434,7 +457,7 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
                               onNavigateSection(msg.action!.section!)
                               if (window.innerWidth < 768) setIsOpen(false)
                             }}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary/10 hover:bg-primary/20 border border-primary/30 text-xs font-medium text-primary transition-colors"
                           >
                             {msg.action.label} <ArrowUpRight className="h-3.5 w-3.5" />
                           </button>
@@ -443,7 +466,7 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
                             href={msg.action.href.startsWith("/") ? getImagePath(msg.action.href) : msg.action.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary/10 hover:bg-primary/20 border border-primary/30 text-xs font-medium text-primary transition-colors"
                           >
                             {msg.action.label} <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>
@@ -454,61 +477,46 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
                 </div>
               ))}
 
-              {/* Quick Topic Pills */}
+              {/* Tabbed Quick Prompts Card */}
               {showTopics && (
-                <div className="space-y-4 pt-1">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-widest uppercase text-white/50 mb-2">
-                      Quick Overview
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {overviewItems.map((item) => (
+                <div className="rounded-xl border border-primary/20 bg-card/80 backdrop-blur-md p-3 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="grid grid-cols-3 gap-1 flex-1 p-1 rounded-lg bg-background/80 border border-primary/15">
+                      {(
+                        [
+                          { id: "overview", label: "Overview" },
+                          { id: "experience", label: "Experience" },
+                          { id: "projects", label: "Projects" },
+                        ] as const
+                      ).map((tab) => (
                         <button
-                          key={item.id}
+                          key={tab.id}
                           type="button"
-                          onClick={() => handleSelectTopic(item)}
-                          className="px-3 py-1.5 rounded-full text-xs text-white/90 bg-[#171d26] hover:bg-[#212b38] border border-white/15 hover:border-cyan-400/50 transition-all text-left"
+                          onClick={() => setActiveTab(tab.id)}
+                          className={`py-1.5 px-2 rounded-md text-[11px] font-semibold transition-all ${
+                            activeTab === tab.id
+                              ? "bg-gradient-to-r from-primary to-accent text-white shadow-sm"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
                         >
-                          {item.label}
+                          {tab.label}
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-widest uppercase text-white/50 mb-2">
-                      Experience &amp; Background
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {experienceItems.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => handleSelectTopic(item)}
-                          className="px-3 py-1.5 rounded-full text-xs text-white/90 bg-[#171d26] hover:bg-[#212b38] border border-white/15 hover:border-cyan-400/50 transition-all text-left"
-                        >
-                          {item.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-widest uppercase text-white/50 mb-2">
-                      Projects
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {projectItems.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => handleSelectTopic(item)}
-                          className="px-3 py-1.5 rounded-full text-xs text-white/90 bg-[#171d26] hover:bg-[#212b38] border border-white/15 hover:border-cyan-400/50 transition-all text-left"
-                        >
-                          {item.label}
-                        </button>
-                      ))}
-                    </div>
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {tabItems.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectTopic(item)}
+                        className="group flex items-center justify-between w-full px-3 py-2 rounded-lg text-xs text-foreground/90 bg-background/70 hover:bg-primary/10 border border-primary/15 hover:border-primary/45 transition-all text-left"
+                      >
+                        <span className="font-medium">{item.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
@@ -516,19 +524,18 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
               <div ref={scrollEndRef} />
             </div>
 
-            {/* Toggle Topics Bar when collapsed */}
-            {!showTopics && (
-              <div className="px-4 py-1.5 border-t border-white/10 bg-[#0e131a] flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => setShowTopics(true)}
-                  className="text-[11px] font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
-                >
-                  + Show quick topic questions
-                </button>
-                <span className="text-[10px] text-white/40">Tap any topic or type below</span>
-              </div>
-            )}
+            {/* Quick Topics Toggle Strip */}
+            <div className="px-4 py-1.5 border-t border-primary/15 bg-card/60 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setShowTopics((prev) => !prev)}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:text-accent transition-colors"
+              >
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showTopics ? "rotate-180" : ""}`} />
+                {showTopics ? "Hide quick topics" : "Browse quick topics"}
+              </button>
+              <span className="text-[10px] text-muted-foreground code-font">100% client-side</span>
+            </div>
 
             {/* Input Footer */}
             <form
@@ -536,22 +543,21 @@ export default function PriyanshuBot({ onNavigateSection }: PriyanshuBotProps) {
                 e.preventDefault()
                 handleSend()
               }}
-              className="p-3 border-t border-white/10 bg-[#0d1218] flex items-center gap-2"
+              className="p-3 border-t border-primary/20 bg-background/95 flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about a project, role, skill..."
-                className="flex-1 min-w-0 rounded-lg bg-[#141b24] border border-cyan-500/40 focus:border-cyan-400 focus:outline-none px-3 py-2 text-xs sm:text-sm text-white placeholder:text-white/45"
+                placeholder="Ask about ASU, SQL, MA-Rank, skills..."
+                className="flex-1 min-w-0 rounded-xl bg-card/90 border border-primary/25 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/40 px-3.5 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground"
               />
               <button
                 type="submit"
                 aria-label="Send message"
-                className="px-3.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 shrink-0"
+                className="p-2.5 rounded-xl bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white shadow-md shadow-primary/25 transition-all shrink-0"
               >
-                <Send className="h-3.5 w-3.5 sm:hidden" />
-                <span>Send</span>
+                <Send className="h-4 w-4" />
               </button>
             </form>
           </motion.div>
