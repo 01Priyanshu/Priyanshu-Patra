@@ -760,7 +760,7 @@ export default function Home() {
                             I&apos;m passionate about Data Science, Machine Learning, Artificial Intelligence, and Business Analytics. I enjoy transforming complex data into meaningful insights, building intelligent systems, and solving real-world problems. My projects span multi-agent AI systems, multimodal retrieval, database optimization, statistical analysis, and interactive dashboards.
                           </p>
                           <p>
-                            My experience as an Instructional Assistant and Grader at ASU has strengthened my technical, analytical, and communication skills. I&apos;m a curious learner who enjoys exploring emerging technologies, taking on new challenges, and building solutions that make a meaningful impact.
+                            My experience as an Instructional Assistant and Grader at ASU, alongside my internships through Edunet Foundation and AICTE (in collaboration with Microsoft &amp; SAP TechSaksham, Shell, EY GDS, and IBM SkillsBuild), has strengthened my technical, analytical, and communication skills. I&apos;m a curious learner who enjoys exploring emerging technologies, taking on new challenges, and building solutions that make a meaningful impact.
                           </p>
                         </div>
                       </div>
