@@ -7,14 +7,33 @@ import CertificatePreview from "./certificate-preview"
 export default function CertificatesTimeline() {
   const certificates = [
     {
+      id: 19,
+      title: "Databricks Fundamentals Accreditation",
+      issuer: "Databricks Academy",
+      date: "Dec 2026",
+      icon: <Award className="h-5 w-5 text-primary" />,
+      description:
+        "Completed the Databricks Fundamentals Accreditation via Databricks Academy, covering lakehouse architecture, Spark workflows, and data engineering fundamentals.",
+    },
+    {
       id: 16,
-      title: "Power BI for Data Analysts by Microsoft Press",
-      issuer: "LinkedIn Learning",
+      title: "Power BI for Data Analysts",
+      issuer: "Microsoft Press (via LinkedIn Learning)",
       date: "Jul 2026",
       icon: <Award className="h-5 w-5 text-primary" />,
       imagePath: "/images/powerbi-data-analysts.png",
       description:
-        "Completed the 8-hour Complete Guide to Power BI for Data Analysts by Microsoft Press on LinkedIn Learning, covering Data Analysis and Microsoft Power BI.",
+        "Completed the 8-hour Complete Guide to Power BI for Data Analysts by Microsoft Press on LinkedIn Learning, covering data modeling, DAX, and analytical reporting.",
+    },
+    {
+      id: 3,
+      title: "Microsoft AI & ML Engineering",
+      issuer: "Coursera",
+      date: "Mar 2025",
+      icon: <Award className="h-5 w-5 text-primary" />,
+      imagePath: "/images/microsoft-ai-ml.png",
+      description:
+        "Five-course specialization covering AI & ML engineering topics from foundational infrastructure and data preparation to model deployment.",
     },
     {
       id: 17,
@@ -55,16 +74,6 @@ export default function CertificatesTimeline() {
       imagePath: "/images/codewithharry-datascience-certificate.png",
       description:
         "Comprehensive data science course covering Python, Machine Learning, Data Analysis, and real-world projects. Certificate ID: CWH-THE-ULTIMATE-JOB-READY-DATA-SCIENCE-COURSE-74J6948W",
-    },
-    {
-      id: 3,
-      title: "Microsoft AI & ML Engineering",
-      issuer: "Coursera",
-      date: "Mar 2025",
-      icon: <Award className="h-5 w-5 text-primary" />,
-      imagePath: "/images/microsoft-ai-ml.png",
-      description:
-        "This comprehensive program is designed to equip students with the knowledge and skills required to navigate the ever-evolving world of artificial intelligence and machine learning (AI & ML). Comprising five courses covering AI & ML topics from foundational infrastructure to advanced applications.",
     },
     {
       id: 4,
@@ -176,7 +185,7 @@ export default function CertificatesTimeline() {
       <div className="flex flex-col space-y-6">
         <div className="flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
-          <h3 className="text-2xl font-bold">Certifications & Skills</h3>
+          <h3 className="text-2xl font-bold">Certifications &amp; Credentials</h3>
         </div>
 
         <div className="relative">

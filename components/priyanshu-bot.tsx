@@ -39,7 +39,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "overview",
     keywords: ["who", "priyanshu", "about", "intro", "introduce", "background", "bio"],
     answer:
-      "Priyanshu Patra is a Data Science & Analytics graduate student at Arizona State University (M.S. in DSAE, Computing & Decision Analytics concentration, 3.63/4.0 GPA, expected May 2027). He bridges BI analytics (Power BI, Tableau, SQL, Excel), applied machine learning, database benchmarking, and multi-agent / multimodal AI systems.",
+      "Priyanshu Patra is pursuing an M.S. in Data Science, Analytics and Engineering (Computing and Decision Analytics concentration, 3.63/4.0 GPA, expected May 2027) at Arizona State University. His work focuses on data analytics, business intelligence, database optimization, statistical modeling, and practical AI systems.",
     action: { label: "Go to About", section: "about" },
   },
   {
@@ -48,16 +48,16 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "overview",
     keywords: ["journey", "story", "summary", "summarize", "timeline", "career", "path"],
     answer:
-      "Priyanshu earned his B.Tech in Computer Science & Engineering from SRM (3.58/4.0 GPA) in 2024, completed four industry-backed virtual internships with IBM, EY-GDS, Shell, and Microsoft & SAP, and is now pursuing his M.S. in Data Science, Analytics & Engineering at ASU (3.63/4.0 GPA). At ASU he has supported 100 CSE 205 students as an Instructional Assistant and graded 205 CSE 511 students, while shipping projects across BI dashboards, PostgreSQL indexing (IndexMaxxer), multi-agent ranking (MA-Rank), and multimodal retrieval (MM-RQR).",
+      "Priyanshu completed his B.Tech in Computer Science and Engineering at SRM Institute of Science and Technology (3.58/4.0 GPA) in May 2024, completed project-based internships administered by Edunet Foundation (Microsoft & SAP TechSaksham, Shell, EY GDS & AICTE, IBM), and is now pursuing his M.S. at ASU (3.63/4.0 GPA). At ASU he served as Instructional Assistant for CSE 205 and Grader for CSE 511 while shipping projects across PostgreSQL optimization, Arizona energy intensity analysis, AI Data Analyst Agent, and multimodal retrieval.",
     action: { label: "View Education", section: "education" },
   },
   {
     id: "roles",
     label: "Roles he fits",
     group: "overview",
-    keywords: ["role", "roles", "fit", "job", "position", "looking", "target", "data analyst", "data scientist", "ml engineer"],
+    keywords: ["role", "roles", "fit", "job", "position", "looking", "target", "data analyst", "data scientist", "ml engineer", "bi"],
     answer:
-      "Priyanshu is a strong fit for Data Analyst, Business Intelligence Analyst, Data Scientist, Applied ML Engineer, and AI/Data Engineer roles. He is equally comfortable building executive Power BI / Tableau / Excel dashboards, writing complex SQL and tuning PostgreSQL indexes, and engineering Python / LangGraph / PyTorch ML pipelines.",
+      "Priyanshu is seeking full-time entry-level roles across the United States starting after his May 2027 graduation in Data Analytics, Business Intelligence, Data Science, Data Engineering, and AI / Machine Learning.",
     action: { label: "Explore Skills", section: "skills" },
   },
   {
@@ -66,16 +66,16 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "overview",
     keywords: ["why", "hire", "strength", "stand out", "unique", "impact", "value"],
     answer:
-      "1) Proven end-to-end execution: from raw CSVs and FIPS-joined government datasets to deployed Cloud Run / Streamlit apps and Power BI / Tableau executive dashboards.\n2) Measured rigor: benchmarked PostgreSQL composite indexes (-29.2% read time), multi-agent ranking (0.80 Precision@10 vs 0.50 BM25), and automated NLP screening (~20% faster).\n3) Clear communicator: mentored 100 undergrads in Java/OOP and evaluated 205 grad students in distributed data processing at ASU.",
+      "1) Problem-to-outcome focus: delivers practical analytics across Power BI, Tableau, Excel, Python, SQL, and PostgreSQL.\n2) Verifiable benchmarks: IndexMaxxer experiments (-63.7% est. query cost, -29.2% composite read time), Arizona county energy intensity analysis (+96% observed rural intensity), and MMR retrieval guardrail across 168 evaluation queries.\n3) Reliable execution: validated 205 CSE 511 submissions 5 days ahead of deadline and supported a 100-student CSE 205 cohort at ASU.",
     action: { label: "Contact Priyanshu", section: "contact" },
   },
   {
     id: "availability",
     label: "Graduation & availability",
     group: "overview",
-    keywords: ["start", "when", "available", "availability", "graduate", "graduation", "may 2027", "location", "tempe", "relocate"],
+    keywords: ["start", "when", "available", "availability", "graduate", "graduation", "may 2027", "location", "tempe", "us", "united states"],
     answer:
-      "Priyanshu is based in Tempe, AZ and is expected to graduate with his M.S. in Data Science, Analytics & Engineering from ASU in May 2027. He is open to internships, co-ops, and upcoming full-time Data Science, Analytics, BI, and ML opportunities. Reach him at patrapriyanshu22@gmail.com or +1 4806621078.",
+      "Priyanshu is based in Tempe, AZ and is graduating in May 2027 with his M.S. in Data Science, Analytics and Engineering from ASU. He is actively seeking full-time entry-level opportunities across the United States. Reach him at patrapriyanshu22@gmail.com or +1(480)-662-1078.",
     action: { label: "Contact Info", section: "contact" },
   },
 
@@ -84,45 +84,45 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: "asu",
     label: "ASU Teaching & Grading",
     group: "experience",
-    keywords: ["asu", "arizona", "teaching", "instructional", "assistant", "grader", "cse 205", "cse 511", "students", "100", "205"],
+    keywords: ["asu", "arizona", "teaching", "instructional", "assistant", "grader", "cse 205", "cse 511", "students", "100", "205", "discrepancies"],
     answer:
-      "At Arizona State University (Aug 2026 - Dec 2026), Priyanshu held two teaching roles:\n• Instructional Assistant (CSE 205: OOP & Data Structures): Supported 100 undergraduate students during office hours in Java, OOP, debugging, and Honorlock reviews.\n• Grader (CSE 511: Data Processing at Scale): Graded database & distributed processing submissions for 205 graduate students using automated test suites and reconciled all 205 assessment records.",
+      "At Arizona State University (Aug 2026 - Dec 2026), Priyanshu held two roles:\n- Instructional Assistant (CSE 205: OOP & Data Structures): Resolved programming bottlenecks for ~10 students weekly in a 100-student course and provided 10 hours/week of debugging support.\n- Grader (CSE 511: Data Processing at Scale): Validated 205 submissions across 10 assignments using automated test suites within 2 days vs. a 7-day deadline, identifying ~15 assessment discrepancies.",
     action: { label: "View Experience", section: "experience" },
   },
   {
     id: "internships",
     label: "Internships",
     group: "experience",
-    keywords: ["intern", "internship", "internships", "microsoft", "sap", "shell", "ey", "gds", "ibm", "edunet", "aicte", "work", "experience"],
+    keywords: ["intern", "internship", "internships", "microsoft", "sap", "techsaksham", "shell", "ey", "gds", "aicte", "ibm", "edunet", "work", "experience"],
     answer:
-      "Priyanshu completed 4 AICTE Virtual Internships via Edunet Foundation:\n• Microsoft & SAP (Feb-Mar 2025): Built a Python/spaCy NLP resume screening pipeline & Flask REST API (~20% faster screening).\n• Shell (Dec 2024-Jan 2025): Built Helpmate, a multi-turn, multilingual NLP wellness chatbot.\n• EY-GDS (Sep-Nov 2024): Built a MERN + Recharts expense tracker with JWT & RBAC on AWS.\n• IBM (Aug-Oct 2023): Built a 2-mode (GUI/headless) Python keylogging security prototype.",
+      "Priyanshu completed project-based internships administered by Edunet Foundation:\n- Microsoft & SAP TechSaksham Initiative (Feb 2025 - Mar 2025): AI Development Intern streamlining 3 manual screening stages via Python NLP and delivering 2 structured outputs (scores & rankings) through a Flask REST API.\n- EY GDS & AICTE Initiative (Sep 2024 - Nov 2024): Full Stack Development Intern consolidating 4 financial workflows into 1 MERN + Recharts app with JWT & RBAC security controls.\n- Additional Edunet project tracks with Shell (Dec 2024 - Jan 2025) and IBM (Aug 2023 - Oct 2023).",
     action: { label: "View Experience", section: "experience" },
   },
   {
     id: "education",
     label: "Education & GPA",
     group: "experience",
-    keywords: ["education", "degree", "masters", "bachelors", "gpa", "3.63", "3.58", "8.9", "srm", "coursework", "university"],
+    keywords: ["education", "degree", "masters", "bachelors", "gpa", "3.63", "3.58", "srm", "coursework", "university"],
     answer:
-      "• M.S. in Data Science, Analytics & Engineering (Computing & Decision Analytics), Arizona State University (Aug 2025 - May 2027) | GPA: 3.63/4.0. Coursework includes CSE 511 Data Processing at Scale, CSE 510 DBMS Implementation, CSE 576 NLP, DSE 506 Data-Driven Optimization, CSE 575 Statistical ML, CSE 572 Data Mining, and CSE 578 Data Visualization.\n• B.Tech in CSE, SRM Institute of Science & Technology (2020 - 2024) | GPA: 3.58/4.0 (CGPA: 8.9/10).",
+      "- M.S. in Data Science, Analytics and Engineering (Computing and Decision Analytics), Arizona State University (Aug 2025 - May 2027, currently pursuing) | GPA: 3.63/4.0. Coursework: Data Processing at Scale, Database Implementation, Statistical Machine Learning, Data Mining, Data Visualization, Applied Statistics, NLP and Information Retrieval.\n- B.Tech in Computer Science and Engineering, SRM Institute of Science and Technology (Sep 2020 - May 2024) | GPA: 3.58/4.0.",
     action: { label: "View Education", section: "education" },
   },
   {
     id: "skills",
     label: "Skills",
     group: "experience",
-    keywords: ["skill", "skills", "stack", "tech", "tools", "python", "sql", "power bi", "tableau", "excel", "postgres", "postgresql", "pytorch", "docker", "fastapi", "flask"],
+    keywords: ["skill", "skills", "stack", "tech", "tools", "python", "sql", "power bi", "tableau", "excel", "postgresql", "snowflake", "dbt", "pytorch", "docker", "databricks"],
     answer:
-      "Priyanshu's toolkit spans 6 areas:\n• Programming & Analysis: Python, SQL, Pandas, NumPy, Data Cleaning, EDA, Validation & Transformation.\n• BI & Viz: Power BI, Tableau, Excel, Power Pivot, DAX, Data Modeling, KPI Reporting, Matplotlib.\n• Stats & Math: Regression, A/B & Hypothesis Testing, Time Series, Linear Algebra, Optimization.\n• ML & AI: Scikit-learn, Random Forest, Gradient Boosting, PyTorch, TensorFlow, NLP, Info Retrieval, LangGraph.\n• Databases & Data Eng: PostgreSQL, MySQL, MongoDB, Neo4j, SQLite, HypoPG, Query Optimization, ETL.\n• Cloud & Tools: AWS, Azure, GCP, Docker, Git/GitHub, FastAPI, Flask, Streamlit.",
+      "Priyanshu's technical toolkit covers 6 areas:\n- Programming & Data Analysis: Python, SQL, Java, Julia, Pandas, NumPy, EDA, Data Cleaning, Transformation, Validation, Profiling, Root Cause Analysis.\n- BI & Visualization: Power BI, Tableau, Excel, Power Query, Power Pivot, Pivot Tables, DAX, Data Modeling, KPI Reporting, Matplotlib, Looker.\n- Statistics & ML: Regression Analysis, Hypothesis Testing, A/B Testing, Time Series Analysis, Scikit-learn, Statsmodels, Random Forest, Gradient Boosting, Neural Networks, TensorFlow, PyTorch.\n- AI & NLP: Generative AI, LLMs, NLP, LangGraph, Information Retrieval, Recommendation Systems, Model Evaluation.\n- Databases & Data Engineering: PostgreSQL, MySQL, MongoDB, SQLite, Neo4j, Snowflake, dbt, Stored Procedures, Query Optimization, ETL/ELT, Data Warehousing, Pipeline Monitoring.\n- Cloud & Tools: AWS, Azure, GCP, Databricks, Git, Docker, Flask, FastAPI, Streamlit, Automated Testing.",
     action: { label: "View Skills", section: "skills" },
   },
   {
     id: "certifications",
     label: "Certifications",
     group: "experience",
-    keywords: ["cert", "certs", "certificate", "certificates", "certification", "certifications", "salesforce", "crm", "hackerrank", "coursera", "aws"],
+    keywords: ["cert", "certs", "certificate", "certificates", "certification", "certifications", "databricks", "power bi", "coursera", "hackerrank", "aws", "salesforce"],
     answer:
-      "Priyanshu holds 18 verified certifications including Power BI for Data Analysts (Microsoft Press / LinkedIn Learning, Jul 2026), Salesforce Essential Training & CRM Basics (Jul 2026), AWS Educate Intro to Generative AI (Apr 2026), Microsoft AI & ML Engineering (Coursera, Mar 2025), HackerRank SQL (Advanced) & Problem Solving (Intermediate), British Airways Data Science Simulation, and Oracle Database Foundations.",
+      "Featured resume credentials:\n- Databricks Fundamentals Accreditation (Databricks Academy, Dec 2026)\n- Power BI for Data Analysts (Microsoft Press, Jul 2026)\n- Microsoft AI & ML Engineering (Coursera, Mar 2025)\nAdditional verified credentials include Salesforce Essential Training, CRM Basics, AWS Educate Intro to Generative AI, HackerRank SQL (Advanced), and Oracle Database Foundations.",
     action: { label: "View Certificates", section: "education" },
   },
 
@@ -133,7 +133,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["project", "projects", "overview", "portfolio", "built", "build", "work"],
     answer:
-      "Priyanshu has 17 projects organized across 5 fields:\n• BI & Dashboards (4): E-Commerce Sales (Power BI), Call Centre KPIs (Excel/DAX), British Airways Reviews (Tableau), Food Insecurity (Excel).\n• Data Science & Databases (4): IndexMaxxer, Arizona Energy Intensity, E-Commerce Intelligence Platform, Wine Quality.\n• Agentic AI, NLP & IR (4): MA-Rank, MM-RQR, AI Data Analyst Agent, Helpmate.\n• Applied ML & Vision (3): Resume Screening, Diet Recommendation, OCR Food Allergen.\n• Full-Stack & Cloud (2): WeatherVibe, Finance Tracker.",
+      "Featured projects highlight measurable results across analytics, databases, BI, and applied AI:\n- Data Science & Databases: IndexMaxxer, Urban vs. Rural Energy Intensity Analysis, E-Commerce Intelligence Platform, Wine Quality Analysis.\n- Agentic AI & IR: AI Data Analyst Agent (Google & Kaggle Capstone), MMR (Multimodal Retrieval), MA-Rank, Annie AI, Helpmate.\n- BI & Dashboards: E-Commerce Sales (Power BI), British Airways Reviews (Tableau), Call Centre Performance (Excel), Food Insecurity.\n- Applied ML & Cloud: AI Resume Screening, Diet Recommendation, OCR Food Allergen, WeatherVibe, Finance Tracker.",
     action: { label: "Browse Projects", section: "projects" },
   },
   {
@@ -142,7 +142,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["ma rank", "ma-rank", "resume screening", "langgraph", "neo4j", "precision@10", "multi-agent", "multi agent"],
     answer:
-      "MA-Rank is a 5-agent LLM resume screening & skill-mining pipeline built with LangGraph, Neo4j knowledge graphs, and Streamlit (500 augmented resumes, 1,534 job postings). It combines parsing, normalization, graph writing, 7-dimension scoring, and consensus uncertainty flagging — achieving Precision@10 of 0.80 vs. 0.50 for BM25 (nDCG@10: 0.9743).",
+      "MA-Rank (Feb 2026 - May 2026) is a multi-agent resume screening system using Python, LangGraph, Neo4j, NLP, and Streamlit over 1,534 job descriptions and 500 augmented resumes. On the evaluated ranking task, the team achieved 0.80 Precision@10 vs. 0.50 for BM25 (60% relative gain) and 0.70 for keyword matching.",
     action: { label: "Live Streamlit App", href: "https://ma-rank.streamlit.app/" },
   },
   {
@@ -151,25 +151,25 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["indexmaxxer", "index", "indexes", "postgresql", "postgres", "hypopg", "benchmark", "latency", "query"],
     answer:
-      "IndexMaxxer is a PostgreSQL workload analyzer and experimental index advisor built with FastAPI, React, PostgreSQL 17, and HypoPG. Priyanshu contributed benchmark experiments, performance comparisons, graphs, and dashboard work — where the leading composite index orders(customer_id, order_date) reduced estimated cost by 63.7% and measured read time by 29.2% on the tested workload.",
+      "IndexMaxxer (Aug 2026 - Dec 2026) is a PostgreSQL workload analyzer and index advisor using Python, SQL, PostgreSQL, and HypoPG. In experimental team-level benchmarks across up to 1M orders and 541,909 retail transactions, composite index evaluation reduced estimated query cost by 63.7%, composite read time by 29.2%, and retail benchmark read time by 25.5%.",
     action: { label: "View IndexMaxxer Repo", href: "https://github.com/01Priyanshu/indexmaxxer" },
   },
   {
     id: "mm-rqr",
-    label: "MM-RQR",
+    label: "MMR Retrieval",
     group: "projects",
     keywords: ["mmr", "mm-rqr", "multimodal", "retrieval", "cse 576", "cse576", "guardrail", "mrmr", "ndcg", "rewriter"],
     answer:
-      "MM-RQR (CSE 576 team research at ASU) explores multimodal vision-language query rewriting with a fixed retriever evaluated on MRMR using nDCG@10. Priyanshu implemented and evaluated an evidence-anchor guardrail for 3B and 7B rewriters with automated tests and comparison scripts across 88 MRMR Design and 80 Traffic queries to investigate lost names, rare terms, and numeric details.",
+      "Multimodal Reasoning-Intensive Retrieval (Aug 2026 - Dec 2026) evaluates query rewriting over a 42,000+ document corpus, where team 7B rewriting improved BM25 knowledge-retrieval nDCG@10 by 73.4% (35.4 to 61.4). Priyanshu implemented evidence-anchor validation and automated fallback logic across 168 design and traffic queries to preserve original retrieval quality when rewrites dropped evidence.",
     action: { label: "View Research Repo", href: "https://github.com/HectorHernandez1/CSE576-project" },
   },
   {
     id: "analyst-agent",
-    label: "AI Data Analyst",
+    label: "AI Data Analyst Agent",
     group: "projects",
     keywords: ["analyst", "data analyst agent", "gemini", "sqlite", "csv", "matplotlib", "cloud run"],
     answer:
-      "AI Data Analyst Agent is a Flask web app deployed on Google Cloud Run that lets users upload any CSV, automatically profiles missing values and descriptive stats with Pandas, converts natural-language questions into SQL via Google Gemini, executes them on SQLite, and generates dark-themed Matplotlib charts alongside the exact SQL query.",
+      "AI Data Analyst Agent - Google & Kaggle Capstone (Jun 2026 - Jul 2026) automates 5 data profiling operations (missing values, duplicates, types, unique values, descriptive stats), translates natural-language questions into executable SQL via Gemini and SQLite across 4 visualization types, and runs on GCP Cloud Run.",
     action: { label: "Try Live App", href: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/" },
   },
   {
@@ -178,17 +178,26 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["dashboard", "dashboards", "power bi", "tableau", "excel", "dax", "power pivot", "british airways", "call centre", "food insecurity", "ecommerce", "e-commerce"],
     answer:
-      "Priyanshu built 4 dedicated BI & analytics dashboards:\n• E-Commerce Sales Dashboard (Power BI, DAX): 500 orders & 1,500 transactions modeled one-to-many.\n• Call Centre Performance (Excel, Power Pivot, DAX): 4-sheet model tracking volume, handle time, CSAT, and rep rankings.\n• British Airways Reviews (Tableau): 1,324 reviews analyzed across aircraft types, countries, and monthly trends.\n• Food Insecurity Dashboard (Excel, PivotTables): DC-MD-VA food bank coverage gap analysis.",
+      "Priyanshu built 4 BI & analytics dashboards:\n- E-Commerce Sales Dashboard (Power BI, DAX, Jun - Jul 2026): 500 orders and 1,500 transaction line items across 12 months of revenue, profit, and geographic trends.\n- British Airways Reviews Analysis (Tableau): 1,324 reviews across 7 service quality metrics showing 752 non-recommended reviews (~56.8%).\n- Call Centre Performance (Excel, Power Pivot, DAX) and Food Insecurity Dashboard (Excel).",
     action: { label: "View Dashboards", section: "projects" },
   },
   {
     id: "arizona-energy",
-    label: "Arizona Energy",
+    label: "Arizona Energy Analysis",
     group: "projects",
     keywords: ["energy", "arizona", "urban", "rural", "nrel", "usda", "geopandas", "ols", "fips", "choropleth"],
     answer:
-      "Urban vs. Rural Energy Intensity Analysis merges NREL and USDA datasets via county FIPS codes across all 15 Arizona counties, classifies regions using Rural-Urban Continuum Codes, applies two-sample t-tests and OLS regression, and builds GeoPandas choropleth maps showing transportation fuel as the dominant energy intensity driver.",
+      "Urban vs. Rural Energy Intensity Analysis (Aug 2025 - Dec 2025) integrates NREL and USDA data across 15 Arizona counties (12 rural, 3 urban), observing 96% higher rural per-capita energy intensity (index 1,026 vs 524) and ~101% higher rural transportation fuel consumption as analytical findings supporting targeted efficiency planning.",
     action: { label: "Open Colab Notebook", href: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing" },
+  },
+  {
+    id: "annie-ai",
+    label: "Annie AI",
+    group: "projects",
+    keywords: ["annie", "voice", "assistant", "ollama", "whisper", "avatar", "actions"],
+    answer:
+      "Annie AI is a local desktop voice companion built upon the original open-source engine authored by Manas Khare (attribution preserved in CREDITS.md and LICENSE). Priyanshu maintains personal packaging (annie_core), avatar visibility/taskbar state refactors, wake-word defaults, Whisper voice-owner checks, and automated GitHub Actions workflows.",
+    action: { label: "View Annie AI Repo", href: "https://github.com/01Priyanshu/annie-ai" },
   },
 ]
 
@@ -196,24 +205,24 @@ const EXTRA_RULES: Array<{ keywords: string[]; answer: string; action?: BotActio
   {
     keywords: ["hello", "hi", "hey", "greetings"],
     answer:
-      "Hey there! I'm Priyanshu Bot. Ask me about Priyanshu's ASU experience (100 CSE 205 students & 205 CSE 511 students), his internships, skills, 3.63 GPA, or projects like MA-Rank, IndexMaxxer, MM-RQR, and Power BI dashboards!",
+      "Hey there! I'm Priyanshu AI. Ask me about Priyanshu's M.S. at ASU (3.63/4.0 GPA, May 2027), his IA/Grader roles, internships, Databricks/Power BI/Microsoft credentials, or projects like IndexMaxxer, Energy Analysis, AI Data Analyst Agent, and MMR.",
   },
   {
     keywords: ["contact", "email", "phone", "number", "reach", "linkedin", "github"],
     answer:
-      "You can reach Priyanshu at patrapriyanshu22@gmail.com or +1 4806621078 (Tempe, AZ). His profiles: linkedin.com/in/priyanshu-patra-01gg and github.com/01Priyanshu.",
+      "You can reach Priyanshu at patrapriyanshu22@gmail.com or +1(480)-662-1078 (Tempe, AZ). His profiles: linkedin.com/in/priyanshu-patra-01gg and github.com/01Priyanshu.",
     action: { label: "Go to Contact", section: "contact" },
   },
   {
     keywords: ["resume", "cv", "download", "pdf"],
     answer:
-      "You can view or download Priyanshu's latest résumé PDF directly — it includes his ASU M.S. (3.63/4.0 GPA), ASU IA/Grader roles, internships, and core projects.",
-    action: { label: "Open Résumé PDF", href: "/Priyanshu_Patra_Resume.pdf" },
+      "You can view or download Priyanshu's latest résumé PDF directly - covering his ASU M.S. (3.63/4.0 GPA, May 2027), ASU IA & Grader roles, Edunet internships, technical skills, and Databricks/Microsoft credentials.",
+    action: { label: "Open Resume PDF", href: "/Priyanshu_Patra_Resume.pdf" },
   },
   {
     keywords: ["weathervibe", "weather", "finance tracker", "mern", "diet", "ocr", "allergen", "wine"],
     answer:
-      "Beyond his flagship AI & BI work, Priyanshu has built WeatherVibe (glassmorphism live weather app on Cloud Run), Finance Tracker (MERN + Recharts + JWT on Vercel), Diet Recommendation System (FastAPI + Streamlit over 500K+ recipes), OCR Food Allergen Detection, and Wine Quality Analysis.",
+      "Other portfolio projects include WeatherVibe (glassmorphism weather dashboard on Cloud Run), Finance Tracker (MERN + Recharts + JWT/RBAC), Diet Recommendation System (FastAPI + Streamlit over 500K+ recipes), OCR Food Allergen Detection, and Wine Quality Analysis.",
     action: { label: "Browse All Projects", section: "projects" },
   },
 ]
@@ -222,7 +231,7 @@ function findBestAnswer(query: string): { text: string; action?: BotActionLink }
   const q = query.toLowerCase().trim()
   if (!q) {
     return {
-      text: "Try typing a question about Priyanshu's experience, GPA, skills, or projects — or tap any topic button!",
+      text: "Try typing a question about Priyanshu's experience, GPA, skills, or projects - or tap any topic button!",
     }
   }
 

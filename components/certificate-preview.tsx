@@ -8,7 +8,7 @@ import { Eye, X } from "lucide-react"
 
 interface CertificatePreviewProps {
   title: string
-  imagePath: string
+  imagePath?: string
   issuer?: string
   date?: string
   description?: string
@@ -61,9 +61,11 @@ export default function CertificatePreview({ title, imagePath, issuer, date, des
               )}
             </div>
           )}
-          <div className="relative w-full h-[260px] sm:h-[400px] md:h-[500px] border border-primary/10 rounded-lg overflow-hidden bg-white">
-            <Image src={getImagePath(imagePath || "/placeholder.svg")} alt={title} fill className="object-contain" priority />
-          </div>
+          {imagePath && (
+            <div className="relative w-full h-[260px] sm:h-[400px] md:h-[500px] border border-primary/10 rounded-lg overflow-hidden bg-white">
+              <Image src={getImagePath(imagePath)} alt={title} fill className="object-contain" priority />
+            </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>
