@@ -1478,7 +1478,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Python", "SQL", "Pandas", "NumPy", "Data Cleaning", "EDA", "Data Validation", "Data Transformation"].map((tag) => (
+                            {["Python", "SQL", "Java", "Julia", "Pandas", "NumPy", "Exploratory Data Analysis (EDA)", "Data Cleaning", "Data Transformation", "Data Validation", "Data Profiling", "Root Cause Analysis"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1500,7 +1500,7 @@ portfolio()`}
                         <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
                           <CardTitle className="flex items-center gap-2 text-lg">
                             <BarChart2 className="h-5 w-5 text-primary" />
-                            BI & Visualization
+                            Business Intelligence &amp; Visualization
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
@@ -1551,7 +1551,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Power BI", "Tableau", "Excel", "Power Pivot", "DAX", "Data Modeling", "KPI Reporting", "Matplotlib"].map((tag) => (
+                            {["Power BI", "Tableau", "Excel", "Power Query", "Power Pivot", "Pivot Tables", "DAX", "Data Modeling", "KPI Reporting", "Matplotlib", "Looker"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1573,7 +1573,7 @@ portfolio()`}
                         <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
                           <CardTitle className="flex items-center gap-2 text-lg">
                             <Zap className="h-5 w-5 text-primary" />
-                            Statistics & Mathematics
+                            Statistics &amp; Machine Learning
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
@@ -1624,7 +1624,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Regression", "Hypothesis Testing", "A/B Testing", "Time Series Analysis", "Linear Algebra", "Calculus", "Optimization", "Statistical Analysis"].map((tag) => (
+                            {["Regression Analysis", "Hypothesis Testing", "A/B Testing", "Time Series Analysis", "Scikit-learn", "Statsmodels", "Random Forest", "Gradient Boosting", "Neural Networks", "TensorFlow", "PyTorch", "Linear Algebra", "Calculus", "Optimization"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1646,7 +1646,7 @@ portfolio()`}
                         <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
                           <CardTitle className="flex items-center gap-2 text-lg">
                             <Brain className="h-5 w-5 text-primary" />
-                            Machine Learning & NLP
+                            Artificial Intelligence &amp; NLP
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
@@ -1697,7 +1697,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["Scikit-learn", "Random Forest", "Gradient Boosting", "Neural Networks", "NLP", "Recommendation Systems", "TensorFlow", "PyTorch", "Information Retrieval", "Model Evaluation", "LangGraph"].map((tag) => (
+                            {["Generative AI", "LLMs", "NLP", "LangGraph", "Information Retrieval", "Recommendation Systems", "Model Evaluation", "Transformers"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1770,7 +1770,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["MySQL", "MongoDB", "Neo4j", "SQLite", "Stored Procedures", "PostgreSQL", "Query Optimization", "Performance Benchmarking", "HypoPG", "ETL Fundamentals", "Data Warehousing"].map((tag) => (
+                            {["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Neo4j", "Snowflake", "dbt", "Stored Procedures", "Query Optimization", "ETL/ELT", "Data Warehousing", "Pipeline Monitoring", "Performance Benchmarking", "HypoPG"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>
@@ -1792,7 +1792,7 @@ portfolio()`}
                         <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
                           <CardTitle className="flex items-center gap-2 text-lg">
                             <Server className="h-5 w-5 text-primary" />
-                            Cloud & Developer Tools
+                            Cloud &amp; Development Tools
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
@@ -1843,7 +1843,7 @@ portfolio()`}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
-                            {["AWS", "Microsoft Azure", "GCP", "Git", "GitHub", "Docker", "Flask", "Streamlit", "FastAPI", "Jupyter Notebook"].map((tag) => (
+                            {["AWS", "Azure", "GCP", "Databricks", "Git", "Docker", "Flask", "FastAPI", "Streamlit", "Automated Testing", "GitHub", "Jupyter Notebook"].map((tag) => (
                               <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
                                 {tag}
                               </Badge>

@@ -111,9 +111,9 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: "skills",
     label: "Skills",
     group: "experience",
-    keywords: ["skill", "skills", "stack", "tech", "tools", "python", "sql", "power bi", "tableau", "excel", "postgres", "postgresql", "pytorch", "docker", "fastapi", "flask"],
+    keywords: ["skill", "skills", "stack", "tech", "tools", "python", "sql", "java", "julia", "power bi", "tableau", "excel", "looker", "postgres", "postgresql", "snowflake", "dbt", "databricks", "pytorch", "docker", "fastapi", "flask"],
     answer:
-      "Priyanshu's toolkit spans 6 areas:\n• Programming & Analysis: Python, SQL, Pandas, NumPy, Data Cleaning, EDA, Validation & Transformation.\n• BI & Viz: Power BI, Tableau, Excel, Power Pivot, DAX, Data Modeling, KPI Reporting, Matplotlib.\n• Stats & Math: Regression, A/B & Hypothesis Testing, Time Series, Linear Algebra, Optimization.\n• ML & AI: Scikit-learn, Random Forest, Gradient Boosting, PyTorch, TensorFlow, NLP, Info Retrieval, LangGraph.\n• Databases & Data Eng: PostgreSQL, MySQL, MongoDB, Neo4j, SQLite, HypoPG, Query Optimization, ETL.\n• Cloud & Tools: AWS, Azure, GCP, Docker, Git/GitHub, FastAPI, Flask, Streamlit.",
+      "Priyanshu's toolkit spans 6 areas:\n- Programming & Data Analysis: Python, SQL, Java, Julia, Pandas, NumPy, EDA, Data Cleaning, Transformation, Validation, Profiling, Root Cause Analysis.\n- BI & Visualization: Power BI, Tableau, Excel, Power Query, Power Pivot, Pivot Tables, DAX, Data Modeling, KPI Reporting, Matplotlib, Looker.\n- Statistics & Machine Learning: Regression Analysis, Hypothesis Testing, A/B Testing, Time Series Analysis, Scikit-learn, Statsmodels, Random Forest, Gradient Boosting, Neural Networks, TensorFlow, PyTorch.\n- Artificial Intelligence & NLP: Generative AI, LLMs, NLP, LangGraph, Information Retrieval, Recommendation Systems, Model Evaluation.\n- Databases & Data Engineering: PostgreSQL, MySQL, MongoDB, SQLite, Neo4j, Snowflake, dbt, Stored Procedures, Query Optimization, ETL/ELT, Data Warehousing, Pipeline Monitoring.\n- Cloud & Development Tools: AWS, Azure, GCP, Databricks, Git, Docker, Flask, FastAPI, Streamlit, Automated Testing.",
     action: { label: "View Skills", section: "skills" },
   },
   {
