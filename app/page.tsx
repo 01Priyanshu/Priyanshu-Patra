@@ -658,7 +658,7 @@ export default function Home() {
                             className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 glow-on-hover liquid-button font-semibold"
                           >
                             <a
-                              href={getImagePath("/Priyanshu_Patra_Resume.pdf")}
+                              href={getImagePath("/Priyanshu_Patra_Resume.pdf?v=20261221")}
                               target="_blank"
                               rel="noopener noreferrer"
                             >

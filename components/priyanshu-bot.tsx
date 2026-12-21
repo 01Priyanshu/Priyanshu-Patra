@@ -217,7 +217,7 @@ const EXTRA_RULES: Array<{ keywords: string[]; answer: string; action?: BotActio
     keywords: ["resume", "cv", "download", "pdf"],
     answer:
       "You can view or download Priyanshu's latest résumé PDF directly — it includes his ASU M.S. (3.63/4.0 GPA), ASU IA/Grader roles, internships, and core projects.",
-    action: { label: "Open Résumé PDF", href: "/Priyanshu_Patra_Resume.pdf" },
+    action: { label: "Open Résumé PDF", href: "/Priyanshu_Patra_Resume.pdf?v=20261221" },
   },
   {
     keywords: ["weathervibe", "weather", "finance tracker", "mern", "diet", "ocr", "allergen", "wine"],
