@@ -190,6 +190,15 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "Urban vs. Rural Energy Intensity Analysis merges NREL and USDA datasets via county FIPS codes across all 15 Arizona counties, classifies regions using Rural-Urban Continuum Codes, applies two-sample t-tests and OLS regression, and builds GeoPandas choropleth maps showing transportation fuel as the dominant energy intensity driver.",
     action: { label: "Open Colab Notebook", href: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing" },
   },
+  {
+    id: "annie-ai",
+    label: "Annie AI",
+    group: "projects",
+    keywords: ["annie", "voice", "assistant", "ollama", "whisper", "avatar", "wake", "taskbar"],
+    answer:
+      "Annie AI is a local desktop voice companion built upon the original engine by Manas Khare (preserved in CREDITS.md and LICENSE). Priyanshu contributed wake sensitivity improvements, voice command parsing, avatar visibility and taskbar handling refactors, local speech recognition vocabulary updates, and GitHub Actions test workflows.",
+    action: { label: "View Annie AI Repo", href: "https://github.com/01Priyanshu/annie-ai" },
+  },
 ]
 
 const EXTRA_RULES: Array<{ keywords: string[]; answer: string; action?: BotActionLink }> = [

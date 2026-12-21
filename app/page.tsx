@@ -241,6 +241,16 @@ export default function Home() {
       demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
     },
     {
+      title: "Annie AI - Local Voice Assistant & Desktop Companion",
+      description:
+        "Local desktop voice companion built upon the original engine by Manas Khare (preserved in CREDITS.md and LICENSE). Contributed wake sensitivity tuning, voice command parsing, avatar visibility/taskbar handling refactors, local Whisper vocabulary updates, and GitHub Actions test workflows.",
+      image: "/images/annie-ai.svg",
+      tags: ["Python", "Ollama", "Whisper", "GitHub Actions"],
+      category: "ai-ir",
+      github: "https://github.com/01Priyanshu/annie-ai",
+      demo: "https://github.com/01Priyanshu/annie-ai",
+    },
+    {
       title: "Helpmate - Wellness Health Chatbot",
       description:
         "Developed an AI-driven chatbot providing health assistance and personalized wellness recommendations using NLP techniques.",
