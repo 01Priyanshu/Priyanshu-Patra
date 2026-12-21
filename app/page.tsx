@@ -1113,6 +1113,7 @@ portfolio()`}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Feb 2025 – Mar 2025</Badge>
+                            <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="Microsoft & SAP Internship Certificate"
                               imagePath="/images/microsoft-sap-certificate.png"
@@ -1169,6 +1170,7 @@ portfolio()`}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Dec 2024 – Jan 2025</Badge>
+                            <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="Shell Internship Certificate"
                               imagePath="/placeholder.svg?height=500&width=800&text=Shell Certificate"
@@ -1225,6 +1227,7 @@ portfolio()`}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Sep 2024 – Nov 2024</Badge>
+                            <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="EY GDS Internship Certificate"
                               imagePath="/images/ey-certificate.png"
@@ -1281,6 +1284,7 @@ portfolio()`}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/10 text-foreground">Aug 2023 – Oct 2023</Badge>
+                            <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="IBM Internship Certificate"
                               imagePath="/images/ibm-certificate.png"
