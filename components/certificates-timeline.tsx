@@ -7,6 +7,16 @@ import CertificatePreview from "./certificate-preview"
 export default function CertificatesTimeline() {
   const certificates = [
     {
+      id: 19,
+      title: "5-Day AI Agents: Intensive Vibe Coding Course",
+      issuer: "Kaggle & Google",
+      date: "Jul 2026",
+      icon: <Award className="h-5 w-5 text-primary" />,
+      imagePath: "/images/kaggle-google-ai-agents.png",
+      description:
+        "Earned the badge on July 30, 2026 for completing the 5-Day AI Agents: Intensive Vibe Coding Course by Kaggle and Google.",
+    },
+    {
       id: 16,
       title: "Power BI for Data Analysts by Microsoft Press",
       issuer: "LinkedIn Learning",
