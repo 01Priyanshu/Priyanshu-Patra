@@ -8,34 +8,21 @@ import ScrollProgress from "@/components/scroll-progress"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Priyanshu Patra | Data Analyst & Data Scientist",
-  description:
-    "Priyanshu Patra is a graduate student in Data Science, Analytics and Engineering at Arizona State University, specializing in data analytics, business intelligence, statistical modeling, database optimization and applied AI.",
-  keywords: [
-    "Priyanshu Patra",
-    "Data Analyst",
-    "Data Scientist",
-    "Business Intelligence",
-    "Arizona State University",
-    "Power BI",
-    "SQL",
-    "Python",
-    "Machine Learning",
-  ],
+  title: "Priyanshu Patra | Data Science & ML Engineer",
+  description: "Portfolio of Priyanshu Patra - Data Science & Machine Learning Engineer. Explore projects in AI, NLP, and data analytics.",
+  keywords: ["Priyanshu Patra", "Data Science", "Machine Learning", "AI Engineer", "Portfolio", "Python", "NLP"],
   authors: [{ name: "Priyanshu Patra" }],
   openGraph: {
-    title: "Priyanshu Patra | Data Analyst & Data Scientist",
-    description:
-      "Priyanshu Patra is a graduate student in Data Science, Analytics and Engineering at Arizona State University, specializing in data analytics, business intelligence, statistical modeling, database optimization and applied AI.",
+    title: "Priyanshu Patra | Data Science & ML Engineer",
+    description: "Portfolio of Priyanshu Patra - Data Science & Machine Learning Engineer.",
     url: "https://01priyanshu.github.io/Priyanshu-Patra",
     siteName: "Priyanshu Patra Portfolio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Priyanshu Patra | Data Analyst & Data Scientist",
-    description:
-      "MS Data Science, Analytics and Engineering candidate at Arizona State University specializing in data analytics, BI, database optimization, and applied AI.",
+    title: "Priyanshu Patra | Data Science & ML Engineer",
+    description: "Portfolio of Priyanshu Patra - Data Science & Machine Learning Engineer.",
   },
 }
 

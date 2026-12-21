@@ -4,38 +4,27 @@ import { motion, useMotionValue, useTransform, useSpring } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Github, ExternalLink, ChevronDown } from "lucide-react"
-import { useRef, useState } from "react"
-
-export interface ProjectMetric {
-  label: string
-  kind: "Scale" | "Experimental" | "Evaluation" | "Finding" | "Capability"
-}
-
-export interface ProjectItem {
-  title: string
-  duration?: string
-  problem?: string
-  description: string
-  practicalValue?: string
-  metrics?: ProjectMetric[]
-  image: string
-  tags: string[]
-  category: string
-  github: string
-  demo: string
-}
+import { Github, ExternalLink } from "lucide-react"
+import { useRef } from "react"
 
 interface ProjectCardProps {
-  project: ProjectItem
+  project: {
+    title: string
+    description: string
+    image: string
+    tags: string[]
+    category: string
+    github: string
+    demo: string
+  }
 }
 
 import { getImagePath } from "@/lib/utils"
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
-  const [expanded, setExpanded] = useState(false)
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
@@ -110,75 +99,26 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-black/80 backdrop-blur-sm text-white border border-white/20 hover:border-primary/50 hover:bg-primary/20 transition-all duration-200">
               <Github className="h-3.5 w-3.5" /> Code
             </Link>
-            {project.demo && project.demo !== project.github && (
-              <Link href={project.demo} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-primary/90 backdrop-blur-sm text-white hover:bg-primary transition-all duration-200">
-                <ExternalLink className="h-3.5 w-3.5" /> Live Demo
-              </Link>
-            )}
+            <Link href={project.demo} target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-primary/90 backdrop-blur-sm text-white hover:bg-primary transition-all duration-200">
+              <ExternalLink className="h-3.5 w-3.5" /> Live Demo
+            </Link>
           </div>
         </div>
 
         <CardHeader className="pb-2 relative z-10">
-          <div className="flex items-start justify-between gap-2">
-            <CardTitle className="group-hover:text-primary transition-colors text-base leading-snug">
-              {project.title}
-            </CardTitle>
-          </div>
-          {project.duration && (
-            <p className="text-[11px] text-muted-foreground code-font">{project.duration}</p>
-          )}
+          <CardTitle className="group-hover:text-primary transition-colors text-base leading-snug">
+            {project.title}
+          </CardTitle>
           <div className="flex flex-wrap gap-1.5 mt-1">
-            {project.tags.slice(0, 4).map((tag, i) => (
+            {project.tags.slice(0, 3).map((tag, i) => (
               <span key={i} className="tag-pill">{tag}</span>
             ))}
           </div>
         </CardHeader>
 
-        <CardContent className="flex-grow relative z-10 pt-0 space-y-2.5">
-          {project.problem && (
-            <p className="text-xs text-foreground/85 leading-relaxed">
-              <span className="font-semibold text-primary">Problem: </span>
-              {project.problem}
-            </p>
-          )}
-
-          {project.metrics && project.metrics.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {project.metrics.map((m, idx) => (
-                <span
-                  key={idx}
-                  title={m.kind}
-                  className="inline-flex items-center gap-1 rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-foreground"
-                >
-                  <span className="text-[9px] uppercase tracking-wider text-primary code-font">{m.kind}:</span>
-                  <span>{m.label}</span>
-                </span>
-              ))}
-            </div>
-          )}
-
-          <p className={`text-sm text-muted-foreground leading-relaxed ${expanded ? "" : "line-clamp-3"}`}>
-            {project.description}
-          </p>
-
-          {expanded && project.practicalValue && (
-            <p className="text-xs text-muted-foreground leading-relaxed border-t border-primary/15 pt-2">
-              <span className="font-semibold text-accent">Practical value: </span>
-              {project.practicalValue}
-            </p>
-          )}
-
-          {(project.practicalValue || project.description.length > 140) && (
-            <button
-              type="button"
-              onClick={() => setExpanded((prev) => !prev)}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:text-accent transition-colors"
-            >
-              <span>{expanded ? "Show less" : "More details"}</span>
-              <ChevronDown className={`h-3 w-3 transition-transform ${expanded ? "rotate-180" : ""}`} />
-            </button>
-          )}
+        <CardContent className="flex-grow relative z-10 pt-0">
+          <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
         </CardContent>
 
         <CardFooter className="flex justify-between gap-2 pt-0 relative z-10">
@@ -193,18 +133,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               Code
             </Link>
           </Button>
-          {project.demo && project.demo !== project.github && (
-            <Button
-              size="sm"
-              asChild
-              className="flex-1 transition-all duration-300 bg-gradient-to-r from-primary/80 to-accent/80 hover:from-primary hover:to-accent neon-glow text-xs"
-            >
-              <Link href={project.demo} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-                Live Demo
-              </Link>
-            </Button>
-          )}
+          <Button
+            size="sm"
+            asChild
+            className="flex-1 transition-all duration-300 bg-gradient-to-r from-primary/80 to-accent/80 hover:from-primary hover:to-accent neon-glow text-xs"
+          >
+            <Link href={project.demo} target="_blank" rel="noopener noreferrer">
+              <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+              Live Demo
+            </Link>
+          </Button>
         </CardFooter>
       </Card>
     </motion.div>

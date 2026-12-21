@@ -21,7 +21,6 @@ import {
   ChevronDown,
   ArrowUp,
   Download,
-  Eye,
   Phone,
   MapPin,
   GraduationCap,
@@ -126,44 +125,66 @@ export default function Home() {
     scrollToSection(section)
   }
 
-  // Featured and categorized projects data
+  // Sample project data
   const projects = [
+    // ===== BUSINESS INTELLIGENCE & DASHBOARDS =====
+    {
+      title: "E-Commerce Sales Dashboard",
+      description:
+        "Power BI dashboard analyzing e-commerce sales performance by state, category, payment mode, and monthly profit trends. Built with DAX measures and interactive slicers.",
+      image: "/images/ecommerce-sales-dashboard.png",
+      tags: ["Power BI", "DAX"],
+      category: "bi",
+      github: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
+      demo: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
+    },
+    {
+      title: "Call Centre Performance Dashboard",
+      description:
+        "Excel dashboard tracking call centre KPIs (call volume, avg handle time, customer satisfaction, agent performance) using a Power Pivot data model and DAX measures across 4 sheets.",
+      image: "/images/call-centre-dashboard.png",
+      tags: ["Excel", "Power Pivot", "DAX"],
+      category: "bi",
+      github: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
+      demo: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
+    },
+    {
+      title: "British Airways Reviews Dashboard",
+      description:
+        "Tableau dashboard analyzing 1,300+ customer reviews, covering ratings, aircraft type, country, and monthly trends, with interactive filters.",
+      image: "/images/british-airways-dashboard.png",
+      tags: ["Tableau"],
+      category: "bi",
+      github: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
+      demo: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
+    },
+    {
+      title: "Closing the Gap - Food Insecurity Dashboard",
+      description:
+        "Excel dashboard analyzing food insecurity and food bank coverage gaps across DC, Maryland, and Virginia (2014–2015) using PivotTables and a filled map.",
+      image: "/images/food-insecurity-dashboard.png",
+      tags: ["Excel", "Pivot Tables"],
+      category: "bi",
+      github: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
+      demo: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
+    },
     // ===== DATA SCIENCE & DATABASE SYSTEMS =====
     {
-      title: "IndexMaxxer - Database Workload Analyzer & Index Advisor",
-      duration: "Aug 2026 - Dec 2026",
-      problem: "Inefficient SQL queries and inadequate indexing increase database response times and resource consumption.",
-      metrics: [
-        { label: "63.7% lower est. query cost", kind: "Experimental" as const },
-        { label: "29.2% lower composite read time", kind: "Experimental" as const },
-        { label: "25.5% lower retail read time", kind: "Experimental" as const },
-        { label: "1M orders & 541,909 txns", kind: "Scale" as const },
-      ],
+      title: "IndexMaxxer - PostgreSQL Workload & Index Advisor",
       description:
-        "Contributed to PostgreSQL composite index experiments with HypoPG that cut estimated query cost by 63.7% and measured read time by 29.2% on evaluated workloads, plus benchmarks up to 1M orders and 541,909 retail transactions (-25.5% measured read time).",
-      practicalValue:
-        "Supports database query efficiency, indexing decisions, workload analysis, and reporting performance. Numbers reflect experimental team-level benchmark evaluations.",
+        "PostgreSQL workload analysis and experimental index advisor built with FastAPI, React, and HypoPG. Contributed benchmark experiments, comparisons, and dashboard visuals; the leading composite index cut estimated cost by 63.7% and measured read time by 29.2%.",
       image: "/images/indexmaxxer.jpg",
-      tags: ["Python", "SQL", "PostgreSQL", "HypoPG"],
+      tags: ["Python", "PostgreSQL", "HypoPG", "FastAPI", "React"],
       category: "data-science",
       github: "https://github.com/01Priyanshu/indexmaxxer",
       demo: "https://github.com/01Priyanshu/indexmaxxer",
     },
     {
-      title: "Urban vs. Rural Energy Intensity Analysis",
-      duration: "Aug 2025 - Dec 2025",
-      problem: "Understanding regional differences in energy consumption and identifying areas with greater energy-efficiency needs.",
-      metrics: [
-        { label: "96% higher rural intensity (1,026 vs 524)", kind: "Finding" as const },
-        { label: "~101% higher rural fuel use", kind: "Finding" as const },
-        { label: "15 AZ counties (12 rural, 3 urban)", kind: "Scale" as const },
-      ],
+      title: "Urban vs Rural Energy Intensity Analysis",
       description:
-        "Integrated NREL and USDA datasets across 15 Arizona counties using Statsmodels and GeoPandas choropleth maps, finding 96% higher per-capita energy intensity (1,026 vs 524) and ~101% higher transportation fuel consumption across 12 rural vs 3 urban counties.",
-      practicalValue:
-        "Supports regional energy analysis, transportation planning, and targeted efficiency recommendations based on observed statistical associations rather than causal claims.",
+        "Merged NREL and USDA datasets to engineer an Energy Intensity Index across Arizona. Built OLS regression models identifying transportation fuel as the dominant driver and generated choropleth maps for actionable EV policy recommendations.",
       image: "/images/energy-intensity.png",
-      tags: ["Python", "Pandas", "Statsmodels", "GeoPandas", "Matplotlib"],
+      tags: ["Python", "Pandas", "GeoPandas", "Matplotlib"],
       category: "data-science",
       github: "https://github.com/01Priyanshu/Urban-vs.-Rural-Energy-Intensity-and-Efficiency",
       demo: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing",
@@ -171,7 +192,7 @@ export default function Home() {
     {
       title: "E-Commerce Intelligence & Recommendation Platform",
       description:
-        "Built an end-to-end ML-powered e-commerce analytics and recommendation system with 5 models, automated ETL pipelines, Streamlit dashboards, and FastAPI prediction endpoints.",
+        "Built an end-to-end ML-powered e-commerce analytics and recommendation system with 5 production models, automated ETL pipelines, Streamlit dashboards, and FastAPI prediction endpoints.",
       image: "/images/ecommerce-recommendation.jpg",
       tags: ["Python", "FastAPI", "Streamlit", "MLflow", "PostgreSQL"],
       category: "data-science",
@@ -190,56 +211,9 @@ export default function Home() {
     },
     // ===== AGENTIC AI, NLP & RETRIEVAL =====
     {
-      title: "AI Data Analyst Agent - Google & Kaggle Capstone",
-      duration: "Jun 2026 - Jul 2026",
-      problem: "Traditional data analysis often requires technical SQL skills and repetitive manual data exploration.",
-      metrics: [
-        { label: "5 automated profiling ops", kind: "Capability" as const },
-        { label: "4 visualization types", kind: "Capability" as const },
-        { label: "Natural language to SQL", kind: "Capability" as const },
-      ],
+      title: "MA Rank - Multi Agent Resume Screening System",
       description:
-        "Automated 5 data profiling operations (missing values, duplicates, types, unique counts, summary statistics) and translated natural language questions into executable SQL via Gemini and SQLite across 4 chart types. Deployed on Google Cloud Run.",
-      practicalValue:
-        "Enables nontechnical users to explore structured CSV datasets using plain language and reduces routine manual SQL querying.",
-      image: "/images/ai-data-analyst-agent.jpg",
-      tags: ["Python", "SQL", "Gemini API", "Flask", "Pandas", "SQLite", "GCP"],
-      category: "ai-ir",
-      github: "https://github.com/01Priyanshu/ai-data-analyst-agent",
-      demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
-    },
-    {
-      title: "Multimodal Reasoning-Intensive Retrieval (MMR)",
-      duration: "Aug 2026 - Dec 2026",
-      problem: "AI-generated query rewriting can lose important textual or visual evidence, reducing retrieved document relevance.",
-      metrics: [
-        { label: "73.4% relative nDCG@10 gain (35.4 to 61.4)", kind: "Evaluation" as const },
-        { label: "42,000+ benchmark documents", kind: "Scale" as const },
-        { label: "168 design & traffic queries", kind: "Scale" as const },
-      ],
-      description:
-        "Contributed to a 42,000+ document retrieval benchmark where team 7B query rewriting improved BM25 nDCG@10 by 73.4% (35.4 to 61.4). Personally built evidence-anchor validation and automated fallback across 168 design and traffic queries to preserve baseline performance when rewrites dropped key evidence.",
-      practicalValue:
-        "Improves reliability of AI search and knowledge retrieval systems while protecting against query-rewrite information loss.",
-      image: "/images/mmr-retrieval.jpg",
-      tags: ["Python", "NLP", "Machine Learning", "Information Retrieval"],
-      category: "ai-ir",
-      github: "https://github.com/HectorHernandez1/CSE576-project",
-      demo: "https://github.com/HectorHernandez1/CSE576-project",
-    },
-    {
-      title: "MA-Rank - Multi-Agent Resume Screening System",
-      duration: "Feb 2026 - May 2026",
-      problem: "Keyword-only resume screening can miss relevant transferable skills and semantic matches against job criteria.",
-      metrics: [
-        { label: "0.80 Precision@10 (vs 0.50 BM25)", kind: "Evaluation" as const },
-        { label: "60% relative gain over BM25", kind: "Evaluation" as const },
-        { label: "1,534 jobs & 500 resumes", kind: "Scale" as const },
-      ],
-      description:
-        "Contributed to a multi-agent screening system combining semantic matching, skill extraction, and a Neo4j knowledge graph over 1,534 job postings and 500 augmented resumes - achieving 0.80 team Precision@10 vs 0.50 BM25 and 0.70 keyword matching.",
-      practicalValue:
-        "Contrasts lexical keyword lookup with graph-structured semantic candidate evaluation for more consistent screening.",
+        "Built a five-agent LLM pipeline (parsing, normalization, graph writing, ranking, consensus) using LangGraph and Neo4j. Achieved Precision@10 of 0.80 vs. 0.50 for BM25 (nDCG@10: 0.9743) across 500 resumes and 1,534 job postings.",
       image: "/images/ma-rank.png",
       tags: ["Python", "LangGraph", "Neo4j", "NLP", "Streamlit"],
       category: "ai-ir",
@@ -247,21 +221,24 @@ export default function Home() {
       demo: "https://ma-rank.streamlit.app/",
     },
     {
-      title: "Annie AI - Local Voice Assistant and Workflow Automation",
-      problem: "Desktop assistant workflows need dependable local wake-word capture, owner verification, and maintainable window state controls.",
-      metrics: [
-        { label: "Local Whisper & Ollama orchestration", kind: "Capability" as const },
-        { label: "Automated pytest & GitHub Actions checks", kind: "Capability" as const },
-      ],
+      title: "MM-RQR - Multimodal Reasoning-Intensive Retrieval",
       description:
-        "Maintained personal assistant packaging (annie_core), avatar visibility and taskbar management refactors, wake-word profile configuration, and Whisper voice-owner checks atop the original desktop companion engine authored by Manas Khare (preserved in CREDITS.md and LICENSE).",
-      practicalValue:
-        "Delivers customizable local desktop automation with explicit open-source attribution separating original engine authorship from personal contributions.",
-      image: "/images/annie-ai.svg",
-      tags: ["Python", "Ollama", "Whisper", "GitHub Actions"],
+        "Team research (CSE 576, ASU) on vision-language query rewriting with a fixed retriever on MRMR (nDCG@10). Implemented and evaluated an evidence-anchor guardrail for 3B and 7B rewriters with automated tests across 88 Design and 80 Traffic queries.",
+      image: "/images/mmr-retrieval.jpg",
+      tags: ["Python", "Vision-Language", "Info Retrieval", "GRPO"],
       category: "ai-ir",
-      github: "https://github.com/01Priyanshu/annie-ai",
-      demo: "https://github.com/01Priyanshu/annie-ai",
+      github: "https://github.com/HectorHernandez1/CSE576-project",
+      demo: "https://github.com/HectorHernandez1/CSE576-project",
+    },
+    {
+      title: "AI Data Analyst Agent",
+      description:
+        "Built and deployed an AI-powered data analysis agent that converts natural language questions into SQL queries, auto-generates visualizations, and delivers actionable business insights from any CSV dataset. Deployed on Google Cloud Run.",
+      image: "/images/ai-data-analyst-agent.jpg",
+      tags: ["Python", "Google Gemini API", "Flask", "Pandas", "SQLite", "Matplotlib"],
+      category: "ai-ir",
+      github: "https://github.com/01Priyanshu/ai-data-analyst-agent",
+      demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
     },
     {
       title: "Helpmate - Wellness Health Chatbot",
@@ -273,71 +250,13 @@ export default function Home() {
       github: "https://github.com/01Priyanshu/Helpmate-Chatbot",
       demo: "https://helpmate-chatbot.netlify.app/",
     },
-    // ===== BUSINESS INTELLIGENCE & DASHBOARDS =====
-    {
-      title: "E-Commerce Sales Analysis Dashboard",
-      duration: "Jun 2026 - Jul 2026",
-      problem: "Scattered order and payment logs obscure category profitability, customer purchasing patterns, and regional sales performance.",
-      metrics: [
-        { label: "500 orders & 1,500 line items", kind: "Scale" as const },
-        { label: "12-month sales & profit tracking", kind: "Capability" as const },
-      ],
-      description:
-        "Built a Power BI data model analyzing 500 orders and 1,500 transaction line items across 12 months of revenue, profitability, customer purchasing, payment mode, and geographic trends using custom DAX KPIs.",
-      practicalValue:
-        "Equips business stakeholders with interactive sales reporting, margin monitoring, and operational KPI visibility.",
-      image: "/images/ecommerce-sales-dashboard.png",
-      tags: ["Power BI", "DAX", "Data Modeling"],
-      category: "bi",
-      github: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
-      demo: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
-    },
-    {
-      title: "British Airways Reviews Analysis",
-      problem: "Service teams need clear visibility into dissatisfaction drivers across aircraft types, regions, and service dimensions.",
-      metrics: [
-        { label: "1,324 customer reviews analyzed", kind: "Scale" as const },
-        { label: "752 non-recommended (~56.8%)", kind: "Finding" as const },
-        { label: "7 service quality metrics", kind: "Capability" as const },
-      ],
-      description:
-        "Created an interactive Tableau workbook evaluating 1,324 customer reviews across 7 service quality metrics, highlighting 752 non-recommended reviews (~56.8%) segmented by aircraft type, country, and monthly trends.",
-      practicalValue:
-        "Turns unstructured customer review ratings into actionable service performance diagnostics.",
-      image: "/images/british-airways-dashboard.png",
-      tags: ["Tableau", "Data Visualization", "Exploratory Data Analysis"],
-      category: "bi",
-      github: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
-      demo: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
-    },
-    {
-      title: "Call Centre Performance Dashboard",
-      description:
-        "Excel dashboard tracking call centre KPIs (call volume, avg handle time, customer satisfaction, agent performance) using a Power Pivot data model and DAX measures across 4 sheets.",
-      image: "/images/call-centre-dashboard.png",
-      tags: ["Excel", "Power Pivot", "DAX"],
-      category: "bi",
-      github: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
-      demo: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
-    },
-    {
-      title: "Closing the Gap - Food Insecurity Dashboard",
-      description:
-        "Excel dashboard analyzing food insecurity and food bank coverage gaps across DC, Maryland, and Virginia (2014-2015) using PivotTables and a filled map.",
-      image: "/images/food-insecurity-dashboard.png",
-      tags: ["Excel", "Pivot Tables"],
-      category: "bi",
-      github: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
-      demo: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
-    },
     // ===== APPLIED ML & COMPUTER VISION =====
     {
       title: "AI-Powered Resume Screening System",
-      problem: "Manual candidate screening requires repetitive parsing across unstructured resumes.",
       description:
-        "Built a Python-based NLP pipeline streamlining 3 manual screening stages and exposing candidate scores and rankings through a Flask REST API for structured comparison.",
+        "Built an AI-powered resume screening system to automate and rank job applicants based on predefined criteria, improving processing efficiency by 20%.",
       image: "/images/resume-screening.png",
-      tags: ["Python", "NLP", "Flask", "REST API"],
+      tags: ["Machine Learning", "Python", "NLP", "AI"],
       category: "ml-cv",
       github: "https://github.com/01Priyanshu/AI-Resume-Screening-and-Ranking-System",
       demo: "https://ai-resume-screening-omega.vercel.app/",
@@ -375,15 +294,10 @@ export default function Home() {
     },
     {
       title: "Finance Tracker",
-      problem: "Individual income, expense, and budget workflows are often fragmented across disconnected tools.",
-      metrics: [
-        { label: "4 workflows consolidated into 1 app", kind: "Capability" as const },
-        { label: "JWT & RBAC security controls", kind: "Capability" as const },
-      ],
       description:
-        "Consolidated 4 personal financial management workflows into 1 MERN and Recharts web application with JWT authentication and role-based access control for user-level data isolation.",
+        "Developed a full-stack web application to track and analyze personal finances using the MERN stack, Recharts visualizations, and JWT authentication.",
       image: "/images/finance-tracker.png",
-      tags: ["MongoDB", "Express.js", "React", "Node.js", "Recharts"],
+      tags: ["MERN Stack", "React", "MongoDB", "Recharts"],
       category: "web-cloud",
       github: "https://github.com/01Priyanshu/Finance-Tracker-A-Smart-Personal-Finance-Management-System",
       demo: "https://finance-tracker-dev.vercel.app/",
@@ -671,7 +585,7 @@ export default function Home() {
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.8, delay: 0.4 }}
                         >
-                          Data Analyst | Data Scientist | MS Data Science, Analytics and Engineering at Arizona State University
+                          Data Science | Data Analytics | Machine Learning | Business Intelligence
                         </motion.p>
                       </div>
                       <motion.div
@@ -681,51 +595,38 @@ export default function Home() {
                         transition={{ duration: 0.8, delay: 0.6 }}
                       >
                         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                          I transform complex datasets into actionable insights through data analytics, business
-                          intelligence, statistical modeling and intelligent automation. My work focuses on solving
-                          practical problems, improving data quality and delivering measurable outcomes through Python,
-                          SQL, Power BI and machine learning.
+                          MS Data Science, Analytics &amp; Engineering candidate at Arizona State University, graduating in
+                          May 2027. Passionate about transforming complex data into actionable insights, building
+                          intelligent systems, and solving real-world problems through analytics, machine learning, and
+                          data engineering.
                         </p>
 
                         <div className="flex items-center gap-2.5 mt-4 text-sm font-medium text-emerald-400">
                           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
-                          <span>Graduating May 2027 - Actively seeking full-time entry-level opportunities across the United States</span>
+                          <span>Open to Spring 2027 Internships &amp; Full-Time Opportunities from May 2027</span>
                         </div>
 
                         <div className="flex flex-wrap gap-3 mt-5">
                           <Button
-                            onClick={() => handleSectionChange("projects")}
-                            className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 glow-on-hover liquid-button font-semibold"
-                          >
-                            <FolderCode className="mr-2 h-4 w-4" />
-                            View Projects
-                          </Button>
-                          <Button
                             asChild
-                            variant="outline"
-                            className="border-primary/40 hover:border-primary hover:bg-primary/10 transition-all duration-300"
+                            className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 glow-on-hover liquid-button font-semibold"
                           >
                             <a
                               href={getImagePath("/Priyanshu_Patra_Resume.pdf")}
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <Eye className="mr-2 h-4 w-4" />
-                              View Resume
-                            </a>
-                          </Button>
-                          <Button
-                            asChild
-                            variant="outline"
-                            className="border-primary/40 hover:border-primary hover:bg-primary/10 transition-all duration-300"
-                          >
-                            <a
-                              href={getImagePath("/Priyanshu_Patra_Resume.pdf")}
-                              download="Priyanshu_Patra_Resume.pdf"
-                            >
                               <Download className="mr-2 h-4 w-4" />
                               Download Resume
                             </a>
+                          </Button>
+                          <Button
+                            onClick={() => handleSectionChange("projects")}
+                            variant="outline"
+                            className="border-primary/40 hover:border-primary hover:bg-primary/10 transition-all duration-300"
+                          >
+                            <FolderCode className="mr-2 h-4 w-4" />
+                            View Projects
                           </Button>
                           <Button
                             onClick={() => handleSectionChange("contact")}
@@ -733,7 +634,7 @@ export default function Home() {
                             className="border-primary/40 hover:border-primary hover:bg-primary/10 transition-all duration-300"
                           >
                             <Mail className="mr-2 h-4 w-4" />
-                            Contact
+                            Contact Me
                           </Button>
                         </div>
 
@@ -743,20 +644,25 @@ export default function Home() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="GitHub"
-                            className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 text-sm"
+                            className="text-muted-foreground hover:text-primary transition-colors"
                           >
                             <Github className="h-5 w-5" />
-                            <span>GitHub</span>
                           </a>
                           <a
                             href="https://www.linkedin.com/in/priyanshu-patra-01gg"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="LinkedIn"
-                            className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 text-sm"
+                            className="text-muted-foreground hover:text-primary transition-colors"
                           >
                             <Linkedin className="h-5 w-5" />
-                            <span>LinkedIn</span>
+                          </a>
+                          <a
+                            href="mailto:patrapriyanshu22@gmail.com"
+                            aria-label="Email"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            <Mail className="h-5 w-5" />
                           </a>
                         </div>
                       </motion.div>
@@ -798,17 +704,17 @@ export default function Home() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8 }}
                     >
-                      <div className="space-y-4 text-left md:text-center">
+                      <div className="space-y-4 text-center">
                         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-gradient">About Me</h2>
                         <div className="space-y-4 text-muted-foreground md:text-lg leading-relaxed">
                           <p>
-                            I am currently pursuing a Master of Science in Data Science, Analytics and Engineering (Computing and Decision Analytics concentration) at Arizona State University with a 3.63/4.0 GPA, graduating in May 2027. Earlier, I completed my Bachelor of Technology in Computer Science and Engineering at SRM Institute of Science and Technology in May 2024.
+                            Hi, I&apos;m Priyanshu Patra! I&apos;m currently pursuing my Master&apos;s in Data Science, Analytics and Engineering at Arizona State University, specializing in Computing and Decision Analytics.
                           </p>
                           <p>
-                            Across university employment as an Instructional Assistant and Grader at ASU, project-based internships, and independent engineering projects, my focus has been turning messy data into reliable insights and measurable results. My interests center on data analysis, business intelligence, database optimization, statistical modeling, and practical AI applications.
+                            I&apos;m passionate about Data Science, Machine Learning, Artificial Intelligence, and Business Analytics. I enjoy transforming complex data into meaningful insights, building intelligent systems, and solving real-world problems. My projects span multi-agent AI systems, multimodal retrieval, database optimization, statistical analysis, and interactive dashboards.
                           </p>
                           <p>
-                            Upon graduating in May 2027, I am seeking full-time entry-level roles across the United States in data analytics, business intelligence, data science, data engineering, and machine learning.
+                            My experience as an Instructional Assistant and Grader at ASU has strengthened my technical, analytical, and communication skills. I&apos;m a curious learner who enjoys exploring emerging technologies, taking on new challenges, and building solutions that make a meaningful impact.
                           </p>
                         </div>
                       </div>
@@ -846,23 +752,23 @@ def portfolio():
       </style>
   </head>
   <body>
-      <h1>Priyanshu Patra</h1>
-      <p>Data Analyst &amp; Data Scientist pursuing an MS in Data Science, Analytics and Engineering (Computing and Decision Analytics) at Arizona State University, graduating May 2027.</p>
+      <h1>Hello, I'm Priyanshu Patra</h1>
+      <p>I am a results-driven Computer Science Engineer specializing in Data Science, Artificial Intelligence, and Full-Stack Development. My work reflects a blend of analytical thinking, problem-solving, and creativity, ensuring impactful outcomes across every project.</p>
 
-      <h2>Applied Experience &amp; Projects</h2>
-      <p>Instructional Assistant (CSE 205) and Grader (CSE 511) at ASU. Hands-on work across PostgreSQL query optimization (IndexMaxxer), regional energy analytics, AI Data Analyst Agent, and multimodal retrieval (MMR).</p>
+      <h2>Professional Background</h2>
+      <p>Currently pursuing a Master of Science in Data Science, Analytics and Engineering (Computing & Decision Analytics) at Arizona State University, I serve as an Instructional Assistant for CSE 205 and Grader for CSE 511. My work spans multi-agent ranking (MA-Rank), PostgreSQL indexing experiments (IndexMaxxer), and multimodal retrieval (MM-RQR).</p>
 
-      <h2>Core Toolkit</h2>
+      <h2>Technical Expertise</h2>
       <ul>
-          <li>Python, SQL, Pandas, NumPy &amp; Data Validation</li>
-          <li>Power BI, Tableau, Excel, DAX &amp; KPI Reporting</li>
-          <li>PostgreSQL, Query Optimization, Snowflake &amp; dbt</li>
-          <li>Statistical Modeling, Machine Learning &amp; NLP</li>
-          <li>AWS, Azure, GCP, Databricks &amp; Docker</li>
+          <li>Machine Learning, NLP & Information Retrieval</li>
+          <li>Data Science, Analytics & BI Dashboards</li>
+          <li>PostgreSQL, Neo4j & Database Performance</li>
+          <li>FastAPI, Flask, Streamlit & Full-Stack Dev</li>
+          <li>Cloud Computing, Docker & Model Evaluation</li>
       </ul>
 
-      <h2>Credentials</h2>
-      <p>Databricks Academy Fundamentals Accreditation, Power BI for Data Analysts (Microsoft Press), and Microsoft AI &amp; ML Engineering (Coursera).</p>
+      <h2>Achievements & Certifications</h2>
+      <p>I hold certifications including AWS Educate Introduction to Generative AI, Microsoft AI & ML Engineering, and SQL (Advanced) by HackerRank. My achievements include building data and retrieval systems and serving as an Instructional Assistant and Grader at Arizona State University.</p>
 
       <a href="#projects" class="btn btn-primary">View My Work</a>
       <a href="#contact" class="btn btn-secondary">Contact Me</a>
@@ -921,19 +827,19 @@ portfolio()`}
                               />
                               <div>
                                 <div className="font-semibold">
-                                  Master of Science in Data Science, Analytics and Engineering
+                                  Master of Science in Data Science, Analytics and Engineering (DSAE)
                                 </div>
                                 <div className="text-xs text-muted-foreground">
-                                  Concentration: Computing and Decision Analytics
+                                  Concentration: Computing & Decision Analytics
                                 </div>
                                 <div className="text-sm text-muted-foreground">
-                                  Arizona State University, Tempe, AZ, USA | Aug 2025 - May 2027 (Currently pursuing)
+                                  Arizona State University, Tempe, AZ, USA • Aug 2025 – Expected May 2027
                                 </div>
                                 <p className="text-sm font-medium text-primary">GPA: 3.63/4.0</p>
                               </div>
                             </div>
                             <div className="text-xs text-muted-foreground mt-1">
-                              <span className="font-medium text-primary">Relevant Coursework:</span> Data Processing at Scale, Database Implementation, Statistical Machine Learning, Data Mining, Data Visualization, Applied Statistics, Natural Language Processing and Information Retrieval
+                              <span className="font-medium text-primary">Relevant Coursework:</span> DSE 501 – Statistics for Data Analysts, CSE 511 – Data Processing at Scale, CSE 510 – Database Management System Implementation, CSE 576 – Topics in Natural Language Processing, DSE 506 – Computing for Data-Driven Optimization, CSE 578 – Data Visualization, CSE 575 – Statistical Machine Learning, CSE 572 – Data Mining, CSE 543 – Information Assurance and Security
                             </div>
                           </motion.li>
                           <motion.li
@@ -953,12 +859,12 @@ portfolio()`}
                               />
                               <div>
                                 <div className="font-semibold">
-                                  Bachelor of Technology in Computer Science and Engineering
+                                  Bachelor of Technology in Computer Science and Engineering (CSE)
                                 </div>
                                 <div className="text-sm text-muted-foreground">
-                                  SRM Institute of Science and Technology, Chennai, India | Sep 2020 - May 2024
+                                  SRM Institute of Science and Technology, Chennai, India • Sep 2020 – May 2024
                                 </div>
-                                <p className="text-sm font-medium text-primary">GPA: 3.58/4.0</p>
+                                <p className="text-sm font-medium text-primary">GPA: 3.58/4.0 (CGPA: 8.9/10)</p>
                               </div>
                             </div>
                             <div className="text-xs text-muted-foreground mt-1">
@@ -1087,7 +993,7 @@ portfolio()`}
                               <Star className="h-5 w-5 text-accent shrink-0" />
                               Arizona State University
                             </h3>
-                            <p className="text-sm font-medium text-primary">Instructional Assistant - CSE 205: Object Oriented Programming &amp; Data Structures</p>
+                            <p className="text-sm font-medium text-primary">Instructional Assistant, CSE 205: Object Oriented Programming & Data Structures</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
@@ -1096,30 +1002,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Resolved programming bottlenecks for approximately <strong>10 students weekly</strong> in a <strong>100-student</strong> course through Java debugging and root cause analysis, helping students complete technical assignments.
+                            Supported <strong>100 undergraduate students</strong> across weekly office hours and course discussions in Java, OOP, and data structures, helping them resolve logic errors and stay on track with coding assignments.
                           </li>
                           <li>
-                            Provided <strong>10 hours</strong> of weekly technical support, identifying code defects and logic errors to facilitate independent troubleshooting and reinforce programming proficiency.
+                            Walked students one-on-one through debugging failing test cases and class design issues, cutting repeat syntax and OOP mistakes so they could finish implementations independently.
+                          </li>
+                          <li>
+                            Reviewed Honorlock exam sessions and coordinated assignment clarifications and grading logistics with the teaching team, keeping turnaround smooth across the <strong>100-student</strong> cohort.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Java
+                            100 Students Supported
+                          </Badge>
+                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
+                            Java & OOP
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Data Structures
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Debugging
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Root Cause Analysis
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Technical Communication
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Problem Solving
+                            Debugging & Mentorship
                           </Badge>
                         </div>
                       </div>
@@ -1143,7 +1046,7 @@ portfolio()`}
                               <Star className="h-5 w-5 text-accent shrink-0" />
                               Arizona State University
                             </h3>
-                            <p className="text-sm font-medium text-primary">Grader - CSE 511: Data Processing at Scale</p>
+                            <p className="text-sm font-medium text-primary">Grader, CSE 511: Data Processing at Scale</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
@@ -1152,42 +1055,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Validated <strong>205 submissions</strong> across <strong>10 assignments</strong> using automated test suites, delivering grading results within <strong>2 days</strong> against a <strong>7-day</strong> deadline.
+                            Evaluated and graded database and distributed data processing assignments for <strong>205 graduate students</strong> against structured course rubrics, keeping feedback fair and on schedule for a high-volume class.
                           </li>
                           <li>
-                            Identified approximately <strong>15 assessment discrepancies</strong> through systematic validation and data reconciliation, supporting accurate grading and reliable academic records.
+                            Validated database programming submissions using automated test suites, tracked down unexpected query outputs, and documented exact discrepancies so students knew how to fix edge-case failures.
+                          </li>
+                          <li>
+                            Reconciled attendance and assessment records across all <strong>205 students</strong>, catching scoring mismatches early and coordinating fixes with instructional staff before final grades were posted.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
-                          <Badge className="bg-primary/20 text-primary border border-primary/30">
-                            205 Submissions Graded
-                          </Badge>
-                          <Badge className="bg-primary/20 text-primary border border-primary/30">
-                            10 Assignments
-                          </Badge>
-                          <Badge className="bg-primary/20 text-primary border border-primary/30">
-                            5 Days Ahead of Deadline
-                          </Badge>
-                          <Badge className="bg-primary/20 text-primary border border-primary/30">
-                            ~15 Discrepancies Identified
+                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
+                            205 Students Graded
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Data Validation
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Quality Assurance
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Automated Testing
+                            Automated Test Suites
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Database Systems
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Data Processing
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Analytical Reasoning
+                            Data Processing at Scale
                           </Badge>
                         </div>
                       </div>
@@ -1209,13 +1097,12 @@ portfolio()`}
                           <div>
                             <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
                               <Star className="h-5 w-5 text-accent shrink-0" />
-                              Edunet Foundation, Microsoft &amp; SAP TechSaksham Initiative
+                              Edunet Foundation, Microsoft & SAP Initiative
                             </h3>
-                            <p className="text-sm font-medium text-primary">AI Development Intern (Project-Based Internship)</p>
+                            <p className="text-sm font-medium text-primary">AICTE Virtual Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Feb 2025 - Mar 2025</Badge>
-                            <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
+                            <Badge className="bg-primary/10 text-foreground">Feb 2025 – Mar 2025</Badge>
                             <CertificatePreview
                               title="Microsoft & SAP Internship Certificate"
                               imagePath="/images/microsoft-sap-certificate.png"
@@ -1224,30 +1111,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Streamlined <strong>3 manual screening stages</strong> through Python-based NLP automation, transforming unstructured resume data into standardized candidate evaluations.
+                            Built an automated NLP resume screening and ranking pipeline in Python and spaCy, reducing manual screening time by <strong>~20%</strong> compared to manual keyword review.
                           </li>
                           <li>
-                            Delivered <strong>2 structured analytical outputs</strong>, candidate scores and rankings, through a Flask REST API, enabling consistent comparisons and reducing repetitive screening steps.
+                            Wrapped the scoring pipeline in a Flask REST API so uploaded resumes receive structured, repeatable candidate rankings in seconds instead of tedious manual triage.
+                          </li>
+                          <li>
+                            Standardized text extraction and skill preprocessing across PDF/text resumes, then refined ranking behavior through technical workshops and mentor reviews with Microsoft and SAP engineers.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Python
+                            ~20% Faster Screening
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Natural Language Processing
+                            Python & spaCy
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Flask
+                            NLP
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            REST API
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Data Processing
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Resume Screening
+                            Flask REST API
                           </Badge>
                         </div>
                       </div>
@@ -1271,10 +1155,10 @@ portfolio()`}
                               <Star className="h-5 w-5 text-accent shrink-0" />
                               Edunet Foundation in collaboration with Shell
                             </h3>
-                            <p className="text-sm font-medium text-primary">AI Intern (Project-Based Internship)</p>
+                            <p className="text-sm font-medium text-primary">AI Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Dec 2024 - Jan 2025</Badge>
+                            <Badge className="bg-primary/10 text-foreground">Dec 2024 – Jan 2025</Badge>
                             <CertificatePreview
                               title="Shell Internship Certificate"
                               imagePath="/placeholder.svg?height=500&width=800&text=Shell Certificate"
@@ -1325,13 +1209,12 @@ portfolio()`}
                           <div>
                             <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
                               <Star className="h-5 w-5 text-accent shrink-0" />
-                              Edunet Foundation, EY GDS &amp; AICTE Initiative
+                              Edunet Foundation, EY-GDS Initiative
                             </h3>
-                            <p className="text-sm font-medium text-primary">Full Stack Development Intern (Project-Based Internship)</p>
+                            <p className="text-sm font-medium text-primary">AICTE Virtual Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Sep 2024 - Nov 2024</Badge>
-                            <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
+                            <Badge className="bg-primary/10 text-foreground">Sep 2024 – Nov 2024</Badge>
                             <CertificatePreview
                               title="EY GDS Internship Certificate"
                               imagePath="/images/ey-certificate.png"
@@ -1340,36 +1223,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Consolidated <strong>4 financial management workflows</strong> into <strong>1 application</strong> using MERN and Recharts, enabling centralized income, expense, budget and financial performance monitoring.
+                            Built a full-stack personal expense tracker with the MERN stack and Recharts over a <strong>3-month</strong> sprint, turning raw transaction logs into instant visual budget and spending breakdowns.
                           </li>
                           <li>
-                            Implemented <strong>2 security controls</strong>, JWT authentication and role-based access control, to protect financial records and maintain user-level data isolation.
+                            Implemented JWT authentication and role-based access control (RBAC) on an AWS-hosted backend so every user&apos;s financial data stayed cleanly separated and protected.
+                          </li>
+                          <li>
+                            Added RESTful Express/MongoDB routes and Redux state management for logging and categorizing expenses, hitting weekly milestones and demoing UI/UX improvements to EY mentors.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            MongoDB
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Express.js
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            React
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Node.js
+                            MERN Stack
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Recharts
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            REST API
+                            JWT & RBAC
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            JWT Authentication
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Financial Data Visualization
+                            AWS
                           </Badge>
                         </div>
                       </div>
@@ -1393,10 +1267,10 @@ portfolio()`}
                               <Star className="h-5 w-5 text-accent shrink-0" />
                               Edunet Foundation in collaboration with IBM
                             </h3>
-                            <p className="text-sm font-medium text-primary">AI Intern (Project-Based Internship)</p>
+                            <p className="text-sm font-medium text-primary">AI Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Aug 2023 - Oct 2023</Badge>
+                            <Badge className="bg-primary/10 text-foreground">Aug 2023 – Oct 2023</Badge>
                             <CertificatePreview
                               title="IBM Internship Certificate"
                               imagePath="/images/ibm-certificate.png"
@@ -1459,100 +1333,448 @@ portfolio()`}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.5, delay: 0.1 }}
                       >
-                        Tools and methods organized across demonstrated practical experience and foundational familiarity.
+                        My technical toolkit for solving data science challenges.
                       </motion.p>
                     </div>
                   </div>
                   <div className="mx-auto grid max-w-6xl gap-6 py-12 md:grid-cols-2 lg:grid-cols-3">
-                    {[
-                      {
-                        title: "Programming & Data Analysis",
-                        icon: <Code className="h-5 w-5 text-primary" />,
-                        practical: ["Python", "SQL", "Java", "Pandas", "NumPy", "Exploratory Data Analysis", "Data Cleaning", "Data Transformation", "Data Validation"],
-                        foundational: ["Data Profiling", "Root Cause Analysis", "Julia"],
-                      },
-                      {
-                        title: "Business Intelligence & Visualization",
-                        icon: <BarChart2 className="h-5 w-5 text-primary" />,
-                        practical: ["Power BI", "Tableau", "Excel", "Power Query", "Power Pivot", "Pivot Tables", "DAX", "Data Modeling", "KPI Reporting", "Matplotlib"],
-                        foundational: ["Looker"],
-                      },
-                      {
-                        title: "Statistics & Machine Learning",
-                        icon: <Zap className="h-5 w-5 text-primary" />,
-                        practical: ["Regression Analysis", "Hypothesis Testing", "Time Series Analysis", "Scikit-learn", "Statsmodels", "Random Forest", "Gradient Boosting"],
-                        foundational: ["A/B Testing", "Neural Networks", "TensorFlow", "PyTorch"],
-                      },
-                      {
-                        title: "Artificial Intelligence & NLP",
-                        icon: <Brain className="h-5 w-5 text-primary" />,
-                        practical: ["Generative AI", "LLMs", "NLP", "LangGraph", "Information Retrieval", "Model Evaluation"],
-                        foundational: ["Recommendation Systems"],
-                      },
-                      {
-                        title: "Databases & Data Engineering",
-                        icon: <Database className="h-5 w-5 text-primary" />,
-                        practical: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Neo4j", "Query Optimization", "ETL/ELT"],
-                        foundational: ["Snowflake", "dbt", "Stored Procedures", "Data Warehousing", "Pipeline Monitoring"],
-                      },
-                      {
-                        title: "Cloud & Development Tools",
-                        icon: <Server className="h-5 w-5 text-primary" />,
-                        practical: ["Git", "Docker", "Flask", "FastAPI", "Streamlit", "Automated Testing"],
-                        foundational: ["AWS", "Azure", "GCP", "Databricks"],
-                      },
-                    ].map((group, idx) => (
-                      <motion.div
-                        key={group.title}
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.1 * (idx + 1) }}
-                        className="perspective-container"
-                        whileHover={{ scale: 1.02 }}
-                      >
-                        <Card className="card-hover border-primary/10 glow-on-hover skill-card rotate-on-scroll card-3d cursor-hover h-full flex flex-col justify-between">
-                          <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
-                            <CardTitle className="flex items-center gap-2 text-lg">
-                              {group.icon}
-                              {group.title}
-                            </CardTitle>
-                          </CardHeader>
-                          <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
-                            <div>
-                              <p className="text-[11px] font-semibold uppercase tracking-wider text-primary code-font mb-2">
-                                Practical Experience
-                              </p>
-                              <div className="flex flex-wrap gap-1.5">
-                                {group.practical.map((skill) => (
-                                  <Badge
-                                    key={skill}
-                                    className="text-xs bg-primary/15 hover:bg-primary/25 text-foreground border border-primary/25 py-0.5 px-2.5"
-                                  >
-                                    {skill}
-                                  </Badge>
-                                ))}
+                    {/* 1. Programming & Data Analysis */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.1 }}
+                      className="perspective-container"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <Card className="card-hover border-primary/10 glow-on-hover skill-card rotate-on-scroll card-3d cursor-hover h-full flex flex-col justify-between">
+                        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
+                          <CardTitle className="flex items-center gap-2 text-lg">
+                            <Code className="h-5 w-5 text-primary" />
+                            Programming & Data Analysis
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
+                          <div className="space-y-3">
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Python
+                                </span>
+                                <span className="text-muted-foreground">95%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "95%" }} transition={{ duration: 1, delay: 0.2 }} />
                               </div>
                             </div>
-                            <div className="pt-3 border-t border-primary/10">
-                              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground code-font mb-2">
-                                Foundational &amp; Applied Familiarity
-                              </p>
-                              <div className="flex flex-wrap gap-1.5">
-                                {group.foundational.map((skill) => (
-                                  <Badge
-                                    key={skill}
-                                    variant="outline"
-                                    className="text-[11px] bg-background/50 border-white/15 text-muted-foreground py-0.5 px-2"
-                                  >
-                                    {skill}
-                                  </Badge>
-                                ))}
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> SQL
+                                </span>
+                                <span className="text-muted-foreground">92%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.3 }} />
                               </div>
                             </div>
-                          </CardContent>
-                        </Card>
-                      </motion.div>
-                    ))}
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Pandas & NumPy
+                                </span>
+                                <span className="text-muted-foreground">95%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "95%" }} transition={{ duration: 1, delay: 0.4 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Cleaning, Validation &amp; EDA
+                                </span>
+                                <span className="text-muted-foreground">92%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.5 }} />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
+                            {["Python", "SQL", "Pandas", "NumPy", "Data Cleaning", "EDA", "Data Validation", "Data Transformation"].map((tag) => (
+                              <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+
+                    {/* 2. Business Intelligence & Visualization */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.2 }}
+                      className="perspective-container"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <Card className="card-hover border-primary/10 glow-on-hover skill-card rotate-on-scroll card-3d cursor-hover h-full flex flex-col justify-between">
+                        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
+                          <CardTitle className="flex items-center gap-2 text-lg">
+                            <BarChart2 className="h-5 w-5 text-primary" />
+                            BI & Visualization
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
+                          <div className="space-y-3">
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Power BI & DAX
+                                </span>
+                                <span className="text-muted-foreground">92%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.2 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Tableau
+                                </span>
+                                <span className="text-muted-foreground">88%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.3 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Excel & Power Pivot
+                                </span>
+                                <span className="text-muted-foreground">94%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "94%" }} transition={{ duration: 1, delay: 0.4 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> KPI Reporting & Matplotlib
+                                </span>
+                                <span className="text-muted-foreground">90%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "90%" }} transition={{ duration: 1, delay: 0.5 }} />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
+                            {["Power BI", "Tableau", "Excel", "Power Pivot", "DAX", "Data Modeling", "KPI Reporting", "Matplotlib"].map((tag) => (
+                              <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+
+                    {/* 3. Statistics & Mathematics */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.3 }}
+                      className="perspective-container"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <Card className="card-hover border-primary/10 glow-on-hover skill-card rotate-on-scroll card-3d cursor-hover h-full flex flex-col justify-between">
+                        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
+                          <CardTitle className="flex items-center gap-2 text-lg">
+                            <Zap className="h-5 w-5 text-primary" />
+                            Statistics & Mathematics
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
+                          <div className="space-y-3">
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Regression & Time Series
+                                </span>
+                                <span className="text-muted-foreground">92%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.2 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Hypothesis & A/B Testing
+                                </span>
+                                <span className="text-muted-foreground">88%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.3 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Linear Algebra & Calculus
+                                </span>
+                                <span className="text-muted-foreground">86%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "86%" }} transition={{ duration: 1, delay: 0.4 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Mathematical Optimization
+                                </span>
+                                <span className="text-muted-foreground">85%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "85%" }} transition={{ duration: 1, delay: 0.5 }} />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
+                            {["Regression", "Hypothesis Testing", "A/B Testing", "Time Series Analysis", "Linear Algebra", "Calculus", "Optimization", "Statistical Analysis"].map((tag) => (
+                              <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+
+                    {/* 4. Machine Learning & Deep Learning */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.4 }}
+                      className="perspective-container"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <Card className="card-hover border-primary/10 glow-on-hover skill-card rotate-on-scroll card-3d cursor-hover h-full flex flex-col justify-between">
+                        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
+                          <CardTitle className="flex items-center gap-2 text-lg">
+                            <Brain className="h-5 w-5 text-primary" />
+                            Machine Learning & NLP
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
+                          <div className="space-y-3">
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Scikit-Learn & Ensembles
+                                </span>
+                                <span className="text-muted-foreground">92%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.2 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Neural Networks & PyTorch
+                                </span>
+                                <span className="text-muted-foreground">86%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "86%" }} transition={{ duration: 1, delay: 0.3 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> NLP & Transformers
+                                </span>
+                                <span className="text-muted-foreground">90%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "90%" }} transition={{ duration: 1, delay: 0.4 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Information Retrieval & Ranking
+                                </span>
+                                <span className="text-muted-foreground">88%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.5 }} />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
+                            {["Scikit-learn", "Random Forest", "Gradient Boosting", "Neural Networks", "NLP", "Recommendation Systems", "TensorFlow", "PyTorch", "Information Retrieval", "Model Evaluation", "LangGraph"].map((tag) => (
+                              <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+
+                    {/* 5. Databases & Data Engineering */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.5 }}
+                      className="perspective-container"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <Card className="card-hover border-primary/10 glow-on-hover skill-card rotate-on-scroll card-3d cursor-hover h-full flex flex-col justify-between">
+                        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
+                          <CardTitle className="flex items-center gap-2 text-lg">
+                            <Database className="h-5 w-5 text-primary" />
+                            Databases & Data Engineering
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
+                          <div className="space-y-3">
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> PostgreSQL, MySQL & SQLite
+                                </span>
+                                <span className="text-muted-foreground">92%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.2 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> MongoDB & Neo4j
+                                </span>
+                                <span className="text-muted-foreground">88%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.3 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Query Optimization & HypoPG
+                                </span>
+                                <span className="text-muted-foreground">88%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.4 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> ETL & Data Warehousing
+                                </span>
+                                <span className="text-muted-foreground">86%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "86%" }} transition={{ duration: 1, delay: 0.5 }} />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
+                            {["MySQL", "MongoDB", "Neo4j", "SQLite", "Stored Procedures", "PostgreSQL", "Query Optimization", "Performance Benchmarking", "HypoPG", "ETL Fundamentals", "Data Warehousing"].map((tag) => (
+                              <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+
+                    {/* 6. Cloud & Tools */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.6 }}
+                      className="perspective-container"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <Card className="card-hover border-primary/10 glow-on-hover skill-card rotate-on-scroll card-3d cursor-hover h-full flex flex-col justify-between">
+                        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent rounded-t-lg pb-3">
+                          <CardTitle className="flex items-center gap-2 text-lg">
+                            <Server className="h-5 w-5 text-primary" />
+                            Cloud & Developer Tools
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4 pt-4 flex-1 flex flex-col justify-between">
+                          <div className="space-y-3">
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Cloud (AWS / GCP / Azure)
+                                </span>
+                                <span className="text-muted-foreground">88%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.2 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Docker & Containers
+                                </span>
+                                <span className="text-muted-foreground">88%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1, delay: 0.3 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> Git & GitHub CI/CD
+                                </span>
+                                <span className="text-muted-foreground">92%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 1, delay: 0.4 }} />
+                              </div>
+                            </div>
+                            <div className="space-y-1 progress-bar-animated">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-medium code-font flex items-center">
+                                  <span className="text-primary mr-1.5">&gt;</span> FastAPI, Flask & Streamlit
+                                </span>
+                                <span className="text-muted-foreground">90%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-secondary/10 rounded-full overflow-hidden">
+                                <motion.div className="progress-value h-full bg-gradient-to-r from-primary/80 to-accent/80 rounded-full" initial={{ width: 0 }} animate={{ width: "90%" }} transition={{ duration: 1, delay: 0.5 }} />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1 pt-3 border-t border-primary/10">
+                            {["AWS", "Microsoft Azure", "GCP", "Git", "GitHub", "Docker", "Flask", "Streamlit", "FastAPI", "Jupyter Notebook"].map((tag) => (
+                              <Badge key={tag} variant="outline" className="text-[10px] bg-primary/5 border-primary/20 text-foreground py-0 px-2">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
                   </div>
                 </div>
               </section>
