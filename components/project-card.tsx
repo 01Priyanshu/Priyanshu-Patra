@@ -18,6 +18,8 @@ interface ProjectCardProps {
     category: string
     github: string
     demo: string
+    metrics?: string[]
+    businessValue?: string
   }
 }
 
@@ -111,14 +113,31 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             {project.title}
           </CardTitle>
           <div className="flex flex-wrap gap-1.5 mt-1">
-            {project.tags.slice(0, 3).map((tag, i) => (
+            {project.tags.slice(0, 4).map((tag, i) => (
               <span key={i} className="tag-pill">{tag}</span>
             ))}
           </div>
         </CardHeader>
 
-        <CardContent className="flex-grow relative z-10 pt-0">
+        <CardContent className="flex-grow relative z-10 pt-0 space-y-2.5">
+          {project.metrics && project.metrics.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {project.metrics.map((metric, idx) => (
+                <span
+                  key={idx}
+                  className="px-2 py-0.5 rounded bg-primary/10 border border-primary/20 text-[11px] font-medium text-foreground"
+                >
+                  {metric}
+                </span>
+              ))}
+            </div>
+          )}
           <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
+          {project.businessValue && (
+            <p className="text-xs text-muted-foreground/90 pt-2 border-t border-white/5 leading-relaxed">
+              <span className="font-semibold text-primary">Business value:</span> {project.businessValue}
+            </p>
+          )}
         </CardContent>
 
         <CardFooter className="flex justify-between gap-2 pt-0 relative z-10">

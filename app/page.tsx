@@ -125,15 +125,17 @@ export default function Home() {
     scrollToSection(section)
   }
 
-  // Sample project data
+  // Portfolio projects organized by field
   const projects = [
     // ===== BUSINESS INTELLIGENCE & DASHBOARDS =====
     {
       title: "E-Commerce Sales Dashboard",
       description:
-        "Power BI dashboard analyzing e-commerce sales performance by state, category, payment mode, and monthly profit trends. Built with DAX measures and interactive slicers.",
+        "Integrated 500 orders and 1,500 order line items across 12 months of sales activity using Power BI, DAX, and Power Query to analyze revenue, profitability, customer behavior, payment modes, and geographic performance.",
+      metrics: ["500 orders", "1,500 line items", "12 months"],
+      businessValue: "Helping stakeholders identify sales trends, profitable categories, and underperforming segments.",
       image: "/images/ecommerce-sales-dashboard.png",
-      tags: ["Power BI", "DAX"],
+      tags: ["Power BI", "DAX", "Power Query"],
       category: "bi",
       github: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
       demo: "https://github.com/01Priyanshu/Ecommerce-sales-analysis",
@@ -141,9 +143,11 @@ export default function Home() {
     {
       title: "Call Centre Performance Dashboard",
       description:
-        "Excel dashboard tracking call centre KPIs (call volume, avg handle time, customer satisfaction, agent performance) using a Power Pivot data model and DAX measures across 4 sheets.",
+        "Consolidated operational customer service data across 5 representatives, 3 cities, and 12 months across 4 worksheets, standardizing KPIs (call volume, avg handle time, CSAT, agent rankings) with Power Pivot and DAX.",
+      metrics: ["5 representatives", "3 cities", "12 months", "4 worksheets"],
+      businessValue: "Supporting workforce performance evaluation and customer service improvement decisions.",
       image: "/images/call-centre-dashboard.png",
-      tags: ["Excel", "Power Pivot", "DAX"],
+      tags: ["Excel", "Power Pivot", "PivotTables", "DAX"],
       category: "bi",
       github: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
       demo: "https://github.com/01Priyanshu/CallCentre_Performance_Dashboard",
@@ -151,9 +155,11 @@ export default function Home() {
     {
       title: "British Airways Reviews Dashboard",
       description:
-        "Tableau dashboard analyzing 1,300+ customer reviews, covering ratings, aircraft type, country, and monthly trends, with interactive filters.",
+        "Analyzed 1,324 customer reviews in Tableau across aircraft types, regions, and travel periods, surfacing 752 non-recommended reviews (~56.8%) across 7 customer experience rating categories.",
+      metrics: ["1,324 reviews", "752 non-recommended (~56.8%)", "7 rating categories"],
+      businessValue: "Helping identify customer pain points and opportunities for service quality improvement.",
       image: "/images/british-airways-dashboard.png",
-      tags: ["Tableau"],
+      tags: ["Tableau", "Data Visualization", "EDA"],
       category: "bi",
       github: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
       demo: "https://github.com/01Priyanshu/british-airways-reviews-tableau",
@@ -161,9 +167,11 @@ export default function Home() {
     {
       title: "Closing the Gap - Food Insecurity Dashboard",
       description:
-        "Excel dashboard analyzing food insecurity and food bank coverage gaps across DC, Maryland, and Virginia (2014–2015) using PivotTables and a filled map.",
+        "Analyzed DC, Maryland, and Virginia regional data (2014-2015) in Excel with PivotTables and maps, identifying a 59.3M lbs food distribution gap (93.3M lbs estimated need vs. 34M lbs distributed) across 15 underserved tracts and ~444,374 individuals.",
+      metrics: ["59.3M lbs gap", "93.3M vs 34M lbs", "15 underserved tracts", "~444,374 individuals"],
+      businessValue: "Supporting evidence-based distribution planning and identification of underserved communities.",
       image: "/images/food-insecurity-dashboard.png",
-      tags: ["Excel", "Pivot Tables"],
+      tags: ["Excel", "PivotTables", "Geographic Analysis"],
       category: "bi",
       github: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
       demo: "https://github.com/01Priyanshu/CAFB-food-insecurity-dashboard",
@@ -172,19 +180,23 @@ export default function Home() {
     {
       title: "IndexMaxxer - PostgreSQL Workload & Index Advisor",
       description:
-        "PostgreSQL workload analysis and experimental index advisor built with FastAPI, React, and HypoPG. Contributed benchmark experiments, comparisons, and dashboard visuals; the leading composite index cut estimated cost by 63.7% and measured read time by 29.2%.",
+        "Contributed to PostgreSQL workload benchmarking and index optimization across up to 1M synthetic orders and 541,909 real retail transactions, evaluating query plans, write overhead, and selectivity where composite indexes cut estimated cost by 63.7% and measured read time by 29.2%.",
+      metrics: ["63.7% lower est. cost", "29.2% lower read time", "1M synthetic orders", "541,909 retail txns"],
+      businessValue: "Faster data retrieval, informed index selection, and better database performance.",
       image: "/images/indexmaxxer.jpg",
-      tags: ["Python", "PostgreSQL", "HypoPG", "FastAPI", "React"],
+      tags: ["Python", "SQL", "PostgreSQL", "HypoPG"],
       category: "data-science",
       github: "https://github.com/01Priyanshu/indexmaxxer",
       demo: "https://github.com/01Priyanshu/indexmaxxer",
     },
     {
-      title: "Urban vs Rural Energy Intensity Analysis",
+      title: "Urban vs Rural Energy Intensity and Efficiency",
       description:
-        "Merged NREL and USDA datasets to engineer an Energy Intensity Index across Arizona. Built OLS regression models identifying transportation fuel as the dominant driver and generated choropleth maps for actionable EV policy recommendations.",
+        "Integrated NREL and USDA datasets across all 15 Arizona counties (12 rural, 3 urban), engineering an Energy Intensity Index (1,026 rural vs. 524 urban - 96% higher observed rural intensity) with OLS regression and GeoPandas choropleth visualizations.",
+      metrics: ["15 AZ counties", "1,026 vs 524 index (descriptive)", "96% higher rural intensity", "2 data sources"],
+      businessValue: "Identifying regional disparities and supporting evidence-based energy resource allocation.",
       image: "/images/energy-intensity.png",
-      tags: ["Python", "Pandas", "GeoPandas", "Matplotlib"],
+      tags: ["Python", "Pandas", "Statsmodels", "GeoPandas"],
       category: "data-science",
       github: "https://github.com/01Priyanshu/Urban-vs.-Rural-Energy-Intensity-and-Efficiency",
       demo: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing",
@@ -192,9 +204,11 @@ export default function Home() {
     {
       title: "E-Commerce Intelligence & Recommendation Platform",
       description:
-        "Built an end-to-end ML-powered e-commerce analytics and recommendation system with 5 production models, automated ETL pipelines, Streamlit dashboards, and FastAPI prediction endpoints.",
+        "Integrated 5 ML modules (RFM + K-Means across 4 customer segments, purchase, churn, collaborative filtering at 43.2% catalog coverage, and $0.63 MAE experimental pricing) with FastAPI endpoints and Streamlit dashboards.",
+      metrics: ["5 ML modules", "4 RFM segments", "43.2% catalog coverage", "$0.63 pricing MAE"],
+      businessValue: "Better customer targeting, retention analysis, pricing decisions, and product discovery.",
       image: "/images/ecommerce-recommendation.jpg",
-      tags: ["Python", "FastAPI", "Streamlit", "MLflow", "PostgreSQL"],
+      tags: ["Python", "Scikit-learn", "XGBoost", "FastAPI"],
       category: "data-science",
       github: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
       demo: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
@@ -202,20 +216,24 @@ export default function Home() {
     {
       title: "Wine Quality Analysis",
       description:
-        "Performed exploratory data analysis and predictive modeling to identify key chemical properties driving wine quality.",
+        "Analyzed 11 physicochemical features via EDA and correlation analysis, comparing 6 classification algorithms (Logistic Regression, Decision Tree, Random Forest, Extra Trees, XGBoost, LightGBM) with a best reported accuracy of 89%.",
+      metrics: ["11 features", "6 models evaluated", "89% reported accuracy"],
+      businessValue: "Supporting data-driven product quality assessment.",
       image: "/images/wine-quality.png",
-      tags: ["Data Analysis", "Machine Learning", "Python", "EDA"],
+      tags: ["Python", "Scikit-learn", "XGBoost", "LightGBM"],
       category: "data-science",
       github: "https://github.com/01Priyanshu/AI-Mini-Project",
       demo: "https://github.com/01Priyanshu/AI-Mini-Project",
     },
     // ===== AGENTIC AI, NLP & RETRIEVAL =====
     {
-      title: "MA Rank - Multi Agent Resume Screening System",
+      title: "MA-Rank - Multi-Agent Resume Screening and Skill Mining System",
       description:
-        "Built a five-agent LLM pipeline (parsing, normalization, graph writing, ranking, consensus) using LangGraph and Neo4j. Achieved Precision@10 of 0.80 vs. 0.50 for BM25 (nDCG@10: 0.9743) across 500 resumes and 1,534 job postings.",
+        "Built a 5-agent LLM screening pipeline integrating Neo4j knowledge graphs, semantic skill extraction, and 7 scoring dimensions across 500 augmented resumes and 1,534 job postings - achieving Precision@10 of 0.80 vs. 0.50 BM25 (+60% relative) with explainable deterioration analysis.",
+      metrics: ["5 agents", "500 resumes & 1,534 jobs", "7 scoring dimensions", "+60% Precision@10 vs BM25"],
+      businessValue: "Improving candidate relevance and enabling more transparent recruitment decisions.",
       image: "/images/ma-rank.png",
-      tags: ["Python", "LangGraph", "Neo4j", "NLP", "Streamlit"],
+      tags: ["Python", "LangGraph", "Neo4j", "Streamlit"],
       category: "ai-ir",
       github: "https://github.com/01Priyanshu/MA-Rank-Multi-Agent-Resume-Screening-and-Skill-Mining-System",
       demo: "https://ma-rank.streamlit.app/",
@@ -223,9 +241,11 @@ export default function Home() {
     {
       title: "MM-RQR - Multimodal Reasoning-Intensive Retrieval",
       description:
-        "Team research (CSE 576, ASU) on vision-language query rewriting with a fixed retriever on MRMR (nDCG@10). Implemented and evaluated an evidence-anchor guardrail for 3B and 7B rewriters with automated tests across 88 Design and 80 Traffic queries.",
+        "Contributed to a 42,776-document retrieval benchmark where 7B query rewriting improved BM25 knowledge-retrieval nDCG@10 by 73.4% (35.4 to 61.4). Personally built an evidence-anchor guardrail & fallback across 168 multimodal queries (88 Design, 80 Traffic) comparing 3B and 7B rewriters.",
+      metrics: ["42,776 documents", "168 eval queries", "2 model sizes (3B/7B)", "73.4% team benchmark gain"],
+      businessValue: "Improving information discovery and mitigating rewrite regressions in AI-powered search.",
       image: "/images/mmr-retrieval.jpg",
-      tags: ["Python", "Vision-Language", "Info Retrieval", "GRPO"],
+      tags: ["Python", "PyTorch", "Vision-Language", "BM25"],
       category: "ai-ir",
       github: "https://github.com/HectorHernandez1/CSE576-project",
       demo: "https://github.com/HectorHernandez1/CSE576-project",
@@ -233,29 +253,35 @@ export default function Home() {
     {
       title: "AI Data Analyst Agent",
       description:
-        "Built and deployed an AI-powered data analysis agent that converts natural language questions into SQL queries, auto-generates visualizations, and delivers actionable business insights from any CSV dataset. Deployed on Google Cloud Run.",
+        "Automated CSV-to-SQL exploration with Gemini API and SQLite on Google Cloud Run, integrating 5 data profiling operations (missing values, duplicates, types, unique values, descriptive stats), 4 visualization types, and 2-3 analytical insights per query.",
+      metrics: ["5 profiling ops", "4 chart types", "2-3 insights/query"],
+      businessValue: "Making data analysis accessible to nontechnical stakeholders while automating ad hoc reporting.",
       image: "/images/ai-data-analyst-agent.jpg",
-      tags: ["Python", "Google Gemini API", "Flask", "Pandas", "SQLite", "Matplotlib"],
+      tags: ["Python", "Gemini API", "SQLite", "Flask"],
       category: "ai-ir",
       github: "https://github.com/01Priyanshu/ai-data-analyst-agent",
       demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
     },
     {
-      title: "Annie AI - Local Voice Assistant & Desktop Companion",
+      title: "Annie AI - Voice Assistant",
       description:
-        "Local desktop voice companion built upon the original engine by Manas Khare (preserved in CREDITS.md and LICENSE). Contributed wake sensitivity tuning, voice command parsing, avatar visibility/taskbar handling refactors, local Whisper vocabulary updates, and GitHub Actions test workflows.",
+        "Enhanced a local desktop AI voice companion (originally authored by Manas Khare, CREDITS.md preserved) by tuning configured silence thresholds by 40% (1.5s to 0.9s; max silence 3s to 1.8s), adding 3 regression tests, and updating speech capture across 8 commits and 6 files (PR #1).",
+      metrics: ["40% lower silence thresholds", "3 regression tests", "8 commits / 6 files (PR #1)"],
+      businessValue: "More responsive conversational interfaces and improved voice-processing reliability.",
       image: "/images/annie-ai.svg",
-      tags: ["Python", "Ollama", "Whisper", "GitHub Actions"],
+      tags: ["Python", "Speech Recognition", "Ollama", "GitHub Actions"],
       category: "ai-ir",
       github: "https://github.com/01Priyanshu/annie-ai",
-      demo: "https://github.com/01Priyanshu/annie-ai",
+      demo: "https://github.com/01Priyanshu/annie-ai/pull/1",
     },
     {
       title: "Helpmate - Wellness Health Chatbot",
       description:
-        "Developed an AI-driven chatbot providing health assistance and personalized wellness recommendations using NLP techniques.",
+        "Developed a conversational wellness information assistant during a 2-month internship supporting multilingual interactions and conversational context within a responsive TypeScript and Tailwind CSS interface.",
+      metrics: ["2 major capabilities (multilingual & context)", "2-month cycle"],
+      businessValue: "Making informational wellness resources more accessible through natural language interaction.",
       image: "/images/helpmate-chatbot.png",
-      tags: ["NLP", "AI", "Python", "Chatbot"],
+      tags: ["Conversational AI", "NLP", "TypeScript", "Vite"],
       category: "ai-ir",
       github: "https://github.com/01Priyanshu/Helpmate-Chatbot",
       demo: "https://helpmate-chatbot.netlify.app/",
@@ -264,9 +290,11 @@ export default function Home() {
     {
       title: "AI-Powered Resume Screening System",
       description:
-        "Built an AI-powered resume screening system to automate and rank job applicants based on predefined criteria, improving processing efficiency by 20%.",
+        "Automated resume extraction across 2 formats (PDF and DOCX) using Next.js, TypeScript, GPT-4, PDF.js, and Mammoth.js, evaluating candidates across 3 dimensions (skills, experience, education) with matched/missing skill breakdowns.",
+      metrics: ["2 document formats (PDF & DOCX)", "3 evaluation dimensions"],
+      businessValue: "Standardizing preliminary candidate evaluation and making screening results transparent.",
       image: "/images/resume-screening.png",
-      tags: ["Machine Learning", "Python", "NLP", "AI"],
+      tags: ["Next.js", "TypeScript", "GPT-4", "NLP"],
       category: "ml-cv",
       github: "https://github.com/01Priyanshu/AI-Resume-Screening-and-Ranking-System",
       demo: "https://ai-resume-screening-omega.vercel.app/",
@@ -274,40 +302,48 @@ export default function Home() {
     {
       title: "Diet Recommendation System",
       description:
-        "Developed a personalized diet recommendation system using Nearest Neighbors cosine similarity, FastAPI, and Streamlit on 500K+ recipes.",
+        "Developed a content-based recipe recommendation system over 500,000+ recipes and nutritional attributes using nearest-neighbor cosine similarity, FastAPI backend endpoints, and an interactive Streamlit interface.",
+      metrics: ["500K+ recipes", "2 integrated components (FastAPI & Streamlit)"],
+      businessValue: "Simplifying personalized recipe discovery and demonstrating scalable similarity search.",
       image: "/images/diet-recommendation.png",
-      tags: ["Machine Learning", "FastAPI", "Streamlit", "Python"],
+      tags: ["Python", "Scikit-learn", "FastAPI", "Streamlit"],
       category: "ml-cv",
       github: "https://github.com/01Priyanshu/Diet-Recommendation-System",
       demo: "https://diet-recommendation-system.streamlit.app/",
     },
     {
-      title: "OCR Based Food Allergen Detection and Recommendation System",
+      title: "OCR-Based Food Allergen Detection and Recommendation System",
       description:
-        "Designed a system to detect allergens from food labels using OCR and provide safe alternative recommendations.",
+        "Built a 4-stage document-processing pipeline with Python, Tesseract OCR, Flask, SQLAlchemy, and NLP covering image text extraction, preprocessing, allergen matching, and alternative product recommendations.",
+      metrics: ["4 processing stages"],
+      businessValue: "Simplifying ingredient-label review and helping users flag potential allergens for verification.",
       image: "/images/food-allergen.png",
-      tags: ["OCR", "Python", "Flask", "AI"],
+      tags: ["Python", "Tesseract OCR", "Flask", "NLP"],
       category: "ml-cv",
       github: "https://github.com/01Priyanshu/OCR-Based-Food-Allergen-Detection-and-Recommendation-System",
       demo: "https://github.com/01Priyanshu/OCR-Based-Food-Allergen-Detection-and-Recommendation-System",
     },
     // ===== FULL-STACK & CLOUD APPLICATIONS =====
     {
-      title: "WeatherVibe - Live Weather Dashboard",
+      title: "WeatherVibe - Weather Forecast Application",
       description:
-        "Designed and deployed a real-time weather dashboard featuring city search, 7-day forecast, UV index tracking, and animated glassmorphism UI. Deployed on Google Cloud Run.",
+        "Integrated live weather REST APIs to deliver location-based search, 7-day forecast trends, and environmental indicators within a responsive JavaScript glassmorphism web interface.",
+      metrics: ["7-day forecast coverage"],
+      businessValue: "Converting external weather API data into accessible and user-friendly insights.",
       image: "/images/weathervibe.jpg",
-      tags: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
+      tags: ["JavaScript", "HTML", "CSS", "REST APIs"],
       category: "web-cloud",
       github: "https://github.com/01Priyanshu",
       demo: "https://github.com/01Priyanshu",
     },
     {
-      title: "Finance Tracker",
+      title: "Finance Tracker - Smart Personal Finance Management System",
       description:
-        "Developed a full-stack web application to track and analyze personal finances using the MERN stack, Recharts visualizations, and JWT authentication.",
+        "Consolidated 4 financial workflows (income tracking, expense categorization, budget management, financial reporting) using MERN, REST APIs, Recharts visualizations, and JWT authentication.",
+      metrics: ["4 financial management workflows"],
+      businessValue: "Enabling centralized financial monitoring and more informed personal budgeting decisions.",
       image: "/images/finance-tracker.png",
-      tags: ["MERN Stack", "React", "MongoDB", "Recharts"],
+      tags: ["MongoDB", "Express.js", "React", "Recharts"],
       category: "web-cloud",
       github: "https://github.com/01Priyanshu/Finance-Tracker-A-Smart-Personal-Finance-Management-System",
       demo: "https://finance-tracker-dev.vercel.app/",
@@ -1003,36 +1039,45 @@ portfolio()`}
                               <Star className="h-5 w-5 text-accent shrink-0" />
                               Arizona State University
                             </h3>
-                            <p className="text-sm font-medium text-primary">Instructional Assistant, CSE 205: Object Oriented Programming & Data Structures</p>
+                            <p className="text-sm font-medium text-primary">Instructional Assistant | CSE 205 - Object-Oriented Programming and Data Structures</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
+                            <Badge className="bg-primary/20 text-primary border border-primary/30">August 2026 - December 2026</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ, USA</Badge>
                           </div>
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Supported <strong>100 undergraduate students</strong> across weekly office hours and course discussions in Java, OOP, and data structures, helping them resolve logic errors and stay on track with coding assignments.
+                            Provided technical and instructional support to a cohort of <strong>100 undergraduate students</strong>, personally assisting approximately <strong>10 students weekly</strong> with Java, data structures, debugging, and algorithmic problem-solving.
                           </li>
                           <li>
-                            Walked students one-on-one through debugging failing test cases and class design issues, cutting repeat syntax and OOP mistakes so they could finish implementations independently.
+                            Investigated logic errors, failing test cases, and implementation issues through structured troubleshooting, helping students identify root causes and independently resolve technical problems.
                           </li>
                           <li>
-                            Reviewed Honorlock exam sessions and coordinated assignment clarifications and grading logistics with the teaching team, keeping turnaround smooth across the <strong>100-student</strong> cohort.
+                            Dedicated <strong>10 hours weekly</strong> to instructional support, assignment clarification, exam monitoring, and coordination with faculty to maintain consistent academic operations.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            100 Students Supported
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            100 Students Enrolled
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            10 Students Assisted Weekly
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            10 Hours/Week
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Java & OOP
+                            Technical Troubleshooting
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Data Structures
+                            Root Cause Analysis
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Debugging & Mentorship
+                            Quality Assurance
+                          </Badge>
+                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
+                            Java &amp; Data Structures
                           </Badge>
                         </div>
                       </div>
@@ -1056,36 +1101,45 @@ portfolio()`}
                               <Star className="h-5 w-5 text-accent shrink-0" />
                               Arizona State University
                             </h3>
-                            <p className="text-sm font-medium text-primary">Grader, CSE 511: Data Processing at Scale</p>
+                            <p className="text-sm font-medium text-primary">Grader | CSE 511 - Data Processing at Scale</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/20 text-primary border border-primary/30">Aug 2026 - Dec 2026</Badge>
+                            <Badge className="bg-primary/20 text-primary border border-primary/30">August 2026 - December 2026</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">Tempe, AZ, USA</Badge>
                           </div>
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Evaluated and graded database and distributed data processing assignments for <strong>205 graduate students</strong> against structured course rubrics, keeping feedback fair and on schedule for a high-volume class.
+                            Evaluated approximately <strong>205 technical submissions</strong> across <strong>10 assignments</strong>, validating database queries, data processing implementations, and analytical outputs against standardized evaluation criteria.
                           </li>
                           <li>
-                            Validated database programming submissions using automated test suites, tracked down unexpected query outputs, and documented exact discrepancies so students knew how to fix edge-case failures.
+                            Consistently completed grading within <strong>2 days</strong> against a <strong>7-day deadline</strong>, delivering feedback up to <strong>5 days ahead of schedule</strong>.
                           </li>
                           <li>
-                            Reconciled attendance and assessment records across all <strong>205 students</strong>, catching scoring mismatches early and coordinating fixes with instructional staff before final grades were posted.
+                            Identified and resolved approximately <strong>15 grading and data discrepancies</strong> through automated test suites, structured investigation, and record reconciliation to maintain consistency in academic reporting.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            205 Students Graded
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            205 Submissions Evaluated
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            10 Assignments
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            2-Day Turnaround (5 Days Ahead)
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            ~15 Discrepancies Resolved
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Automated Test Suites
+                            Data Validation
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Database Systems
+                            SQL &amp; Database Systems
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Data Processing at Scale
+                            Automated Testing
                           </Badge>
                         </div>
                       </div>
@@ -1107,12 +1161,12 @@ portfolio()`}
                           <div>
                             <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
                               <Star className="h-5 w-5 text-accent shrink-0" />
-                              Edunet Foundation, Microsoft & SAP Initiative
+                              Edunet Foundation, Microsoft &amp; SAP TechSaksham Initiative
                             </h3>
-                            <p className="text-sm font-medium text-primary">AICTE Virtual Intern</p>
+                            <p className="text-sm font-medium text-primary">AI Development Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Feb 2025 – Mar 2025</Badge>
+                            <Badge className="bg-primary/10 text-foreground">February 2025 - March 2025</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="Microsoft & SAP Internship Certificate"
@@ -1122,24 +1176,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Built an automated NLP resume screening and ranking pipeline in Python and spaCy, reducing manual screening time by <strong>~20%</strong> compared to manual keyword review.
+                            Automated <strong>3 stages</strong> of resume evaluation, including text extraction, candidate scoring, and ranking, using Python and NLP to reduce reliance on manual candidate screening.
                           </li>
                           <li>
-                            Wrapped the scoring pipeline in a Flask REST API so uploaded resumes receive structured, repeatable candidate rankings in seconds instead of tedious manual triage.
+                            Developed a Flask REST API for processing resume data and delivering structured candidate scores and rankings, enabling standardized evaluation and repeatable analytical outputs.
                           </li>
                           <li>
-                            Standardized text extraction and skill preprocessing across PDF/text resumes, then refined ranking behavior through technical workshops and mentor reviews with Microsoft and SAP engineers.
+                            Completed a <strong>4-week</strong> internship focused on applying machine learning, data preprocessing, and NLP techniques to recruitment workflows.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            ~20% Faster Screening
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            3 Automated Stages
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            4-Week Program
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Python & spaCy
+                            Process Automation
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            NLP
+                            Python &amp; NLP
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Flask REST API
@@ -1169,7 +1226,7 @@ portfolio()`}
                             <p className="text-sm font-medium text-primary">AI Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Dec 2024 – Jan 2025</Badge>
+                            <Badge className="bg-primary/10 text-foreground">December 2024 - January 2025</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="Shell Internship Certificate"
@@ -1179,27 +1236,27 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Built Helpmate, an NLP-driven wellness assistant chatbot supporting multi-turn conversation context and multi-language queries so users get relevant guidance without repeating themselves.
+                            Developed Helpmate, a conversational wellness assistant supporting multilingual queries and contextual conversations to make informational resources more accessible.
                           </li>
                           <li>
-                            Tuned intent matching and response templates across a <strong>2-month</strong> build-and-test cycle, cutting off-topic answers and making day-to-day health Q&amp;A feel more natural.
+                            Refined conversational workflows, response handling, and user interactions over a <strong>2-month development cycle</strong>, incorporating mentor feedback into application improvements.
                           </li>
                           <li>
-                            Completed weekly mentor checkpoints to smooth out edge cases and presented the live assistant to Shell industry reviewers.
+                            Translated project requirements into a functional application and demonstrated its capabilities during the internship evaluation.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Multi-Turn & Multilingual
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            2-Month Development Cycle
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            Multilingual &amp; Contextual AI
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             NLP
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Python
-                          </Badge>
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Chatbot
+                            Conversational AI
                           </Badge>
                         </div>
                       </div>
@@ -1221,12 +1278,12 @@ portfolio()`}
                           <div>
                             <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
                               <Star className="h-5 w-5 text-accent shrink-0" />
-                              Edunet Foundation, EY-GDS Initiative
+                              Edunet Foundation, EY GDS &amp; AICTE Initiative
                             </h3>
-                            <p className="text-sm font-medium text-primary">AICTE Virtual Intern</p>
+                            <p className="text-sm font-medium text-primary">Full Stack Development Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Sep 2024 – Nov 2024</Badge>
+                            <Badge className="bg-primary/10 text-foreground">September 2024 - November 2024</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="EY GDS Internship Certificate"
@@ -1236,27 +1293,30 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Built a full-stack personal expense tracker with the MERN stack and Recharts over a <strong>3-month</strong> sprint, turning raw transaction logs into instant visual budget and spending breakdowns.
+                            Unified <strong>4 personal finance workflows</strong>, including income tracking, expense management, budget monitoring, and financial performance analysis, within a MERN-based application.
                           </li>
                           <li>
-                            Implemented JWT authentication and role-based access control (RBAC) on an AWS-hosted backend so every user&apos;s financial data stayed cleanly separated and protected.
+                            Converted transaction data into interactive financial reports and spending visualizations using Recharts, enabling users to identify spending patterns and monitor budget performance.
                           </li>
                           <li>
-                            Added RESTful Express/MongoDB routes and Redux state management for logging and categorizing expenses, hitting weekly milestones and demoing UI/UX improvements to EY mentors.
+                            Incorporated JWT authentication and role-based access control to protect sensitive financial information and maintain secure user access.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            MERN Stack
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            4 Financial Workflows
+                          </Badge>
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            12-Week Internship
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Recharts
+                            Financial Analytics
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            JWT & RBAC
+                            Recharts &amp; MongoDB
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            AWS
+                            JWT &amp; Access Control
                           </Badge>
                         </div>
                       </div>
@@ -1278,12 +1338,12 @@ portfolio()`}
                           <div>
                             <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
                               <Star className="h-5 w-5 text-accent shrink-0" />
-                              Edunet Foundation in collaboration with IBM
+                              Edunet Foundation, IBM SkillsBuild Initiative
                             </h3>
                             <p className="text-sm font-medium text-primary">AI Intern</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge className="bg-primary/10 text-foreground">Aug 2023 – Oct 2023</Badge>
+                            <Badge className="bg-primary/10 text-foreground">August 2023 - October 2023</Badge>
                             <Badge variant="outline" className="text-xs text-muted-foreground">New Delhi, India</Badge>
                             <CertificatePreview
                               title="IBM Internship Certificate"
@@ -1293,18 +1353,18 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Built a Python keystroke monitoring prototype with <strong>2 capture modes</strong> (GUI and headless background execution) to study input logging mechanics and AI-assisted anomaly detection.
+                            Investigated cybersecurity and data privacy risks through a controlled Python-based security research prototype.
                           </li>
                           <li>
-                            Documented threat vectors and defensive endpoint security safeguards over the <strong>3-month</strong> IBM SkillsBuild track, helping demonstrate how unauthorized capture patterns can be spotted early.
+                            Documented security considerations, potential vulnerabilities, and defensive safeguards throughout a <strong>3-month internship</strong>.
                           </li>
                           <li>
-                            Delivered all internship milestones ahead of schedule and presented the architecture and security findings in the final evaluation.
+                            Presented technical findings and project documentation, demonstrating an understanding of information security and responsible data handling.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
-                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            AI
+                          <Badge className="bg-primary/20 text-primary border border-primary/30">
+                            3-Month Internship
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Python
@@ -1313,7 +1373,10 @@ portfolio()`}
                             Data Security
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            IBM SkillsBuild
+                            Risk Assessment
+                          </Badge>
+                          <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
+                            Information Security
                           </Badge>
                         </div>
                       </div>

@@ -86,7 +86,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "experience",
     keywords: ["asu", "arizona", "teaching", "instructional", "assistant", "grader", "cse 205", "cse 511", "students", "100", "205"],
     answer:
-      "At Arizona State University (Aug 2026 - Dec 2026), Priyanshu held two teaching roles:\n• Instructional Assistant (CSE 205: OOP & Data Structures): Supported 100 undergraduate students during office hours in Java, OOP, debugging, and Honorlock reviews.\n• Grader (CSE 511: Data Processing at Scale): Graded database & distributed processing submissions for 205 graduate students using automated test suites and reconciled all 205 assessment records.",
+      "At Arizona State University (Aug 2026 - Dec 2026), Priyanshu held two teaching roles:\n- Instructional Assistant (CSE 205: OOP & Data Structures): Supported 100 enrolled undergrads (~10 assisted weekly, 10 hrs/week) in Java, data structures, debugging, and root cause troubleshooting.\n- Grader (CSE 511: Data Processing at Scale): Evaluated ~205 submissions across 10 assignments within 2 days vs. a 7-day deadline (5 days early) and resolved ~15 grading/data discrepancies.",
     action: { label: "View Experience", section: "experience" },
   },
   {
@@ -95,7 +95,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "experience",
     keywords: ["intern", "internship", "internships", "microsoft", "sap", "shell", "ey", "gds", "ibm", "edunet", "aicte", "work", "experience"],
     answer:
-      "Priyanshu completed 4 AICTE Virtual Internships via Edunet Foundation:\n• Microsoft & SAP (Feb-Mar 2025): Built a Python/spaCy NLP resume screening pipeline & Flask REST API (~20% faster screening).\n• Shell (Dec 2024-Jan 2025): Built Helpmate, a multi-turn, multilingual NLP wellness chatbot.\n• EY-GDS (Sep-Nov 2024): Built a MERN + Recharts expense tracker with JWT & RBAC on AWS.\n• IBM (Aug-Oct 2023): Built a 2-mode (GUI/headless) Python keylogging security prototype.",
+      "Priyanshu completed 4 internships via Edunet Foundation (New Delhi, India):\n- Microsoft & SAP TechSaksham Initiative (Feb-Mar 2025): Automated 3 resume screening stages via Python/NLP & Flask REST API.\n- Shell Collaboration (Dec 2024-Jan 2025): Built Helpmate multilingual & contextual wellness assistant over a 2-month cycle.\n- EY GDS & AICTE Initiative (Sep-Nov 2024): Built a 4-workflow MERN + Recharts finance tracker with JWT & RBAC security.\n- IBM SkillsBuild Initiative (Aug-Oct 2023): Conducted a 3-month cybersecurity & data privacy Python prototype.",
     action: { label: "View Experience", section: "experience" },
   },
   {
@@ -133,7 +133,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["project", "projects", "overview", "portfolio", "built", "build", "work"],
     answer:
-      "Priyanshu has 17 projects organized across 5 fields:\n• BI & Dashboards (4): E-Commerce Sales (Power BI), Call Centre KPIs (Excel/DAX), British Airways Reviews (Tableau), Food Insecurity (Excel).\n• Data Science & Databases (4): IndexMaxxer, Arizona Energy Intensity, E-Commerce Intelligence Platform, Wine Quality.\n• Agentic AI, NLP & IR (4): MA-Rank, MM-RQR, AI Data Analyst Agent, Helpmate.\n• Applied ML & Vision (3): Resume Screening, Diet Recommendation, OCR Food Allergen.\n• Full-Stack & Cloud (2): WeatherVibe, Finance Tracker.",
+      "Priyanshu has 18 projects organized across 5 fields:\n• BI & Dashboards (4): E-Commerce Sales (Power BI), Call Centre KPIs (Excel/DAX), British Airways Reviews (Tableau), Food Insecurity (Excel, 59.3M lbs gap).\n• Data Science & Databases (4): IndexMaxxer, Arizona Energy Intensity, E-Commerce Intelligence Platform (43.2% coverage, $0.63 MAE), Wine Quality (89% accuracy).\n• Agentic AI, NLP & IR (5): MA-Rank, MM-RQR, AI Data Analyst Agent, Annie AI, Helpmate.\n• Applied ML & Vision (3): Resume Screening (PDF/DOCX), Diet Recommendation (500K+ recipes), OCR Food Allergen.\n• Full-Stack & Cloud (2): WeatherVibe, Finance Tracker.",
     action: { label: "Browse Projects", section: "projects" },
   },
   {
@@ -142,7 +142,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["ma rank", "ma-rank", "resume screening", "langgraph", "neo4j", "precision@10", "multi-agent", "multi agent"],
     answer:
-      "MA-Rank is a 5-agent LLM resume screening & skill-mining pipeline built with LangGraph, Neo4j knowledge graphs, and Streamlit (500 augmented resumes, 1,534 job postings). It combines parsing, normalization, graph writing, 7-dimension scoring, and consensus uncertainty flagging — achieving Precision@10 of 0.80 vs. 0.50 for BM25 (nDCG@10: 0.9743).",
+      "MA-Rank is a 5-agent LLM resume screening & skill-mining pipeline built with LangGraph, Neo4j knowledge graphs, and Streamlit (500 augmented resumes, 1,534 job postings). It combines parsing, normalization, graph writing, 7-dimension scoring, and consensus checks - achieving Precision@10 of 0.80 vs. 0.50 for BM25 (+60% relative gain).",
     action: { label: "Live Streamlit App", href: "https://ma-rank.streamlit.app/" },
   },
   {
@@ -151,7 +151,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["indexmaxxer", "index", "indexes", "postgresql", "postgres", "hypopg", "benchmark", "latency", "query"],
     answer:
-      "IndexMaxxer is a PostgreSQL workload analyzer and experimental index advisor built with FastAPI, React, PostgreSQL 17, and HypoPG. Priyanshu contributed benchmark experiments, performance comparisons, graphs, and dashboard work — where the leading composite index orders(customer_id, order_date) reduced estimated cost by 63.7% and measured read time by 29.2% on the tested workload.",
+      "IndexMaxxer is a PostgreSQL workload analyzer & index advisor built with FastAPI, React, PostgreSQL, and HypoPG. Priyanshu contributed benchmarking across 1M synthetic orders and 541,909 real retail transactions, where composite index strategies reduced estimated query cost by 63.7% and measured read time by 29.2%.",
     action: { label: "View IndexMaxxer Repo", href: "https://github.com/01Priyanshu/indexmaxxer" },
   },
   {
@@ -160,7 +160,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["mmr", "mm-rqr", "multimodal", "retrieval", "cse 576", "cse576", "guardrail", "mrmr", "ndcg", "rewriter"],
     answer:
-      "MM-RQR (CSE 576 team research at ASU) explores multimodal vision-language query rewriting with a fixed retriever evaluated on MRMR using nDCG@10. Priyanshu implemented and evaluated an evidence-anchor guardrail for 3B and 7B rewriters with automated tests and comparison scripts across 88 MRMR Design and 80 Traffic queries to investigate lost names, rare terms, and numeric details.",
+      "MM-RQR evaluates vision-language query rewriting on a 42,776-document benchmark where team 7B rewriting improved BM25 knowledge-retrieval nDCG@10 by 73.4% (35.4 to 61.4). Separately, Priyanshu built an evidence-anchor guardrail and fallback across 168 multimodal queries (88 Design, 80 Traffic) comparing 3B and 7B rewriters.",
     action: { label: "View Research Repo", href: "https://github.com/HectorHernandez1/CSE576-project" },
   },
   {
@@ -169,7 +169,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["analyst", "data analyst agent", "gemini", "sqlite", "csv", "matplotlib", "cloud run"],
     answer:
-      "AI Data Analyst Agent is a Flask web app deployed on Google Cloud Run that lets users upload any CSV, automatically profiles missing values and descriptive stats with Pandas, converts natural-language questions into SQL via Google Gemini, executes them on SQLite, and generates dark-themed Matplotlib charts alongside the exact SQL query.",
+      "AI Data Analyst Agent is a Flask web app on Google Cloud Run that automates 5 data profiling operations, translates natural-language questions into SQL via Gemini API and SQLite, and generates 4 visualization types plus 2-3 analytical insights per query.",
     action: { label: "Try Live App", href: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/" },
   },
   {
@@ -178,7 +178,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["dashboard", "dashboards", "power bi", "tableau", "excel", "dax", "power pivot", "british airways", "call centre", "food insecurity", "ecommerce", "e-commerce"],
     answer:
-      "Priyanshu built 4 dedicated BI & analytics dashboards:\n• E-Commerce Sales Dashboard (Power BI, DAX): 500 orders & 1,500 transactions modeled one-to-many.\n• Call Centre Performance (Excel, Power Pivot, DAX): 4-sheet model tracking volume, handle time, CSAT, and rep rankings.\n• British Airways Reviews (Tableau): 1,324 reviews analyzed across aircraft types, countries, and monthly trends.\n• Food Insecurity Dashboard (Excel, PivotTables): DC-MD-VA food bank coverage gap analysis.",
+      "Priyanshu built 4 BI & analytics dashboards:\n- E-Commerce Sales (Power BI, DAX): 500 orders & 1,500 line items across 12 months.\n- Call Centre Performance (Excel, Power Pivot, DAX): 5 reps, 3 cities, 12 months across 4 worksheets.\n- British Airways Reviews (Tableau): 1,324 reviews across 7 categories (752 non-recommended, ~56.8%).\n- Food Insecurity (Excel): 59.3M lbs food gap (93.3M needed vs. 34M distributed) across 15 underserved tracts and ~444,374 individuals.",
     action: { label: "View Dashboards", section: "projects" },
   },
   {
@@ -187,7 +187,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["energy", "arizona", "urban", "rural", "nrel", "usda", "geopandas", "ols", "fips", "choropleth"],
     answer:
-      "Urban vs. Rural Energy Intensity Analysis merges NREL and USDA datasets via county FIPS codes across all 15 Arizona counties, classifies regions using Rural-Urban Continuum Codes, applies two-sample t-tests and OLS regression, and builds GeoPandas choropleth maps showing transportation fuel as the dominant energy intensity driver.",
+      "Urban vs. Rural Energy Intensity integrates NREL and USDA datasets across all 15 Arizona counties (12 rural, 3 urban), reporting a descriptive Energy Intensity Index of 1,026 rural vs. 524 urban (~96% higher observed rural intensity) alongside OLS regression and GeoPandas visualizations.",
     action: { label: "Open Colab Notebook", href: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing" },
   },
   {
@@ -196,8 +196,8 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["annie", "voice", "assistant", "ollama", "whisper", "avatar", "wake", "taskbar"],
     answer:
-      "Annie AI is a local desktop voice companion built upon the original engine by Manas Khare (preserved in CREDITS.md and LICENSE). Priyanshu contributed wake sensitivity improvements, voice command parsing, avatar visibility and taskbar handling refactors, local speech recognition vocabulary updates, and GitHub Actions test workflows.",
-    action: { label: "View Annie AI Repo", href: "https://github.com/01Priyanshu/annie-ai" },
+      "Annie AI is a local desktop voice companion built upon the original engine by Manas Khare (CREDITS.md & LICENSE preserved). In PR #1 (8 commits across 6 files), Priyanshu reduced configured silence thresholds by 40% (1.5s to 0.9s; max silence 3s to 1.8s), added 3 regression tests, and refined speech recognition & avatar taskbar handling.",
+    action: { label: "View PR #1 Contribution", href: "https://github.com/01Priyanshu/annie-ai/pull/1" },
   },
 ]
 
