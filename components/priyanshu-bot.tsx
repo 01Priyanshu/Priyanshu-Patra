@@ -120,9 +120,9 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: "certifications",
     label: "Certifications",
     group: "experience",
-    keywords: ["cert", "certs", "certificate", "certificates", "certification", "certifications", "kaggle", "google", "salesforce", "crm", "hackerrank", "coursera", "aws"],
+    keywords: ["cert", "certs", "certificate", "certificates", "certification", "certifications", "databricks", "kaggle", "google", "salesforce", "crm", "hackerrank", "coursera", "aws"],
     answer:
-      "Priyanshu holds 19 verified certifications including the Kaggle & Google 5-Day AI Agents: Intensive Vibe Coding Course (Jul 2026), Power BI for Data Analysts (Microsoft Press / LinkedIn Learning, Jul 2026), Salesforce Essential Training & CRM Basics (Jul 2026), AWS Educate Intro to Generative AI (Apr 2026), Microsoft AI & ML Engineering (Coursera, Mar 2025), HackerRank SQL (Advanced) & Problem Solving (Intermediate), British Airways Data Science Simulation, and Oracle Database Foundations.",
+      "Priyanshu holds 20 verified certifications including Databricks Fundamentals Accreditation (Databricks Academy, Dec 2026), Kaggle & Google 5-Day AI Agents: Intensive Vibe Coding Course (Jul 2026), Power BI for Data Analysts (Microsoft Press / LinkedIn Learning, Jul 2026), Salesforce Essential Training & CRM Basics (Jul 2026), AWS Educate Intro to Generative AI (Apr 2026), Microsoft AI & ML Engineering (Coursera, Mar 2025), HackerRank SQL (Advanced) & Problem Solving (Intermediate), British Airways Data Science Simulation, and Oracle Database Foundations.",
     action: { label: "View Certificates", section: "education" },
   },
 

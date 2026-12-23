@@ -7,6 +7,16 @@ import CertificatePreview from "./certificate-preview"
 export default function CertificatesTimeline() {
   const certificates = [
     {
+      id: 20,
+      title: "Databricks Fundamentals Accreditation",
+      issuer: "Databricks Academy",
+      date: "Dec 2026",
+      icon: <Award className="h-5 w-5 text-primary" />,
+      imagePath: "/images/databricks-fundamentals.png",
+      description:
+        "Completed the Databricks Fundamentals Accreditation course from Databricks Academy on December 17, 2026.",
+    },
+    {
       id: 19,
       title: "5-Day AI Agents: Intensive Vibe Coding Course",
       issuer: "Kaggle & Google",
