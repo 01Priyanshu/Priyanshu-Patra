@@ -48,16 +48,16 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "overview",
     keywords: ["journey", "story", "summary", "summarize", "timeline", "career", "path"],
     answer:
-      "Priyanshu earned his B.Tech in Computer Science & Engineering from SRM (3.58/4.0 GPA) in 2024, completed four industry-backed virtual internships with IBM, EY-GDS, Shell, and Microsoft & SAP, and is now pursuing his M.S. in Data Science, Analytics & Engineering at ASU (3.63/4.0 GPA). At ASU he has supported 100 CSE 205 students as an Instructional Assistant and graded 205 CSE 511 students, while shipping projects across BI dashboards, PostgreSQL indexing (IndexMaxxer), multi-agent ranking (MA-Rank), and multimodal retrieval (MM-RQR).",
+      "Priyanshu earned his B.Tech in Computer Science & Engineering from SRM (3.58/4.0 GPA) in May 2024, completed four Edunet Foundation & AICTE virtual internships (Microsoft & SAP TechSaksham, Shell, EY GDS, IBM SkillsBuild), and is pursuing his M.S. in Data Science, Analytics & Engineering at ASU (3.63/4.0 GPA, expected May 2027). At ASU he supported 100 CSE 205 students as Instructional Assistant and graded ~205 CSE 511 submissions as Grader while building IndexMaxxer, Retail360, RetailIntel, AI Data Analyst Agent V2, MA-Rank, MM-RQR, TalentLens V2, and LedgerLens V2.",
     action: { label: "View Education", section: "education" },
   },
   {
     id: "roles",
     label: "Roles he fits",
     group: "overview",
-    keywords: ["role", "roles", "fit", "job", "position", "looking", "target", "data analyst", "data scientist", "ml engineer"],
+    keywords: ["role", "roles", "fit", "job", "position", "looking", "target", "data analyst", "data scientist", "data engineer", "ml engineer", "bi"],
     answer:
-      "Priyanshu is a strong fit for Data Analyst, Business Intelligence Analyst, Data Scientist, Applied ML Engineer, and AI/Data Engineer roles. He is equally comfortable building executive Power BI / Tableau / Excel dashboards, writing complex SQL and tuning PostgreSQL indexes, and engineering Python / LangGraph / PyTorch ML pipelines.",
+      "Priyanshu is targeting full-time entry-level roles across the United States in Data Analytics, Business Intelligence, Data Science, Data Engineering, and Applied AI / ML. He works comfortably across Power BI, Tableau, Excel, SQL, DuckDB, PostgreSQL, Python, FastAPI, LangGraph, and PyTorch.",
     action: { label: "Explore Skills", section: "skills" },
   },
   {
@@ -66,7 +66,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "overview",
     keywords: ["why", "hire", "strength", "stand out", "unique", "impact", "value"],
     answer:
-      "1) Proven end-to-end execution: from raw CSVs and FIPS-joined government datasets to deployed Cloud Run / Streamlit apps and Power BI / Tableau executive dashboards.\n2) Measured rigor: benchmarked PostgreSQL composite indexes (-29.2% read time), multi-agent ranking (0.80 Precision@10 vs 0.50 BM25), and automated NLP screening (~20% faster).\n3) Clear communicator: mentored 100 undergrads in Java/OOP and evaluated 205 grad students in distributed data processing at ASU.",
+      "1) End-to-end execution across BI & Data Engineering: built the 1M-row Retail360 Power BI star schema (77% storage reduction, 9.6-34.83x DuckDB speedup) and RetailIntel over 1.07M real transactions (94.2-97.5% latency cut).\n2) Benchmarked systems & AI rigor: IndexMaxxer (-31.6% weighted query latency, -60.2% storage), AI Data Analyst V2 (100% SQL accuracy, 485K rows/sec), MA-Rank (0.80 Precision@10 vs 0.50 BM25), and TalentLens/LedgerLens V2.\n3) Dependable communication: mentored ~10 students weekly in a 100-student CSE 205 cohort and delivered ~205 CSE 511 evaluations in 2 days vs a 7-day deadline.",
     action: { label: "Contact Priyanshu", section: "contact" },
   },
   {
@@ -93,9 +93,9 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: "internships",
     label: "Internships",
     group: "experience",
-    keywords: ["intern", "internship", "internships", "microsoft", "sap", "shell", "ey", "gds", "ibm", "edunet", "aicte", "work", "experience"],
+    keywords: ["intern", "internship", "internships", "talentlens", "ledgerlens", "microsoft", "sap", "techsaksham", "shell", "ey", "gds", "ibm", "edunet", "aicte", "work", "experience"],
     answer:
-      "Priyanshu completed 4 internships via Edunet Foundation (New Delhi, India):\n- Microsoft & SAP TechSaksham Initiative (Feb-Mar 2025): Automated 3 resume screening stages via Python/NLP & Flask REST API.\n- Shell Collaboration (Dec 2024-Jan 2025): Built Helpmate multilingual & contextual wellness assistant over a 2-month cycle.\n- EY GDS & AICTE Initiative (Sep-Nov 2024): Built a 4-workflow MERN + Recharts finance tracker with JWT & RBAC security.\n- IBM SkillsBuild Initiative (Aug-Oct 2023): Conducted a 3-month cybersecurity & data privacy Python prototype.",
+      "Priyanshu completed 4 internships via Edunet Foundation (New Delhi, India):\n- Microsoft & SAP TechSaksham Initiative (Feb-Mar 2025): Automated 3 stages of resume evaluation (extraction, relevance scoring, ranking) using Python & NLP, exposed via a Flask REST API during a 4-week internship (later extended into TalentLens V2).\n- Shell Collaboration (Dec 2024-Jan 2025): Built Helpmate, a multilingual & contextual conversational wellness assistant over a 2-month cycle.\n- EY GDS & AICTE Initiative (Sep-Nov 2024): Integrated 4 financial management workflows in MERN with Recharts reporting and JWT + RBAC security controls over a 12-week internship (later extended into LedgerLens V2).\n- IBM SkillsBuild Initiative (Aug-Oct 2023): Conducted a 3-month Python cybersecurity & privacy research prototype.",
     action: { label: "View Experience", section: "experience" },
   },
   {
@@ -104,16 +104,16 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "experience",
     keywords: ["education", "degree", "masters", "bachelors", "gpa", "3.63", "3.58", "8.9", "srm", "coursework", "university"],
     answer:
-      "• M.S. in Data Science, Analytics & Engineering (Computing & Decision Analytics), Arizona State University (Aug 2025 - May 2027) | GPA: 3.63/4.0. Coursework includes CSE 511 Data Processing at Scale, CSE 510 DBMS Implementation, CSE 576 NLP, DSE 506 Data-Driven Optimization, CSE 575 Statistical ML, CSE 572 Data Mining, and CSE 578 Data Visualization.\n• B.Tech in CSE, SRM Institute of Science & Technology (2020 - 2024) | GPA: 3.58/4.0 (CGPA: 8.9/10).",
+      "- M.S. in Data Science, Analytics & Engineering (Computing & Decision Analytics), Arizona State University (Aug 2025 - Expected May 2027) | GPA: 3.63/4.0. Coursework includes DSE 501, CSE 511 Data Processing at Scale, CSE 510 DBMS Implementation, CSE 576 NLP, DSE 506 Optimization, CSE 578 Data Visualization, CSE 575 Statistical ML, CSE 572 Data Mining, and CSE 543 Security.\n- B.Tech in CSE, SRM Institute of Science & Technology (Sep 2020 - May 2024) | GPA: 3.58/4.0 (CGPA: 8.9/10).",
     action: { label: "View Education", section: "education" },
   },
   {
     id: "skills",
     label: "Skills",
     group: "experience",
-    keywords: ["skill", "skills", "stack", "tech", "tools", "python", "sql", "java", "julia", "power bi", "tableau", "excel", "looker", "postgres", "postgresql", "snowflake", "dbt", "databricks", "pytorch", "docker", "fastapi", "flask"],
+    keywords: ["skill", "skills", "stack", "tech", "tools", "python", "sql", "java", "julia", "duckdb", "parquet", "power bi", "tableau", "excel", "looker", "postgres", "postgresql", "snowflake", "dbt", "databricks", "pytorch", "docker", "fastapi", "flask", "react"],
     answer:
-      "Priyanshu's toolkit spans 6 areas:\n- Programming & Data Analysis: Python, SQL, Java, Julia, Pandas, NumPy, EDA, Data Cleaning, Transformation, Validation, Profiling, Root Cause Analysis.\n- BI & Visualization: Power BI, Tableau, Excel, Power Query, Power Pivot, Pivot Tables, DAX, Data Modeling, KPI Reporting, Matplotlib, Looker.\n- Statistics & Machine Learning: Regression Analysis, Hypothesis Testing, A/B Testing, Time Series Analysis, Scikit-learn, Statsmodels, Random Forest, Gradient Boosting, Neural Networks, TensorFlow, PyTorch.\n- Artificial Intelligence & NLP: Generative AI, LLMs, NLP, LangGraph, Information Retrieval, Recommendation Systems, Model Evaluation.\n- Databases & Data Engineering: PostgreSQL, MySQL, MongoDB, SQLite, Neo4j, Snowflake, dbt, Stored Procedures, Query Optimization, ETL/ELT, Data Warehousing, Pipeline Monitoring.\n- Cloud & Development Tools: AWS, Azure, GCP, Databricks, Git, Docker, Flask, FastAPI, Streamlit, Automated Testing.",
+      "Priyanshu's toolkit spans 6 categories:\n- Programming & Data Analysis: Python, SQL, Java, Julia, Pandas, NumPy, EDA, Data Cleaning, Transformation, Validation, Profiling, Data Reconciliation, Root Cause Analysis.\n- Business Intelligence & Visualization: Power BI, Tableau, Excel, Power Query, Power Pivot, Pivot Tables, DAX, Data Modeling, Dimensional Modeling, KPI Reporting, Matplotlib, Looker.\n- Statistics & Machine Learning: Regression Analysis, Hypothesis Testing, A/B Testing, Time Series Analysis, Scikit-learn, Statsmodels, Random Forest, Gradient Boosting, Anomaly Detection, Neural Networks, TensorFlow, PyTorch.\n- Artificial Intelligence & NLP: Generative AI, LLMs, NLP, AI Agents, LangGraph, Information Retrieval, Recommendation Systems, Model Evaluation.\n- Databases & Data Engineering: PostgreSQL, MySQL, DuckDB, MongoDB, SQLite, Neo4j, Snowflake, dbt, Parquet, Stored Procedures, Query Optimization, ETL/ELT, Data Warehousing, Pipeline Monitoring.\n- Cloud & Development Tools: AWS, Azure, GCP, Databricks, Git, GitHub Actions, Docker, Flask, FastAPI, Streamlit, React, REST APIs, Automated Testing, CI/CD.",
     action: { label: "View Skills", section: "skills" },
   },
   {
@@ -191,6 +191,42 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     action: { label: "Open Colab Notebook", href: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing" },
   },
   {
+    id: "retail360",
+    label: "Retail360 BI",
+    group: "projects",
+    keywords: ["retail360", "star schema", "data warehouse", "dimensional", "us states", "parquet", "power bi"],
+    answer:
+      "Retail360 is an enterprise retail BI warehouse (Nov - Dec 2026) processing 1,000,000 synthetic transactions (250K orders, 100K customers) across 50 US states and 6 dimension tables, featuring 43/43 DuckDB SQL validations, 36 DAX measures across 3 Power BI dashboards, 77% Parquet storage reduction, and 9.6-34.83x query acceleration over CSV.",
+    action: { label: "View Retail360 Repo", href: "https://github.com/01Priyanshu/Retail360-Business-Intelligence" },
+  },
+  {
+    id: "retailintel",
+    label: "RetailIntel",
+    group: "projects",
+    keywords: ["retailintel", "recommendation", "retention", "wape", "silhouette", "churn", "ecommerce intelligence"],
+    answer:
+      "RetailIntel processes 1,067,371 real retail transactions at ~953,640 rows/sec into DuckDB & Parquet (69.9% smaller storage, 17.2-40.2x faster & 94.2-97.5% latency reduction vs Pandas). Across 5,852 customers (£17.07M gross value), it improves segmentation silhouette by 35.1%, retention AP by 18.1% (1.73x lift), recommendation NDCG@10 by 61.3%, and WAPE by 10.67%, with 109 passing tests.",
+    action: { label: "View RetailIntel Repo", href: "https://github.com/01Priyanshu/RetailIntel" },
+  },
+  {
+    id: "talentlens",
+    label: "TalentLens V2",
+    group: "projects",
+    keywords: ["talentlens", "resume screening", "skill extraction", "false positive", "bm25", "two-stage"],
+    answer:
+      "TalentLens V2 (extended from Microsoft & SAP TechSaksham project) uses Python, FastAPI, DuckDB, and React to run an evidence-aware NLP pipeline over 100,000 synthetic profiles and 564,721 skill annotations (eliminating 210K false positives), boosting hybrid NDCG@10 by 49.59% over BM25 (0.9727) with 6.85x faster retrieval (4.34 ms), 183.56 req/s, and 95 passing tests.",
+    action: { label: "View TalentLens Repo", href: "https://github.com/01Priyanshu/TalentLens" },
+  },
+  {
+    id: "ledgerlens",
+    label: "LedgerLens V2",
+    group: "projects",
+    keywords: ["ledgerlens", "finance tracker", "reconciliation", "anomaly detection", "cash flow", "macro f1"],
+    answer:
+      "LedgerLens V2 (extended from EY GDS Finance Tracker) uses Python, FastAPI, DuckDB, PostgreSQL, and React to process 1,002,500 transactions across 10,000 accounts at 822,040 rows/sec (1.22s ETL), detecting 10,000/10,000 defects (100% P/R), achieving 39.56x DuckDB speedup (-97.47% latency), 89.12% NLP macro F1, 4.32% forecast WAPE, and 111 passing tests.",
+    action: { label: "View LedgerLens Repo", href: "https://github.com/01Priyanshu/LedgerLens" },
+  },
+  {
     id: "annie-ai",
     label: "Annie AI",
     group: "projects",
@@ -205,7 +241,7 @@ const EXTRA_RULES: Array<{ keywords: string[]; answer: string; action?: BotActio
   {
     keywords: ["hello", "hi", "hey", "greetings"],
     answer:
-      "Hey there! I'm Priyanshu Bot. Ask me about Priyanshu's ASU experience (100 CSE 205 students & 205 CSE 511 students), his internships, skills, 3.63 GPA, or projects like MA-Rank, IndexMaxxer, MM-RQR, and Power BI dashboards!",
+      "Hey there! I'm Priyanshu AI. Ask me about Priyanshu's ASU experience (100 CSE 205 students & ~205 CSE 511 submissions), his internships, skills, 3.63 GPA, Databricks/Kaggle/Microsoft certs, or projects like Retail360, RetailIntel, IndexMaxxer, AI Data Analyst V2, TalentLens, LedgerLens, MA-Rank, and MM-RQR!",
   },
   {
     keywords: ["contact", "email", "phone", "number", "reach", "linkedin", "github"],
@@ -216,13 +252,13 @@ const EXTRA_RULES: Array<{ keywords: string[]; answer: string; action?: BotActio
   {
     keywords: ["resume", "cv", "download", "pdf"],
     answer:
-      "You can view or download Priyanshu's latest résumé PDF directly — it includes his ASU M.S. (3.63/4.0 GPA), ASU IA/Grader roles, internships, and core projects.",
+      "You can view or download Priyanshu's latest résumé PDF directly - it includes his ASU M.S. (3.63/4.0 GPA), ASU IA & Grader roles, TalentLens & LedgerLens internships, IndexMaxxer, AI Data Analyst V2, RetailIntel, Retail360, and Databricks/Microsoft credentials.",
     action: { label: "Open Résumé PDF", href: "/Priyanshu_Patra_Resume.pdf?v=20261223" },
   },
   {
-    keywords: ["retailintel", "talentlens", "ledgerlens", "weathervibe", "weather", "finance tracker", "mern", "diet", "ocr", "allergen", "wine"],
+    keywords: ["weathervibe", "weather", "diet", "ocr", "allergen", "wine", "helpmate"],
     answer:
-      "Priyanshu's additional platforms & apps include RetailIntel (1.07M txns, +61.3% NDCG@10, 109 tests), TalentLens V2 (100K profiles, +49.59% NDCG@10 vs BM25, 4.34 ms latency), LedgerLens V2 (822K rows/sec ETL, 39.56x query speedup, 111 tests), Diet Recommendation System (500K+ recipes), OCR Food Allergen Detection, WeatherVibe, and Wine Quality Analysis.",
+      "Beyond his flagship AI, BI & Data Engineering platforms, Priyanshu has built Helpmate (multilingual/contextual wellness chatbot), Diet Recommendation System (FastAPI + Streamlit over 500K+ recipes), OCR Food Allergen Detection, WeatherVibe, and Wine Quality Analysis (89% accuracy across 6 models).",
     action: { label: "Browse All Projects", section: "projects" },
   },
 ]
@@ -231,7 +267,7 @@ function findBestAnswer(query: string): { text: string; action?: BotActionLink }
   const q = query.toLowerCase().trim()
   if (!q) {
     return {
-      text: "Try typing a question about Priyanshu's experience, GPA, skills, or projects — or tap any topic button!",
+      text: "Try typing a question about Priyanshu's experience, GPA, skills, certifications, or projects - or tap any topic button!",
     }
   }
 
@@ -270,7 +306,7 @@ function findBestAnswer(query: string): { text: string; action?: BotActionLink }
   }
 
   return {
-    text: "I can answer questions from Priyanshu's résumé, ASU teaching/grading roles, internships (Microsoft & SAP, Shell, EY-GDS, IBM), 3.63 GPA, skills, certifications, and projects (MA-Rank, IndexMaxxer, MM-RQR, AI Data Analyst, BI Dashboards). Try tapping one of the topic pills or ask something specific like 'Tell me about IndexMaxxer' or 'What SQL/BI tools does he know?'",
+    text: "I can answer questions from Priyanshu's résumé, ASU IA/Grader roles, Edunet internships, 3.63 GPA, 6 skill categories, Databricks/Kaggle/Microsoft certs, and projects (Retail360, RetailIntel, IndexMaxxer, AI Data Analyst V2, TalentLens, LedgerLens, MA-Rank, MM-RQR, Annie AI). Try tapping a topic tab or asking about a specific project or skill!",
   }
 }
 
