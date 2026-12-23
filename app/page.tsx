@@ -1188,13 +1188,13 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Automated <strong>3 stages</strong> of resume evaluation, including text extraction, candidate scoring, and ranking, using Python and NLP to reduce reliance on manual candidate screening.
+                            Automated <strong>3 stages</strong> of resume evaluation, including text extraction, relevance scoring, and candidate ranking, using Python and natural language processing.
                           </li>
                           <li>
-                            Developed a Flask REST API for processing resume data and delivering structured candidate scores and rankings, enabling standardized evaluation and repeatable analytical outputs.
+                            Developed a Flask REST API to transform unstructured resume data into structured analytical outputs, supporting standardized scoring and repeatable evaluation.
                           </li>
                           <li>
-                            Completed a <strong>4-week</strong> internship focused on applying machine learning, data preprocessing, and NLP techniques to recruitment workflows.
+                            Applied data preprocessing, feature extraction, and information retrieval techniques during a <strong>4-week</strong> project-based internship focused on AI-driven recruitment analytics.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
@@ -1205,13 +1205,13 @@ portfolio()`}
                             4-Week Program
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Process Automation
+                            Information Retrieval
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
                             Python &amp; NLP
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Flask REST API
+                            REST API Development
                           </Badge>
                         </div>
                       </div>
@@ -1305,13 +1305,13 @@ portfolio()`}
                         </div>
                         <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground text-sm">
                           <li>
-                            Unified <strong>4 personal finance workflows</strong>, including income tracking, expense management, budget monitoring, and financial performance analysis, within a MERN-based application.
+                            Integrated <strong>4 financial management workflows</strong>, including income tracking, expense management, budget monitoring, and financial performance analysis, within a MERN-based application.
                           </li>
                           <li>
-                            Converted transaction data into interactive financial reports and spending visualizations using Recharts, enabling users to identify spending patterns and monitor budget performance.
+                            Transformed transaction data into interactive financial reports and spending visualizations using Recharts, supporting expense analysis and budget monitoring.
                           </li>
                           <li>
-                            Incorporated JWT authentication and role-based access control to protect sensitive financial information and maintain secure user access.
+                            Implemented JWT authentication and role-based access control to support secure financial data management and authorized user access.
                           </li>
                         </ul>
                         <div className="flex flex-wrap gap-2 pt-2">
@@ -1325,10 +1325,10 @@ portfolio()`}
                             Financial Analytics
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            Recharts &amp; MongoDB
+                            Interactive Reporting
                           </Badge>
                           <Badge className="bg-primary/10 hover:bg-primary/20 text-foreground border-none transition-colors">
-                            JWT &amp; Access Control
+                            Data Security
                           </Badge>
                         </div>
                       </div>
