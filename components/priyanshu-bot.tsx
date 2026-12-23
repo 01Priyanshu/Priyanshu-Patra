@@ -133,7 +133,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["project", "projects", "overview", "portfolio", "built", "build", "work"],
     answer:
-      "Priyanshu has 18 projects organized across 5 fields:\n• BI & Dashboards (4): E-Commerce Sales (Power BI), Call Centre KPIs (Excel/DAX), British Airways Reviews (Tableau), Food Insecurity (Excel, 59.3M lbs gap).\n• Data Science & Databases (4): IndexMaxxer, Arizona Energy Intensity, E-Commerce Intelligence Platform (43.2% coverage, $0.63 MAE), Wine Quality (89% accuracy).\n• Agentic AI, NLP & IR (5): MA-Rank, MM-RQR, AI Data Analyst Agent, Annie AI, Helpmate.\n• Applied ML & Vision (3): Resume Screening (PDF/DOCX), Diet Recommendation (500K+ recipes), OCR Food Allergen.\n• Full-Stack & Cloud (2): WeatherVibe, Finance Tracker.",
+      "Priyanshu has 19 projects organized across 5 fields:\n- BI & Dashboards (5): Retail360 Enterprise Retail BI (1M txns, 77% storage cut, 9.6-34.83x DuckDB speedup), E-Commerce Sales, Call Centre KPIs, British Airways Reviews, Food Insecurity.\n- Data Science & Databases (4): IndexMaxxer (31.6% latency & 60.2% storage cut), RetailIntel (1.07M txns, +61.3% NDCG@10), Arizona Energy Intensity, Wine Quality.\n- Agentic AI, NLP & IR (5): MA-Rank, MM-RQR, AI Data Analyst Agent (100% SQL accuracy, 485K rows/sec), Annie AI, Helpmate.\n- Applied ML & Vision (3): TalentLens V2 (100K profiles, 4.34 ms retrieval), Diet Recommendation, OCR Food Allergen.\n- Full-Stack & Cloud (2): WeatherVibe, LedgerLens V2 (822K rows/sec ETL, 39.56x query speedup).",
     action: { label: "Browse Projects", section: "projects" },
   },
   {
@@ -151,7 +151,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     group: "projects",
     keywords: ["indexmaxxer", "index", "indexes", "postgresql", "postgres", "hypopg", "benchmark", "latency", "query"],
     answer:
-      "IndexMaxxer is a PostgreSQL workload analyzer & index advisor built with FastAPI, React, PostgreSQL, and HypoPG. Priyanshu contributed benchmarking across 1M synthetic orders and 541,909 real retail transactions, where composite index strategies reduced estimated query cost by 63.7% and measured read time by 29.2%.",
+      "IndexMaxxer is a PostgreSQL workload analyzer & index advisor tested across 1M synthetic orders and 541,909 real UCI retail transactions: selected indexes reduced weighted read latency by 31.6% with 60.2% less storage than naive 3-index sets, HypoPG composite candidates cut estimated cost by 63.7% (-29.2% read time), and retail invoice indexes cut read time by 25.5%.",
     action: { label: "View IndexMaxxer Repo", href: "https://github.com/01Priyanshu/indexmaxxer" },
   },
   {
@@ -167,19 +167,19 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: "analyst-agent",
     label: "AI Data Analyst",
     group: "projects",
-    keywords: ["analyst", "data analyst agent", "gemini", "sqlite", "csv", "matplotlib", "cloud run"],
+    keywords: ["analyst", "data analyst agent", "duckdb", "fastapi", "langgraph", "docker", "gemini", "sqlite", "csv", "matplotlib", "cloud run"],
     answer:
-      "AI Data Analyst Agent is a Flask web app on Google Cloud Run that automates 5 data profiling operations, translates natural-language questions into SQL via Gemini API and SQLite, and generates 4 visualization types plus 2-3 analytical insights per query.",
-    action: { label: "Try Live App", href: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/" },
+      "AI Data Analyst Agent V2 (Python, FastAPI, DuckDB, PostgreSQL, LangGraph) generates and validates SQL against live datasets - achieving 100% accuracy (20/20) on benchmark suites, 485,240 rows/sec ingestion throughput (1M rows in 2.061s), sub-13 ms median query latency, and 146 passing tests with Docker CI.",
+    action: { label: "View GitHub Repo", href: "https://github.com/01Priyanshu/ai-data-analyst-agent" },
   },
   {
     id: "bi-dashboards",
     label: "BI Dashboards",
     group: "projects",
-    keywords: ["dashboard", "dashboards", "power bi", "tableau", "excel", "dax", "power pivot", "british airways", "call centre", "food insecurity", "ecommerce", "e-commerce"],
+    keywords: ["dashboard", "dashboards", "retail360", "power bi", "tableau", "excel", "dax", "power pivot", "british airways", "call centre", "food insecurity", "ecommerce", "e-commerce"],
     answer:
-      "Priyanshu built 4 BI & analytics dashboards:\n- E-Commerce Sales (Power BI, DAX): 500 orders & 1,500 line items across 12 months.\n- Call Centre Performance (Excel, Power Pivot, DAX): 5 reps, 3 cities, 12 months across 4 worksheets.\n- British Airways Reviews (Tableau): 1,324 reviews across 7 categories (752 non-recommended, ~56.8%).\n- Food Insecurity (Excel): 59.3M lbs food gap (93.3M needed vs. 34M distributed) across 15 underserved tracts and ~444,374 individuals.",
-    action: { label: "View Dashboards", section: "projects" },
+      "Priyanshu built 5 BI & analytics dashboards:\n- Retail360 Enterprise Retail BI (Power BI, DAX, DuckDB, Parquet): 1,000,000 transactions (250K orders) across 50 US states, 43/43 SQL checks, 36 DAX measures, 77% Parquet storage reduction & 9.6-34.83x query acceleration.\n- E-Commerce Sales (Power BI, DAX), Call Centre Performance (Excel, Power Pivot, DAX), British Airways Reviews (Tableau, 1,324 reviews), and Food Insecurity (Excel, 59.3M lbs gap).",
+    action: { label: "View Retail360 Repo", href: "https://github.com/01Priyanshu/Retail360-Business-Intelligence" },
   },
   {
     id: "arizona-energy",
@@ -197,7 +197,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["annie", "voice", "assistant", "ollama", "whisper", "avatar", "wake", "taskbar"],
     answer:
       "Annie AI is a local desktop voice companion built upon the original engine by Manas Khare (CREDITS.md & LICENSE preserved). In PR #1 (8 commits across 6 files), Priyanshu reduced configured silence thresholds by 40% (1.5s to 0.9s; max silence 3s to 1.8s), added 3 regression tests, and refined speech recognition & avatar taskbar handling.",
-    action: { label: "View PR #1 Contribution", href: "https://github.com/01Priyanshu/annie-ai/pull/1" },
+    action: { label: "View PR #1 Contribution", href: "https://github.com/01Priyanshu/annie/pull/1" },
   },
 ]
 
@@ -220,9 +220,9 @@ const EXTRA_RULES: Array<{ keywords: string[]; answer: string; action?: BotActio
     action: { label: "Open Résumé PDF", href: "/Priyanshu_Patra_Resume.pdf?v=20261223" },
   },
   {
-    keywords: ["weathervibe", "weather", "finance tracker", "mern", "diet", "ocr", "allergen", "wine"],
+    keywords: ["retailintel", "talentlens", "ledgerlens", "weathervibe", "weather", "finance tracker", "mern", "diet", "ocr", "allergen", "wine"],
     answer:
-      "Beyond his flagship AI & BI work, Priyanshu has built WeatherVibe (glassmorphism live weather app on Cloud Run), Finance Tracker (MERN + Recharts + JWT on Vercel), Diet Recommendation System (FastAPI + Streamlit over 500K+ recipes), OCR Food Allergen Detection, and Wine Quality Analysis.",
+      "Priyanshu's additional platforms & apps include RetailIntel (1.07M txns, +61.3% NDCG@10, 109 tests), TalentLens V2 (100K profiles, +49.59% NDCG@10 vs BM25, 4.34 ms latency), LedgerLens V2 (822K rows/sec ETL, 39.56x query speedup, 111 tests), Diet Recommendation System (500K+ recipes), OCR Food Allergen Detection, WeatherVibe, and Wine Quality Analysis.",
     action: { label: "Browse All Projects", section: "projects" },
   },
 ]

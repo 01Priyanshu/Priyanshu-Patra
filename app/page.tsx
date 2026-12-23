@@ -129,6 +129,18 @@ export default function Home() {
   const projects = [
     // ===== BUSINESS INTELLIGENCE & DASHBOARDS =====
     {
+      title: "Retail360 - Enterprise Retail Business Intelligence",
+      description:
+        "Built an end-to-end dimensional star-schema warehouse (6 dimension tables) processing 1,000,000 synthetic transactions (250K orders, 100K customers) across 50 US states. Implemented DuckDB SQL validation (43/43 passing checks) and 36 DAX measures across 3 Power BI dashboards, achieving 77% Parquet storage reduction and 9.6-34.83x query acceleration over CSV.",
+      metrics: ["1M line items (50 US states)", "43/43 SQL checks & 36 DAX", "77% storage reduction", "9.6-34.83x DuckDB speedup"],
+      businessValue: "Delivering executive profitability, product margin, and multi-channel customer intelligence.",
+      image: "/images/retail360.png",
+      tags: ["Power BI", "DAX", "DuckDB", "Parquet"],
+      category: "bi",
+      github: "https://github.com/01Priyanshu/Retail360-Business-Intelligence",
+      demo: "https://github.com/01Priyanshu/Retail360-Business-Intelligence",
+    },
+    {
       title: "E-Commerce Sales Dashboard",
       description:
         "Integrated 500 orders and 1,500 order line items across 12 months of sales activity using Power BI, DAX, and Power Query to analyze revenue, profitability, customer behavior, payment modes, and geographic performance.",
@@ -180,9 +192,9 @@ export default function Home() {
     {
       title: "IndexMaxxer - PostgreSQL Workload & Index Advisor",
       description:
-        "Contributed to PostgreSQL workload benchmarking and index optimization across up to 1M synthetic orders and 541,909 real retail transactions, evaluating query plans, write overhead, and selectivity where composite indexes cut estimated cost by 63.7% and measured read time by 29.2%.",
-      metrics: ["63.7% lower est. cost", "29.2% lower read time", "1M synthetic orders", "541,909 retail txns"],
-      businessValue: "Faster data retrieval, informed index selection, and better database performance.",
+        "Benchmarked PostgreSQL single and composite indexing across up to 1M synthetic orders and 541,909 real UCI retail transactions: selected indexes cut frequency-weighted read latency by 31.6% (9.098 ms to 6.221 ms) with 60.2% less storage than naive 3-index sets, HypoPG composite candidates cut estimated cost by 63.7% (-29.2% read time), and retail invoice indexes cut read time by 25.5%.",
+      metrics: ["31.6% lower weighted latency", "60.2% less index storage", "63.7% lower est. cost", "1M orders & 541,909 txns"],
+      businessValue: "Evidence-based PostgreSQL index selection weighing read speedups against write & storage overhead.",
       image: "/images/indexmaxxer.jpg",
       tags: ["Python", "SQL", "PostgreSQL", "HypoPG"],
       category: "data-science",
@@ -202,16 +214,16 @@ export default function Home() {
       demo: "https://colab.research.google.com/drive/1TmBxNbwtYn8BBB0CGc_fwYx-E64ULyeK?usp=sharing",
     },
     {
-      title: "E-Commerce Intelligence & Recommendation Platform",
+      title: "RetailIntel - Retail Intelligence & Recommendation Platform",
       description:
-        "Integrated 5 ML modules (RFM + K-Means across 4 customer segments, purchase, churn, collaborative filtering at 43.2% catalog coverage, and $0.63 MAE experimental pricing) with FastAPI endpoints and Streamlit dashboards.",
-      metrics: ["5 ML modules", "4 RFM segments", "43.2% catalog coverage", "$0.63 pricing MAE"],
-      businessValue: "Better customer targeting, retention analysis, pricing decisions, and product discovery.",
+        "Processed 1,067,371 real transaction lines at ~953,640 rows/sec into DuckDB/Parquet (69.9% smaller footprint, 17.2-40.2x faster & 94.2-97.5% lower query latency vs. Pandas). Modeled 5,852 customers (£17.07M gross value), improving segmentation silhouette by 35.1%, retention AP by 18.1% (1.73x lift), recommendation NDCG@10 by 61.3%, and WAPE by 10.67%, with 109 passing tests.",
+      metrics: ["1.07M txns (~954K rows/sec)", "17.2-40.2x faster (-97.5% latency)", "+18.1% AP & +61.3% NDCG@10", "109 tests passing"],
+      businessValue: "Accelerating cohort analytics while improving customer retention targeting, forecasting, and discovery.",
       image: "/images/ecommerce-recommendation.jpg",
-      tags: ["Python", "Scikit-learn", "XGBoost", "FastAPI"],
+      tags: ["Python", "DuckDB", "Parquet", "FastAPI"],
       category: "data-science",
-      github: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
-      demo: "https://github.com/01Priyanshu/Enterprise-E-Commerce-Intelligence-Recommendation-Platform",
+      github: "https://github.com/01Priyanshu/RetailIntel",
+      demo: "https://github.com/01Priyanshu/RetailIntel",
     },
     {
       title: "Wine Quality Analysis",
@@ -253,11 +265,11 @@ export default function Home() {
     {
       title: "AI Data Analyst Agent",
       description:
-        "Automated CSV-to-SQL exploration with Gemini API and SQLite on Google Cloud Run, integrating 5 data profiling operations (missing values, duplicates, types, unique values, descriptive stats), 4 visualization types, and 2-3 analytical insights per query.",
-      metrics: ["5 profiling ops", "4 chart types", "2-3 insights/query"],
-      businessValue: "Making data analysis accessible to nontechnical stakeholders while automating ad hoc reporting.",
-      image: "/images/ai-data-analyst-agent.jpg",
-      tags: ["Python", "Gemini API", "SQLite", "Flask"],
+        "Engineered V2 with FastAPI, DuckDB, PostgreSQL, and LangGraph executing verified SQL instead of ungrounded LLM math - achieving 100% result accuracy (20/20) on benchmark suites, 485,240 rows/sec ingestion (1M records in 2.061s), sub-13 ms median query latency, and 146 passing tests (93% query engine & 96% PostgreSQL coverage) with Docker CI.",
+      metrics: ["100% SQL accuracy (20/20)", "485,240 rows/sec (1M in 2.06s)", "Sub-13 ms query latency", "146 passing tests"],
+      businessValue: "Enabling self-service natural-language analytics backed by deterministic SQL verification.",
+      image: "/images/ai-data-analyst-v2.png",
+      tags: ["Python", "FastAPI", "DuckDB", "LangGraph"],
       category: "ai-ir",
       github: "https://github.com/01Priyanshu/ai-data-analyst-agent",
       demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
@@ -271,8 +283,8 @@ export default function Home() {
       image: "/images/annie-ai.svg",
       tags: ["Python", "Speech Recognition", "Ollama", "GitHub Actions"],
       category: "ai-ir",
-      github: "https://github.com/01Priyanshu/annie-ai",
-      demo: "https://github.com/01Priyanshu/annie-ai/pull/1",
+      github: "https://github.com/01Priyanshu/annie",
+      demo: "https://github.com/01Priyanshu/annie/pull/1",
     },
     {
       title: "Helpmate - Wellness Health Chatbot",
@@ -288,16 +300,16 @@ export default function Home() {
     },
     // ===== APPLIED ML & COMPUTER VISION =====
     {
-      title: "AI-Powered Resume Screening System",
+      title: "TalentLens - Evidence-Based Retrieval & Analytics Platform",
       description:
-        "Automated resume extraction across 2 formats (PDF and DOCX) using Next.js, TypeScript, GPT-4, PDF.js, and Mammoth.js, evaluating candidates across 3 dimensions (skills, experience, education) with matched/missing skill breakdowns.",
-      metrics: ["2 document formats (PDF & DOCX)", "3 evaluation dimensions"],
-      businessValue: "Standardizing preliminary candidate evaluation and making screening results transparent.",
-      image: "/images/resume-screening.png",
-      tags: ["Next.js", "TypeScript", "GPT-4", "NLP"],
+        "Extended into TalentLens V2 with Python, FastAPI, DuckDB, and React: built an evidence-aware NLP pipeline over 100,000 synthetic profiles and 564,721 skill annotations (2,654 profiles/sec, eliminating 210K false positives), achieving 49.59% higher hybrid NDCG@10 over BM25 (0.9727), 6.85x faster two-stage retrieval (4.34 ms), 183.56 req/s, and 95 passing tests.",
+      metrics: ["100K profiles / 564K annotations", "+49.59% NDCG@10 vs BM25 (0.9727)", "6.85x faster (4.34 ms latency)", "3,040/3,040 API ok & 95 tests"],
+      businessValue: "Eliminating unsupported keyword inflation through evidence-grounded semantic skill retrieval.",
+      image: "/images/talentlens.png",
+      tags: ["Python", "FastAPI", "DuckDB", "React"],
       category: "ml-cv",
-      github: "https://github.com/01Priyanshu/AI-Resume-Screening-and-Ranking-System",
-      demo: "https://ai-resume-screening-omega.vercel.app/",
+      github: "https://github.com/01Priyanshu/TalentLens",
+      demo: "https://github.com/01Priyanshu/TalentLens",
     },
     {
       title: "Diet Recommendation System",
@@ -337,16 +349,16 @@ export default function Home() {
       demo: "https://github.com/01Priyanshu",
     },
     {
-      title: "Finance Tracker - Smart Personal Finance Management System",
+      title: "LedgerLens - Financial Intelligence, Reconciliation & Risk Platform",
       description:
-        "Consolidated 4 financial workflows (income tracking, expense categorization, budget management, financial reporting) using MERN, REST APIs, Recharts visualizations, and JWT authentication.",
-      metrics: ["4 financial management workflows"],
-      businessValue: "Enabling centralized financial monitoring and more informed personal budgeting decisions.",
-      image: "/images/finance-tracker.png",
-      tags: ["MongoDB", "Express.js", "React", "Recharts"],
+        "Extended Finance Tracker into LedgerLens V2 using Python, FastAPI, DuckDB, PostgreSQL, and React: processed 1,002,500 synthetic transactions across 10,000 accounts at 822,040 rows/sec (1.22s ETL), detecting 10,000/10,000 defects (100% P/R), cutting query latency by 97.47% (39.56x), reaching 89.12% NLP macro F1 (95.8% acc), 4.32% forecast WAPE, and 111 passing tests.",
+      metrics: ["1M+ txns (822K rows/sec)", "39.56x speedup (-97.47% latency)", "100% defect P/R & 89.12% F1", "4.32% WAPE & 111 tests"],
+      businessValue: "Enabling automated ledger reconciliation, contextual risk scoring, and high-throughput financial analytics.",
+      image: "/images/ledgerlens.png",
+      tags: ["Python", "FastAPI", "DuckDB", "React"],
       category: "web-cloud",
-      github: "https://github.com/01Priyanshu/Finance-Tracker-A-Smart-Personal-Finance-Management-System",
-      demo: "https://finance-tracker-dev.vercel.app/",
+      github: "https://github.com/01Priyanshu/LedgerLens",
+      demo: "https://github.com/01Priyanshu/LedgerLens",
     },
   ]
 
