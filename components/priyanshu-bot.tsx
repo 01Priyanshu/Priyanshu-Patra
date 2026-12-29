@@ -230,10 +230,10 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: "annie-ai",
     label: "Annie AI",
     group: "projects",
-    keywords: ["annie", "voice", "assistant", "ollama", "whisper", "avatar", "wake", "taskbar"],
+    keywords: ["annie", "voice", "assistant", "ollama", "whisper", "orb", "pilot", "openultron", "wake"],
     answer:
-      "Annie AI is a local desktop voice companion built upon the original engine by Manas Khare (CREDITS.md & LICENSE preserved). In PR #1 (8 commits across 6 files), Priyanshu reduced configured silence thresholds by 40% (1.5s to 0.9s; max silence 3s to 1.8s), added 3 regression tests, and refined speech recognition & avatar taskbar handling.",
-    action: { label: "View PR #1 Contribution", href: "https://github.com/01Priyanshu/annie/pull/1" },
+      "Annie is Priyanshu's local desktop AI voice assistant powered by a red orb interface and Pilot hands-free computer-control mode (OpenUltron / OpenJarvis runtime). It combines local Whisper wake-word & voice-owner verification, Piper speech synthesis, Ollama (qwen3:4b-instruct) local chat, action approval gates, and Esc-twice emergency stops.",
+    action: { label: "View Annie Repo", href: "https://github.com/01Priyanshu/annie" },
   },
 ]
 

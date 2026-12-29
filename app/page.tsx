@@ -275,16 +275,16 @@ export default function Home() {
       demo: "https://ai-data-analyst-agent-378676488889.us-east1.run.app/",
     },
     {
-      title: "Annie AI - Voice Assistant",
+      title: "Annie - Local Desktop Voice Assistant & Pilot Engine",
       description:
-        "Enhanced a local desktop AI voice companion (originally authored by Manas Khare, CREDITS.md preserved) by tuning configured silence thresholds by 40% (1.5s to 0.9s; max silence 3s to 1.8s), adding 3 regression tests, and updating speech capture across 8 commits and 6 files (PR #1).",
-      metrics: ["40% lower silence thresholds", "3 regression tests", "8 commits / 6 files (PR #1)"],
-      businessValue: "More responsive conversational interfaces and improved voice-processing reliability.",
+        "Built Annie, a private local desktop AI voice assistant with a red orb interface and Pilot hands-free computer-control mode. Integrates local Whisper wake-word detection and voice-owner verification, Piper speech synthesis, Ollama (qwen3:4b-instruct) reasoning, action approval gates, and Esc-twice emergency stops (OpenUltron / OpenJarvis runtime).",
+      metrics: ["Red Orb UI & Pilot Control", "Local Whisper & Owner Auth", "Ollama (qwen3:4b-instruct)", "Approval Gates & Emergency Stop"],
+      businessValue: "Hands-free, privacy-first desktop voice automation running locally with explicit safety gates.",
       image: "/images/annie-ai.svg",
-      tags: ["Python", "Speech Recognition", "Ollama", "GitHub Actions"],
+      tags: ["Python", "Whisper", "Ollama", "Tauri"],
       category: "ai-ir",
       github: "https://github.com/01Priyanshu/annie",
-      demo: "https://github.com/01Priyanshu/annie/pull/1",
+      demo: "https://github.com/01Priyanshu/annie",
     },
     {
       title: "Helpmate - Wellness Health Chatbot",
